@@ -16,8 +16,8 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-11-26'
-  text: "The certified dollar rate rose from COP 3,592.03 to COP 3,630.89 on November 26. It is up 9.14% in seven days and 14.98% in 30 days. A fixed dollar payment requires more pesos at the reference rate. Consumer price effects remain unverified. The policy rate remains 12.25%, and the official calendar again lists a December 18 decision."
+  date: '2026-11-30'
+  text: "The certified dollar rate fell from COP 3,630.89 to COP 3,498.46 effective November 28, down 3.65%, though still up 1.06% versus November 21. October annual inflation is 6.30% and the policy rate remains 12.25%. The latest overnight IBR is 11.403%. Consumer-price effects of the currency move remain unverified."
   confidence: confirmed
 next_trigger:
   date: '2026-12-07'
@@ -29,6 +29,9 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-11-30'
+  change: "The November 28 effective exchange rate fell COP 132.43 from the prior certification covering November 26–27. The lower dollar reference reduces the peso equivalent of a fixed dollar payment. The seven-day comparison uses the November 21 level of COP 3,461.92. Causes and pass-through are unknown."
+  source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3
 - date: '2026-11-26'
   change: "The certified dollar rate rose COP 38.86, or 1.08%, and the seven-day comparison widened to 9.14%. The 30-day comparison rose to 14.98%. Overnight IBR remained 11.411% on November 25 alongside the 12.25% policy rate. These observations do not establish a currency driver or pass-through."
   source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3

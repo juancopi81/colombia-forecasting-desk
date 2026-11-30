@@ -22,8 +22,8 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-11-27'
-  text: "Congress approved the 2026 supplementary budget. It adds about COP 3.8 trillion and reallocates COP 1.47 trillion. Presidential sanction and disbursements await verification. The November 27 pension-annuity rule provides two ways to cover actuarial shortfalls. Actual transfers and costs remain unknown. November 25 bond demand fell to COP 4.40 trillion from COP 8.09 trillion on November 11, with COP 2.40 trillion issued each time. The separate economic-rescue bill remains in committee."
+  date: '2026-11-30'
+  text: "Congress approved the 2026 supplementary budget, adding about COP 3.8 trillion and reallocating COP 1.47 trillion. Presidential sanction and disbursements await verification. The House schedules a meeting of coordinators and rapporteurs on the separate economic-rescue bill. Its proposed VAT refunds remain under study. The November 27 pension-annuity rule is separate, and observed transfers remain unknown."
   confidence: confirmed
 next_trigger:
   date: null
@@ -33,6 +33,9 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-11-30'
+  change: "The House consolidated agenda lists a PL 477/2026 Cámara and PL 328/2026 Senado coordinators’ and rapporteurs’ meeting in connection with initial first-debate study. The entry establishes scheduled preparation. Certified votes and adopted text remain unverified. The two official publication feeds timed out, including coverage relevant to the separate supplementary budget’s sanction."
+  source_url: https://www.camara.gov.co/wp-content/uploads/2026/11/AGENDA-LEGISLATIVA-SEMANA-DEL-30-DE-NOVIEMBRE-AL-4-DE-DICIEMBRE-DE-2026.pdf#project-1
 - date: '2026-11-27'
   change: "After the weekly cutoff, the desk verified Prosperidad Social’s November 25 notice confirming Senate approval on November 24 and House approval on November 25 for PL 401/2026 Cámara / 280/2026 Senado. The notice reports COP 3.8 trillion in added funding and COP 1.47 trillion in reallocations. About COP 1.1 trillion is earmarked for Colombia Mayor. The agency still identified presidential sanction and budget procedures as steps before payment."
   source_url: https://prosperidadsocial.gov.co/Noticias/congreso-aprueba-11-billones-de-pesos-en-transferencias-monetarias-para-el-programa-colombia-mayor-de-prosperidad-social/

@@ -22,12 +22,12 @@ identifiers:
   - comercio minorista
   - licencias de construcción
 current_view:
-  date: '2026-11-26'
-  text: "The November 25 CREA EMPLEO amendment counts added jobs against June payroll, initially June 2025. Employers with over 50 dependent workers in the reference month must certify sales growth against prior-year inflation. Davivienda lists December 2 at 16:00 as its client deadline. The ministry sets the national calendar. Our November 30 call is 55% that October national unemployment falls below October 2025’s 8.2%."
+  date: '2026-11-30'
+  text: "October national unemployment rose from 8.2% to 8.4% year over year. Employment fell from 59.7% to 58.1% and participation from 65.0% to 63.4%. The existing 55% call for unemployment below 8.2% resolved NO. Davivienda lists December 2 at 16:00 as its CREA EMPLEO application deadline for employer clients. The national program calendar remains unverified."
   confidence: confirmed
 next_trigger:
-  date: '2026-11-30'
-  event: DANE schedules October national jobs at 10:00 Bogotá; resolve the recorded 55% call only against the first comparable official national original release below 8.2%. Missing or conflicting records stay unknown.
+  date: '2026-12-03'
+  event: Verify DANE’s next goods export release and compare subsequent national jobs, employment and participation readings at matching periods.
 forecast_ids:
 - family_unemployment_down_yoy_2026-10-30
 - family_ise_annual_up_2026-11-17
@@ -35,6 +35,9 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-11-30'
+  change: "DANE’s November 30 first October bulletin reports national original unemployment at 8.4%, above the October 2025 rate of 8.2%. The share employed and participation each fell 1.6 percentage points year over year. The unchanged 55% below-8.2% call resolved NO through the guarded family resolver. The new GEIH annex gives current revised history. It did not supply the resolution."
+  source_url: https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIH-oct2026.pdf
 - date: '2026-11-26'
   change: "After the morning scan, Davivienda’s Cycle I notice confirmed its application window for employer clients runs from November 26 at 08:00 through December 2 at 16:00. The bank speaks for its own intake. The national operating calendar and actual payments are still unverified."
   source_url: https://comunicaciones.davivienda.com/subsidios-empresas/
