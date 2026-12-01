@@ -16,19 +16,26 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-11-30'
-  text: "The certified dollar rate fell from COP 3,630.89 to COP 3,498.46 effective November 28, down 3.65%, though still up 1.06% versus November 21. October annual inflation is 6.30% and the policy rate remains 12.25%. The latest overnight IBR is 11.403%. Consumer-price effects of the currency move remain unverified."
+  date: '2026-12-01'
+  text: "October annual inflation is 6.30%. The desk assigns a 60% chance that November’s first print exceeds it, based on the matched survey point estimate and prior-year base month. The policy rate remains 12.25%. The December 1 official dollar rate is COP 3,495.77, down 0.29% over seven days."
   confidence: confirmed
 next_trigger:
   date: '2026-12-07'
-  event: DANE schedules November headline inflation for December 7 at 18:00 Bogotá. BanRep again lists
-    its December 18 policy meeting. The December family windows open November 30 and December 11 respectively.
+  event: DANE schedules November headline inflation for December 7 at 18:00 Bogotá. BanRep lists
+    its December 18 policy meeting.
 forecast_ids:
 - family_banrep_rate_decision_2026-10-30
 - family_ipc_annual_up_2026-11-09
+- family_ipc_annual_up_2026-12-07
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-01'
+  change: "Recorded a prospective 60% internal call for November headline CPI above October’s 6.30%. The Fedesarrollo–bvc November annual median was 6.53% and the November 2025 headline monthly base was 0.07%. Yesterday’s written skip is preserved. The median provides directional context and the baseline stays an explicitly uninformative 50/50."
+  source_url: https://www.dane.gov.co/index.php/calendario/icalrepeat.detail/2026/12/07/10229/-/indice-de-precios-al-consumidor-ipc
+- date: '2026-12-01'
+  change: "BanRep’s November 30 listing reiterates the 3% inflation target. The policy rate remains 12.25%, and overnight IBR was 11.408% on November 30. The target reiteration does not supply the December board outcome."
+  source_url: https://www.banrep.gov.co/es/noticias/junta-directiva/meta-inflacion-2027
 - date: '2026-11-30'
   change: "The November 28 effective exchange rate fell COP 132.43 from the prior certification covering November 26–27. The lower dollar reference reduces the peso equivalent of a fixed dollar payment. The seven-day comparison uses the November 21 level of COP 3,461.92. Causes and pass-through are unknown."
   source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3

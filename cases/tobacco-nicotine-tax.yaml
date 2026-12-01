@@ -19,17 +19,20 @@ identifiers:
   - nicotina
   - vapeador
 current_view:
-  date: '2026-10-27'
-  text: The latest official report favors the bill before the final Senate stage.
-    A vote date and the adopted text remain unverified.
-  confidence: likely
+  date: '2026-12-01'
+  text: The December 1 Senate agenda lists a vote on reconciliation of the tobacco and vape tax bill.
+    The vote, adopted tax provisions and publication remain unverified.
+  confidence: confirmed
 next_trigger:
   date: null
-  event: The Senate schedules a vote or publishes its adopted text.
+  event: The chambers publish certified votes and their adopted reconciliation text.
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-01'
+  change: "The Senate agenda expressly places PL 243/2026 Senado, PL 136/2025 Cámara and accumulated PL 290/2025 Cámara under votes on reconciliation reports. The agenda cites Gacetas 1860 and 1883 of 2026. The exact adopted text, chamber votes and entry into force remain unverified."
+  source_url: https://www.senado.gov.co/index.php/documentos/senado-prensa/agenda-legislativa-actual/9801-agenda-legislativa-del-30-de-noviembre-al-04-de-diciembre-de-2026-1/file#project-1
 - date: '2026-10-27'
   change: The latest official report favors the bill before the final Senate stage.
     A vote date and the adopted text remain unverified.

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-30",
+  "as_of": "2026-12-01",
   "caveat": "Descriptive scores only; these samples do not establish calibration. Public and internal forecasts remain separate. A 50/50 call has no directional success or failure.",
   "coverage": {
     "complete_calendar_coverage": false,
@@ -29,7 +29,8 @@
       "2026-11-25",
       "2026-11-26",
       "2026-11-27",
-      "2026-11-30"
+      "2026-11-30",
+      "2026-12-01"
     ],
     "scope": "observed_calendar_slots"
   },
@@ -146,7 +147,7 @@
       "upcoming_slot_ids": []
     },
     {
-      "calls": 1,
+      "calls": 2,
       "disabled_events": 0,
       "events": 2,
       "family_id": "ipc_annual_up",
@@ -162,7 +163,78 @@
         "n_scored": 1,
         "needs_review": [],
         "no_direction_n": 0,
-        "open": [],
+        "open": [
+          {
+            "baseline": {
+              "inputs": [],
+              "label": "uninformative_50_50",
+              "probability": 0.5,
+              "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+              "rule": "uninformative_50_50",
+              "window": null
+            },
+            "created_at": "2026-12-01T15:41:02.465480+00:00",
+            "evidence_refs": [
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=94d8eab9248ee1d0",
+                "note": "Exact DANE national headline IPC release at 18:00 Bogotá December 7."
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=ipc_inflation",
+                "note": "October official annual headline CPI is 6.30%, with a 0.20% monthly rise."
+              },
+              {
+                "artifact": "previous_run_followup_evidence.json",
+                "locator": "observation_id=november_headline_ipc_expectations",
+                "note": "Matched Fedesarrollo–bvc November annual median 6.53%, verified in the prior dated review. This point estimate is not a YES share."
+              },
+              {
+                "artifact": "previous_run_followup_evidence.json",
+                "locator": "observation_id=november_2025_headline_ipc_base",
+                "note": "Official November 2025 headline monthly increase was 0.07%, the comparable base month."
+              }
+            ],
+            "falsifier": "The first comparable official DANE national headline November 2026 annual CPI reading is at or below 6.30% at published precision. A postponed, missing or conflicting release stays unresolved.",
+            "family_event": {
+              "comparison": "gt",
+              "cutoff_at": "2026-12-07T18:00:00-05:00",
+              "cutoff_basis": "official_event_clock",
+              "event_at": "2026-12-07T18:00:00-05:00",
+              "event_date": "2026-12-07",
+              "indicator_id": "ipc_inflation",
+              "reference_period": "2026-11",
+              "series_variant": "headline_annual",
+              "threshold": 6.3,
+              "value_key": "annual_variation_pct"
+            },
+            "forecast_family": "ipc_annual_up",
+            "forecast_id": "family_ipc_annual_up_2026-12-07",
+            "model": "GPT-6 (exact runtime variant unavailable)",
+            "probability": 0.6,
+            "question": "Will DANE report annual inflation for 2026-11 above 6.3%?",
+            "rationale_against": [
+              "The 6.53% median supplies no dispersion or exact above-threshold share. The annual comparison uses a single new monthly print, and a flat or weak November basket could keep the published annual reading at or below 6.30%.",
+              "Contemporaneous component readings remain incomplete. The BanRep analyst estimate refers to December. Recent currency and construction readings are not measures of November consumer prices. The 60% call is a modest subjective lean against the uninformative 50/50 comparator."
+            ],
+            "rationale_for": [
+              "The exact November annual survey median of 6.53% sits above the 6.30% cutoff. Yesterday’s written skip preceded the separately verified survey and base-month review.",
+              "The November 2025 monthly increase leaving the annual comparison is 0.07%. A November 2026 increase above that base supports annual acceleration before published rounding. October monthly CPI rose 0.20%, which provides context rather than a November measurement."
+            ],
+            "reasoning_effort": "unavailable from runtime",
+            "resolution_check_window_end": "2026-12-10",
+            "resolution_criteria": "YES: The first comparable official release for 2026-11, series headline_annual, reports a value strictly above 6.3%. NO: That release expressly reports a value at or below 6.3%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+            "resolution_deadline": "2026-12-07",
+            "resolution_source": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica",
+            "run_date": "2026-12-01",
+            "schema_version": "shadow_forecast.v1",
+            "slot_id": "ipc_annual_up:2026-12-07",
+            "source_analysis": "runs/2026-12-01/family_forecasts.json",
+            "status": "open",
+            "visibility": "internal"
+          }
+        ],
         "resolved": [
           {
             "baseline": {
@@ -270,7 +342,7 @@
         "void": [],
         "waiting_for_records": []
       },
-      "skips": 1,
+      "skips": 0,
       "upcoming_slot_ids": [
         "ipc_annual_up:2026-12-07"
       ]
@@ -6014,7 +6086,78 @@
       "n_scored": 5,
       "needs_review": [],
       "no_direction_n": 0,
-      "open": [],
+      "open": [
+        {
+          "baseline": {
+            "inputs": [],
+            "label": "uninformative_50_50",
+            "probability": 0.5,
+            "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+            "rule": "uninformative_50_50",
+            "window": null
+          },
+          "created_at": "2026-12-01T15:41:02.465480+00:00",
+          "evidence_refs": [
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=94d8eab9248ee1d0",
+              "note": "Exact DANE national headline IPC release at 18:00 Bogotá December 7."
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=ipc_inflation",
+              "note": "October official annual headline CPI is 6.30%, with a 0.20% monthly rise."
+            },
+            {
+              "artifact": "previous_run_followup_evidence.json",
+              "locator": "observation_id=november_headline_ipc_expectations",
+              "note": "Matched Fedesarrollo–bvc November annual median 6.53%, verified in the prior dated review. This point estimate is not a YES share."
+            },
+            {
+              "artifact": "previous_run_followup_evidence.json",
+              "locator": "observation_id=november_2025_headline_ipc_base",
+              "note": "Official November 2025 headline monthly increase was 0.07%, the comparable base month."
+            }
+          ],
+          "falsifier": "The first comparable official DANE national headline November 2026 annual CPI reading is at or below 6.30% at published precision. A postponed, missing or conflicting release stays unresolved.",
+          "family_event": {
+            "comparison": "gt",
+            "cutoff_at": "2026-12-07T18:00:00-05:00",
+            "cutoff_basis": "official_event_clock",
+            "event_at": "2026-12-07T18:00:00-05:00",
+            "event_date": "2026-12-07",
+            "indicator_id": "ipc_inflation",
+            "reference_period": "2026-11",
+            "series_variant": "headline_annual",
+            "threshold": 6.3,
+            "value_key": "annual_variation_pct"
+          },
+          "forecast_family": "ipc_annual_up",
+          "forecast_id": "family_ipc_annual_up_2026-12-07",
+          "model": "GPT-6 (exact runtime variant unavailable)",
+          "probability": 0.6,
+          "question": "Will DANE report annual inflation for 2026-11 above 6.3%?",
+          "rationale_against": [
+            "The 6.53% median supplies no dispersion or exact above-threshold share. The annual comparison uses a single new monthly print, and a flat or weak November basket could keep the published annual reading at or below 6.30%.",
+            "Contemporaneous component readings remain incomplete. The BanRep analyst estimate refers to December. Recent currency and construction readings are not measures of November consumer prices. The 60% call is a modest subjective lean against the uninformative 50/50 comparator."
+          ],
+          "rationale_for": [
+            "The exact November annual survey median of 6.53% sits above the 6.30% cutoff. Yesterday’s written skip preceded the separately verified survey and base-month review.",
+            "The November 2025 monthly increase leaving the annual comparison is 0.07%. A November 2026 increase above that base supports annual acceleration before published rounding. October monthly CPI rose 0.20%, which provides context rather than a November measurement."
+          ],
+          "reasoning_effort": "unavailable from runtime",
+          "resolution_check_window_end": "2026-12-10",
+          "resolution_criteria": "YES: The first comparable official release for 2026-11, series headline_annual, reports a value strictly above 6.3%. NO: That release expressly reports a value at or below 6.3%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+          "resolution_deadline": "2026-12-07",
+          "resolution_source": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica",
+          "run_date": "2026-12-01",
+          "schema_version": "shadow_forecast.v1",
+          "slot_id": "ipc_annual_up:2026-12-07",
+          "source_analysis": "runs/2026-12-01/family_forecasts.json",
+          "status": "open",
+          "visibility": "internal"
+        }
+      ],
       "resolved": [
         {
           "baseline": {
@@ -11603,6 +11746,76 @@
         "run_date": "2026-10-26",
         "schema_version": "shadow_forecast.v1",
         "source_analysis": "runs/2026-10-26/agent_analysis.json",
+        "status": "open",
+        "visibility": "internal"
+      },
+      {
+        "baseline": {
+          "inputs": [],
+          "label": "uninformative_50_50",
+          "probability": 0.5,
+          "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+          "rule": "uninformative_50_50",
+          "window": null
+        },
+        "created_at": "2026-12-01T15:41:02.465480+00:00",
+        "evidence_refs": [
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=94d8eab9248ee1d0",
+            "note": "Exact DANE national headline IPC release at 18:00 Bogotá December 7."
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=ipc_inflation",
+            "note": "October official annual headline CPI is 6.30%, with a 0.20% monthly rise."
+          },
+          {
+            "artifact": "previous_run_followup_evidence.json",
+            "locator": "observation_id=november_headline_ipc_expectations",
+            "note": "Matched Fedesarrollo–bvc November annual median 6.53%, verified in the prior dated review. This point estimate is not a YES share."
+          },
+          {
+            "artifact": "previous_run_followup_evidence.json",
+            "locator": "observation_id=november_2025_headline_ipc_base",
+            "note": "Official November 2025 headline monthly increase was 0.07%, the comparable base month."
+          }
+        ],
+        "falsifier": "The first comparable official DANE national headline November 2026 annual CPI reading is at or below 6.30% at published precision. A postponed, missing or conflicting release stays unresolved.",
+        "family_event": {
+          "comparison": "gt",
+          "cutoff_at": "2026-12-07T18:00:00-05:00",
+          "cutoff_basis": "official_event_clock",
+          "event_at": "2026-12-07T18:00:00-05:00",
+          "event_date": "2026-12-07",
+          "indicator_id": "ipc_inflation",
+          "reference_period": "2026-11",
+          "series_variant": "headline_annual",
+          "threshold": 6.3,
+          "value_key": "annual_variation_pct"
+        },
+        "forecast_family": "ipc_annual_up",
+        "forecast_id": "family_ipc_annual_up_2026-12-07",
+        "model": "GPT-6 (exact runtime variant unavailable)",
+        "probability": 0.6,
+        "question": "Will DANE report annual inflation for 2026-11 above 6.3%?",
+        "rationale_against": [
+          "The 6.53% median supplies no dispersion or exact above-threshold share. The annual comparison uses a single new monthly print, and a flat or weak November basket could keep the published annual reading at or below 6.30%.",
+          "Contemporaneous component readings remain incomplete. The BanRep analyst estimate refers to December. Recent currency and construction readings are not measures of November consumer prices. The 60% call is a modest subjective lean against the uninformative 50/50 comparator."
+        ],
+        "rationale_for": [
+          "The exact November annual survey median of 6.53% sits above the 6.30% cutoff. Yesterday’s written skip preceded the separately verified survey and base-month review.",
+          "The November 2025 monthly increase leaving the annual comparison is 0.07%. A November 2026 increase above that base supports annual acceleration before published rounding. October monthly CPI rose 0.20%, which provides context rather than a November measurement."
+        ],
+        "reasoning_effort": "unavailable from runtime",
+        "resolution_check_window_end": "2026-12-10",
+        "resolution_criteria": "YES: The first comparable official release for 2026-11, series headline_annual, reports a value strictly above 6.3%. NO: That release expressly reports a value at or below 6.3%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+        "resolution_deadline": "2026-12-07",
+        "resolution_source": "https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-al-consumidor-ipc/ipc-informacion-tecnica",
+        "run_date": "2026-12-01",
+        "schema_version": "shadow_forecast.v1",
+        "slot_id": "ipc_annual_up:2026-12-07",
+        "source_analysis": "runs/2026-12-01/family_forecasts.json",
         "status": "open",
         "visibility": "internal"
       }

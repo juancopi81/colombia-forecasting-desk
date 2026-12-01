@@ -22,8 +22,8 @@ identifiers:
   - comercio minorista
   - licencias de construcción
 current_view:
-  date: '2026-11-30'
-  text: "October national unemployment rose from 8.2% to 8.4% year over year. Employment fell from 59.7% to 58.1% and participation from 65.0% to 63.4%. The existing 55% call for unemployment below 8.2% resolved NO. Davivienda lists December 2 at 16:00 as its CREA EMPLEO application deadline for employer clients. The national program calendar remains unverified."
+  date: '2026-12-01'
+  text: "October building costs rose 7.76% from a year earlier, up from 7.12% in September. The official gazette published procedures for two targeted earthquake employment benefits. Payroll windows and current intake remain unverified. October national unemployment remains 8.4% versus 8.2% a year earlier."
   confidence: confirmed
 next_trigger:
   date: '2026-12-03'
@@ -35,6 +35,12 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-01'
+  change: "The October DANE annex shows national building costs up 7.76% year over year, compared with 7.12% in September and October consumer inflation of 6.30%. Costs rose 0.20% on the month. The increase can put pressure on project budgets, while actual home prices and bids depend on separate evidence."
+  source_url: https://www.dane.gov.co/files/operaciones/ICOCED/anex-ICOCED-oct2026.xlsx
+- date: '2026-12-01'
+  change: "Resolution 3662, signed October 13, appeared in the November 30 gazette. It adopts separate payroll and job-loss procedures for August 10 earthquake victims. The Labor Ministry sets payroll windows subject to funding and compensation funds handle job-loss assistance. Complete operative annex publication, currently available intake and payments remain unverified. The separate CREA EMPLEO program retains its own local intake dates."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.707
 - date: '2026-11-30'
   change: "DANE’s November 30 first October bulletin reports national original unemployment at 8.4%, above the October 2025 rate of 8.2%. The share employed and participation each fell 1.6 percentage points year over year. The unchanged 55% below-8.2% call resolved NO through the guarded family resolver. The new GEIH annex gives current revised history. It did not supply the resolution."
   source_url: https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIH-oct2026.pdf

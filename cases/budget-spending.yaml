@@ -22,17 +22,23 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-11-30'
-  text: "Congress approved the 2026 supplementary budget, adding about COP 3.8 trillion and reallocating COP 1.47 trillion. Presidential sanction and disbursements await verification. The House schedules a meeting of coordinators and rapporteurs on the separate economic-rescue bill. Its proposed VAT refunds remain under study. The November 27 pension-annuity rule is separate, and observed transfers remain unknown."
+  date: '2026-12-01'
+  text: "Both chambers list second debate on the 2027–28 royalties budget. The royalties oversight and economic-rescue bills remain separate. Congress approved the 2026 supplementary budget, including about COP 1.1 trillion for Colombia Mayor. Presidential sanction and disbursements await verification."
   confidence: confirmed
 next_trigger:
   date: null
-  event: Check for presidential sanction and publication of the supplementary budget, implementation or transfers,
-    the separate economic-rescue bill’s next committee step, and any annuity-reserve commitments.
+  event: Check the royalties budget’s certified votes, sanction and disbursements for the supplementary budget,
+    and the economic-rescue bill’s next substantive committee step.
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-01'
+  change: "The December 1 agendas list second debate for the royalties budget PL 422/2026 Cámara and PL 290/2026 Senado. The oversight staffing bill PL 499/2026 Cámara and PL 288/2026 Senado has a separate identity and record. Certified outcomes remain unverified."
+  source_url: https://www.senado.gov.co/index.php/documentos/senado-prensa/agenda-legislativa-actual/9801-agenda-legislativa-del-30-de-noviembre-al-04-de-diciembre-de-2026-1/file#project-4
+- date: '2026-12-01'
+  change: "October DIAN gross tax receipts were COP 20.29 trillion, 8.28% above the same month last year. September annual growth was 9.17%. These receipts measure collections for distinct periods. The latest verified November 25 bond auction still does not establish authority to spend or actual program disbursements."
+  source_url: https://www.dian.gov.co/dian/cifras/Paginas/EstadisticasRecaudo.aspx
 - date: '2026-11-30'
   change: "The House consolidated agenda lists a PL 477/2026 Cámara and PL 328/2026 Senado coordinators’ and rapporteurs’ meeting in connection with initial first-debate study. The entry establishes scheduled preparation. Certified votes and adopted text remain unverified. The two official publication feeds timed out, including coverage relevant to the separate supplementary budget’s sanction."
   source_url: https://www.camara.gov.co/wp-content/uploads/2026/11/AGENDA-LEGISLATIVA-SEMANA-DEL-30-DE-NOVIEMBRE-AL-4-DE-DICIEMBRE-DE-2026.pdf#project-1
