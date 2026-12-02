@@ -22,17 +22,23 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-01'
-  text: "Both chambers list second debate on the 2027–28 royalties budget. The royalties oversight and economic-rescue bills remain separate. Congress approved the 2026 supplementary budget, including about COP 1.1 trillion for Colombia Mayor. Presidential sanction and disbursements await verification."
+  date: '2026-12-02'
+  text: "The 2026 supplementary budget took effect December 1, adding COP 3.86 trillion. Prosperidad Social identifies about COP 1.1 trillion for Colombia Mayor. Payment dates remain unverified. The House agenda lists continued study of the economic-rescue bill. The royalties budget still awaits verified chamber outcomes."
   confidence: confirmed
 next_trigger:
   date: null
-  event: Check the royalties budget’s certified votes, sanction and disbursements for the supplementary budget,
-    and the economic-rescue bill’s next substantive committee step.
+  event: Check for the Colombia Mayor payment announcement, certified royalties budget votes and the next
+    substantive committee step on the economic-rescue bill.
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-02'
+  change: "Law 2642 was sanctioned and published on December 1. It adds COP 3.857426 trillion, including COP 1.149 trillion for Prosperidad Social’s broader inclusion program, and reallocates COP 1.46629 trillion. Article 5 sets a separate conditional, refundable funding route for Colombia Mayor. Payment dates and disbursements are unverified."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.709
+- date: '2026-12-02'
+  change: "The revised House agenda lists December 2 continuation of first-debate study and discussion of the economic-rescue proposal, PL 477/2026 Cámara and PL 328/2026 Senado. No certified action or adopted tax terms are verified."
+  source_url: https://www.camara.gov.co/wp-content/uploads/2026/12/AGENDA-LEGISLATIVA-SEMANA-DEL-30-DE-NOVIEMBRE-AL-4-DE-DICIEMBRE-DE-2026.-1.pdf#project-1
 - date: '2026-12-01'
   change: "The December 1 agendas list second debate for the royalties budget PL 422/2026 Cámara and PL 290/2026 Senado. The oversight staffing bill PL 499/2026 Cámara and PL 288/2026 Senado has a separate identity and record. Certified outcomes remain unverified."
   source_url: https://www.senado.gov.co/index.php/documentos/senado-prensa/agenda-legislativa-actual/9801-agenda-legislativa-del-30-de-noviembre-al-04-de-diciembre-de-2026-1/file#project-4

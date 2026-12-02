@@ -16,16 +16,22 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-11-30'
-  text: "XM coverage resumed. Useful reservoir volume was 74.94% on November 29, versus 75.98% on November 25. Wholesale spot was COP 910.49/kWh on November 27, versus COP 858.47/kWh on November 23. Demand was 259.17 GWh on November 25. The measures have different observation dates. Retail bill changes and supply risk remain unverified."
+  date: '2026-12-02'
+  text: "The 2026 budget supplement sets up to COP 1.2 trillion in recoverable financing for AIR-E electricity service. Actual transfers remain unverified. Useful reservoirs rose to 76.15% on December 1, and wholesale spot fell to COP 761.99/kWh on November 29. Retail bills and service effects require separate evidence."
   confidence: confirmed
 next_trigger:
   date: null
-  event: A new official supply measure or a material reservoir or price change appears.
+  event: An official AIR-E disbursement or service report, new supply measure, or material reservoir or price change appears.
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-02'
+  change: "Article 7 of Law 2642 makes AIR-E liable to repay the public sector fund for amounts actually disbursed under the up-to-COP 1.2 trillion authorization. It establishes neither disbursement nor a tariff change."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.709
+- date: '2026-12-02'
+  change: "XM reports December 1 useful reservoirs at 76.15% versus 74.71% on November 30, and November 29 wholesale spot at COP 761.99/kWh versus COP 823.02/kWh November 28. Electricity demand was 260.59 GWh on November 27. The series have different clocks."
+  source_url: https://portalxm-cal.xm.com.co/
 - date: '2026-11-30'
   change: "All three XM components returned after Friday’s collection failure. Spot increased COP 52.02/kWh from November 23 to 27 and reservoirs fell 1.04 percentage points from November 25 to 29. Demand refers to November 25 and does not by itself establish a normalized growth or supply trend."
   source_url: https://portalxm-cal.xm.com.co/
