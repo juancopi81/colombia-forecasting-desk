@@ -22,12 +22,13 @@ identifiers:
   - comercio minorista
   - licencias de construcción
 current_view:
-  date: '2026-12-01'
-  text: "October building costs rose 7.76% from a year earlier, up from 7.12% in September. The official gazette published procedures for two targeted earthquake employment benefits. Payroll windows and current intake remain unverified. October national unemployment remains 8.4% versus 8.2% a year earlier."
+  date: '2026-12-03'
+  text: "October goods exports rose 19.1% from a year earlier, following 16.4% in September. Fuel and extractive receipts led the gain. October’s goods balance remains unverified. Comfamiliar Huila accepts eligible earthquake job-loss applications through December 31, including people already unemployed before the earthquake."
   confidence: confirmed
 next_trigger:
-  date: '2026-12-03'
-  event: Verify DANE’s next goods export release and compare subsequent national jobs, employment and participation readings at matching periods.
+  date: '2026-12-22'
+  event: Check the official October goods balance when October imports are released and compare later
+    national jobs and participation readings at matching periods.
 forecast_ids:
 - family_unemployment_down_yoy_2026-10-30
 - family_ise_annual_up_2026-11-17
@@ -35,6 +36,12 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-03'
+  change: "DANE reported October goods exports of USD 5,120.4 million FOB, below September’s USD 5,410.7 million. Year-over-year growth rose from 16.4% to 19.1%. Fuel and extractive receipts rose 44.8% and accounted for 42.6% of exports. The official goods balance still covers September."
+  source_url: https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-internacional/exportaciones
+- date: '2026-12-02'
+  change: "The post-brief correction confirms the Comfamiliar Huila job-loss benefit accepts free applications through December 31 from eligible applicants who are unemployed, have no income, are registered as affected by the August 10 earthquake and last contributed to that fund. Applicants could have been unemployed before the earthquake. Processing follows filing order and available funds."
+  source_url: https://comfamiliarhuila.com/mecanismo-de-proteccion-al-cesante/transferencia-economica-extraordinaria/
 - date: '2026-12-01'
   change: "The October DANE annex shows national building costs up 7.76% year over year, compared with 7.12% in September and October consumer inflation of 6.30%. Costs rose 0.20% on the month. The increase can put pressure on project budgets, while actual home prices and bids depend on separate evidence."
   source_url: https://www.dane.gov.co/files/operaciones/ICOCED/anex-ICOCED-oct2026.xlsx

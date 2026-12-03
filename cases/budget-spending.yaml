@@ -2,8 +2,7 @@ schema_version: case_file.v1
 case_id: budget-spending
 plain_title: The spending cut and next year’s budget
 plain_summary: Budget decrees and distinct fiscal proposals change or could change public spending and
-  household taxes. The economic-rescue bill proposes income-based VAT refunds; its adoption remains unverified,
-  separately from the supplementary 2026 budget.
+  household taxes. The original economic-rescue bill proposed income-based VAT refunds; the majority first-debate report instead proposes a targeted pilot that waives VAT at checkout. Adoption remains unverified. The supplementary 2026 budget and the 2027–28 royalties budget are separate.
 why_it_matters: Budget authority can change public services and project funding.
 who_is_affected: Public bodies, contractors and users of public services.
 identifiers:
@@ -12,6 +11,8 @@ identifiers:
   - PL 280/2026 Senado
   - PL 477/2026 Cámara
   - PL 328/2026 Senado
+  - PL 422/2026 Cámara
+  - PL 290/2026 Senado
   decrees:
   - Decreto 1585/2026
   - Decreto 1599/2026
@@ -22,17 +23,26 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-02'
-  text: "The 2026 supplementary budget took effect December 1, adding COP 3.86 trillion. Prosperidad Social identifies about COP 1.1 trillion for Colombia Mayor. Payment dates remain unverified. The House agenda lists continued study of the economic-rescue bill. The royalties budget still awaits verified chamber outcomes."
+  date: '2026-12-03'
+  text: "The economic-rescue bill’s positive report proposes a one-year checkout VAT pilot in selected municipalities after the filed bill proposed wider refunds. Committee approval remains unverified. The Senate reports plenary passage of the separate 2027–28 royalties budget; sanction and publication remain unverified. The 2026 budget supplement is in force, and Colombia Mayor payment dates remain unverified."
   confidence: confirmed
 next_trigger:
   date: null
-  event: Check for the Colombia Mayor payment announcement, certified royalties budget votes and the next
-    substantive committee step on the economic-rescue bill.
+  event: Check the certified economic-rescue committee decision and adopted VAT text, the Colombia Mayor
+    payment announcement and the final royalties text, sanction and publication.
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-03'
+  change: "The Senate press office reports that the plenary approved the separate 2027–28 royalties budget (PL 422/2026 Cámara and PL 290/2026 Senado) on December 2 by 54–11, with a headline amount of about COP 27.5 trillion. The Cámara docket lists Acta 34 for December 2. Final text, sanction, publication and disbursement were not verified in this review."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7796-senado-aprobo-27-5-billones-de-regalias-para-los-anos-2027-y-2028
+- date: '2026-12-03'
+  change: "December 2 Gaceta 1972 gives the positive first-debate proposal for PL 477/2026 Cámara and PL 328/2026 Senado. Article 45 proposes IVA Cero for selected people in poverty or economic vulnerability in designated municipalities, with a 12-month pilot, checkout relief up to three tax units per person each month and compatibility with existing statutory compensation. The filed bill proposed a wider income-based VAT refund."
+  source_url: https://svrpubindc.imprenta.gov.co/gacetas/index.xhtml?gaceta=1972
+- date: '2026-12-03'
+  change: "Gacetas 1973 and 1974 discuss the earlier EfectIVA refund in their comparison material. The separately submitted alternative articles omit both new household VAT mechanisms. Committee adoption and fiscal effects remain unverified."
+  source_url: https://svrpubindc.imprenta.gov.co/gacetas/index.xhtml?gaceta=1974
 - date: '2026-12-02'
   change: "Law 2642 was sanctioned and published on December 1. It adds COP 3.857426 trillion, including COP 1.149 trillion for Prosperidad Social’s broader inclusion program, and reallocates COP 1.46629 trillion. Article 5 sets a separate conditional, refundable funding route for Colombia Mayor. Payment dates and disbursements are unverified."
   source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.709
