@@ -36,6 +36,22 @@ def forecast(identity="old", *, created="2026-09-01T15:00:00Z", resolved="2026-1
     return {"forecast_id": identity, "created_at": created, "run_date": created[:10], "question": "Will the official rate rise?", "status": "resolved", "resolved_at": resolved, "resolution_deadline": "2026-10-20", "resolution_check_window_end": "2026-10-23", "probability": 0.6, "outcome": "YES", "brier_score": 0.16, "baseline": {"probability": 0.5}}
 
 
+@pytest.mark.parametrize(
+    ("week", "as_of", "markdown_dates", "html_dates"),
+    [
+        ("2026-W49", "2026-12-04", "Nov 30–Dec 04, 2026", "November 30–December 04, 2026"),
+        ("2026-W01", "2026-01-02", "Dec 29, 2025–Jan 02, 2026", "December 29, 2025–January 02, 2026"),
+    ],
+)
+def test_v2_weekly_headings_show_both_months_and_years(week, as_of, markdown_dates, html_dates):
+    fixture_path = SHARED.parent / "brief_charts" / "weekly_brief.v2.json"
+    brief = json.loads(fixture_path.read_text())
+    brief.update(week=week, as_of=as_of, next_week=[])
+
+    assert render_weekly_brief(brief).startswith(f"# The week in Colombia — {markdown_dates}\n")
+    assert f'<p class="dates">{html_dates} · As of {as_of}</p>' in render_weekly_html(brief)
+
+
 def test_weekly_facts_deduplicate_and_exclude_later_runs(tmp_path):
     make_run(tmp_path, "2026-10-19", value=0.04)
     make_run(tmp_path, "2026-10-20")

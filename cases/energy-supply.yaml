@@ -16,8 +16,8 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-12-02'
-  text: "The 2026 budget supplement sets up to COP 1.2 trillion in recoverable financing for AIR-E electricity service. Actual transfers remain unverified. Useful reservoirs rose to 76.15% on December 1, and wholesale spot fell to COP 761.99/kWh on November 29. Retail bills and service effects require separate evidence."
+  date: '2026-12-04'
+  text: "XM’s December 1 national wholesale price rose to COP 995.97/kWh from COP 805.94 on November 30. Useful reservoir volume eased to 73.60% on December 3. Actual transfers under the budget supplement’s AIR-E authorization and effects on service or household bills remain unverified."
   confidence: confirmed
 next_trigger:
   date: null
@@ -26,6 +26,9 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-04'
+  change: "The weighted national wholesale price rose from COP 805.94/kWh November 30 to COP 995.97 December 1. Useful reservoir volume moved from 73.73% December 2 to 73.60% December 3. The series have different dates. The latest demand comparison is Monday against Sunday and does not establish normalized growth."
+  source_url: https://portalxm-cal.xm.com.co/
 - date: '2026-12-02'
   change: "Article 7 of Law 2642 makes AIR-E liable to repay the public sector fund for amounts actually disbursed under the up-to-COP 1.2 trillion authorization. It establishes neither disbursement nor a tariff change."
   source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.709

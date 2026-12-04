@@ -2,7 +2,7 @@ schema_version: case_file.v1
 case_id: budget-spending
 plain_title: The spending cut and next year’s budget
 plain_summary: Budget decrees and distinct fiscal proposals change or could change public spending and
-  household taxes. The original economic-rescue bill proposed income-based VAT refunds; the majority first-debate report instead proposes a targeted pilot that waives VAT at checkout. Adoption remains unverified. The supplementary 2026 budget and the 2027–28 royalties budget are separate.
+  household taxes. The Senate reports first-debate passage of the economic-rescue bill. The adopted wording on household VAT relief remains unverified. The supplementary 2026 budget, the 2027–28 royalties budget and the royalties oversight staffing bill have separate records.
 why_it_matters: Budget authority can change public services and project funding.
 who_is_affected: Public bodies, contractors and users of public services.
 identifiers:
@@ -13,6 +13,8 @@ identifiers:
   - PL 328/2026 Senado
   - PL 422/2026 Cámara
   - PL 290/2026 Senado
+  - PL 499/2026 Cámara
+  - PL 288/2026 Senado
   decrees:
   - Decreto 1585/2026
   - Decreto 1599/2026
@@ -23,17 +25,23 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-03'
-  text: "The economic-rescue bill’s positive report proposes a one-year checkout VAT pilot in selected municipalities after the filed bill proposed wider refunds. Committee approval remains unverified. The Senate reports plenary passage of the separate 2027–28 royalties budget; sanction and publication remain unverified. The 2026 budget supplement is in force, and Colombia Mayor payment dates remain unverified."
+  date: '2026-12-04'
+  text: "The Senate reports that joint committees passed the economic-rescue bill in first debate, including taxes on beer and sugary drinks. The exact adopted VAT wording and plenary dates remain unverified. The distinct royalties oversight bill now appears at plenary stage in the House docket. Sanction of the separate royalties budget and Colombia Mayor payment dates remain unverified."
   confidence: confirmed
 next_trigger:
   date: null
-  event: Check the certified economic-rescue committee decision and adopted VAT text, the Colombia Mayor
-    payment announcement and the final royalties text, sanction and publication.
+  event: Check the adopted economic-rescue text and official plenary orders, the royalties oversight vote,
+    the separate royalties budget’s publication and the Colombia Mayor payment announcement.
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-04'
+  change: "The Senate reports that the joint economic committees approved PL 477/2026 Cámara and PL 328/2026 Senado in blocks early Friday, including alcohol and sugary-drink tax measures. The House docket still lists committee stage. The adopted household VAT text and certified votes are missing from the reviewed sources. The Senate expects plenary consideration the week of December 14 without giving an exact vote date."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7806-ley-de-rescate-economico-pasa-a-plenarias-de-senado-y-camara
+- date: '2026-12-04'
+  change: "The Cámara registry for the distinct royalties oversight staffing bill PL 499/2026 Cámara and PL 288/2026 Senado now says Trámite en Plenaria, after listing committee stage on December 3. There is no exact plenary clock in the reviewed records."
+  source_url: https://www.camara.gov.co/vigilancia-y-control-regalias-2027-2028
 - date: '2026-12-03'
   change: "The Senate press office reports that the plenary approved the separate 2027–28 royalties budget (PL 422/2026 Cámara and PL 290/2026 Senado) on December 2 by 54–11, with a headline amount of about COP 27.5 trillion. The Cámara docket lists Acta 34 for December 2. Final text, sanction, publication and disbursement were not verified in this review."
   source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7796-senado-aprobo-27-5-billones-de-regalias-para-los-anos-2027-y-2028

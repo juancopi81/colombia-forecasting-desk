@@ -455,9 +455,19 @@ def _md(value: str) -> str:
     return re.sub(r"([\\`*_{}\[\]()#+!<>])", r"\\\1", " ".join(value.split()))
 
 
-def _markdown(brief: dict[str, Any], chart_data: dict | None = None, chart_image_path: str = "brief_chart.png") -> str:
+def _week_date_range(brief: dict[str, Any], month_format: str) -> str:
     start, friday = week_bounds(brief["week"])
-    lines = [f"# The week in Colombia — {start:%b %d}–{friday:%d}, {start.year}", "", f"**Big picture:** {_md(brief['big_picture'])}"]
+    first_day = start.strftime(f"{month_format} %d")
+    if brief["schema_version"] == "weekly_brief.v1" or start.month == friday.month:
+        return f"{first_day}–{friday:%d}, {start.year}"
+    last_day = friday.strftime(f"{month_format} %d")
+    if start.year != friday.year:
+        return f"{first_day}, {start.year}–{last_day}, {friday.year}"
+    return f"{first_day}–{last_day}, {friday.year}"
+
+
+def _markdown(brief: dict[str, Any], chart_data: dict | None = None, chart_image_path: str = "brief_chart.png") -> str:
+    lines = [f"# The week in Colombia — {_week_date_range(brief, '%b')}", "", f"**Big picture:** {_md(brief['big_picture'])}"]
     for number, story in enumerate(brief["top_stories"], 1):
         url = quote(story["source_url"], safe=":/?#[]@!$&'*+,;=%")
         lines.extend(["", f"**{number}. {_md(story['title'])}.** {_md(story['what_happened'])} "
@@ -609,8 +619,7 @@ def render_weekly_html(brief: dict[str, Any], *, chart_data: dict | None = None)
     if issues:
         raise ValueError("; ".join(issues))
     esc = lambda value: html.escape(" ".join(str(value).split()), quote=True)
-    start, friday = week_bounds(brief["week"])
-    parts = ['<main><p class="kicker">Colombia Forecasting Desk</p>', f'<h1>The week in Colombia</h1><p class="dates">{start:%B %d}–{friday:%d}, {start.year} · As of {esc(brief["as_of"])}</p>',
+    parts = ['<main><p class="kicker">Colombia Forecasting Desk</p>', f'<h1>The week in Colombia</h1><p class="dates">{_week_date_range(brief, "%B")} · As of {esc(brief["as_of"])}</p>',
              f'<p class="big-picture">{esc(brief["big_picture"])}</p>']
     for number, story in enumerate(brief["top_stories"], 1):
         parts.append(f'<section><h2>{number}. {esc(story["title"])}</h2><p>{esc(story["what_happened"])} '

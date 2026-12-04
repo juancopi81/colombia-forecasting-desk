@@ -16,8 +16,8 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-12-01'
-  text: "October annual inflation is 6.30%. The desk assigns a 60% chance that November’s first print exceeds it, based on the matched survey point estimate and prior-year base month. The policy rate remains 12.25%. The December 1 official dollar rate is COP 3,495.77, down 0.29% over seven days."
+  date: '2026-12-04'
+  text: "October annual inflation remains 6.30%, and the existing internal call gives a 60% chance that November’s first release exceeds it. The policy rate is 12.25%. The official dollar rate rose to COP 3,517.43 on December 4 from COP 3,468.37 the day before, while remaining 3.12% below its seven-day reference."
   confidence: confirmed
 next_trigger:
   date: '2026-12-07'
@@ -30,6 +30,9 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-04'
+  change: "The official dollar reference rose 1.41% and remained down 3.12% over seven days. The policy rate and annual inflation readings still imply a 5.95-point ex-post spread. Causes, retail-price effects and the next board outcome remain unverified."
+  source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3
 - date: '2026-12-01'
   change: "Recorded a prospective 60% internal call for November headline CPI above October’s 6.30%. The Fedesarrollo–bvc November annual median was 6.53% and the November 2025 headline monthly base was 0.07%. Yesterday’s written skip is preserved. The median provides directional context and the baseline stays an explicitly uninformative 50/50."
   source_url: https://www.dane.gov.co/index.php/calendario/icalrepeat.detail/2026/12/07/10229/-/indice-de-precios-al-consumidor-ipc
