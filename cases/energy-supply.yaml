@@ -16,8 +16,8 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-12-04'
-  text: "XM’s December 1 national wholesale price rose to COP 995.97/kWh from COP 805.94 on November 30. Useful reservoir volume eased to 73.60% on December 3. Actual transfers under the budget supplement’s AIR-E authorization and effects on service or household bills remain unverified."
+  date: '2026-12-09'
+  text: "XM’s national wholesale price fell for a second day, from COP 1,266.81/kWh on December 4 to COP 1,094.69 on December 6. Useful reservoirs were 74.73% on December 8. Household electricity prices rose 4.01% in November. December household tariffs and transfers to AIR-E remain unverified."
   confidence: confirmed
 next_trigger:
   date: null
@@ -26,6 +26,18 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-09'
+  change: "The December 6 national wholesale price fell 5.7% from December 5 and 13.6% from December 4. Useful reservoirs rose from 74.58% on December 7 to 74.73% on December 8. These separately dated observations leave the drivers and retail effect unknown."
+  source_url: https://portalxm-cal.xm.com.co/
+- date: '2026-12-08'
+  change: "The December 5 XM national spot price fell 8.4% from December 4, and the December 7 useful reservoir share was 0.91 percentage points above December 6. The observations use different dates. No tariff or service change has been verified from these movements."
+  source_url: https://portalxm-cal.xm.com.co/
+- date: '2026-12-08'
+  change: "DANE's national household electricity subcategory rose 4.01% in November and contributed 0.14 percentage points to monthly inflation. This observation predates the early-December spot moves."
+  source_url: https://www.dane.gov.co/files/operaciones/IPC/nov2026/bol-IPC-nov2026.pdf
+- date: '2026-12-07'
+  change: "XM’s weighted national spot price increased by COP 270.84/kWh, about 27%, between December 1 and 4. The December 3 and 6 reservoir readings barely changed. The two series have separate dates. Retail pass-through and dispatch drivers need separate evidence."
+  source_url: https://portalxm-cal.xm.com.co/
 - date: '2026-12-04'
   change: "The weighted national wholesale price rose from COP 805.94/kWh November 30 to COP 995.97 December 1. Useful reservoir volume moved from 73.73% December 2 to 73.60% December 3. The series have different dates. The latest demand comparison is Monday against Sunday and does not establish normalized growth."
   source_url: https://portalxm-cal.xm.com.co/

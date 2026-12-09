@@ -16,13 +16,13 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-12-04'
-  text: "October annual inflation remains 6.30%, and the existing internal call gives a 60% chance that November’s first release exceeds it. The policy rate is 12.25%. The official dollar rate rose to COP 3,517.43 on December 4 from COP 3,468.37 the day before, while remaining 3.12% below its seven-day reference."
+  date: '2026-12-08'
+  text: "Annual inflation rose from 6.30% in October to 6.62% in November, its highest November reading since 2023. Prices rose 0.37% in the month, led by housing and utilities and by restaurants and hotels. The recorded 60% call resolved yes. The policy rate remains 12.25% ahead of the December 18 meeting."
   confidence: confirmed
 next_trigger:
-  date: '2026-12-07'
-  event: DANE schedules November headline inflation for December 7 at 18:00 Bogotá. BanRep lists
-    its December 18 policy meeting.
+  date: '2026-12-11'
+  event: DANE publishes inflation excluding food and regulated prices at 14:00 Bogotá.
+    The next BanRep policy meeting is December 18.
 forecast_ids:
 - family_banrep_rate_decision_2026-10-30
 - family_ipc_annual_up_2026-11-09
@@ -30,6 +30,12 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-08'
+  change: "DANE's December 7 first bulletin reports November annual inflation of 6.62%, versus 6.30% in October and 5.30% a year earlier. That clears the original 6.30% threshold. The internal 60% call resolved yes on December 8. Housing and utilities and restaurants and hotels contributed 0.33 percentage points of the 0.37% monthly rise."
+  source_url: https://www.dane.gov.co/files/operaciones/IPC/nov2026/bol-IPC-nov2026.pdf
+- date: '2026-12-08'
+  change: "The November annex reports an annual basket increase of 6.80% for poor households and 6.46% for high-income households. The national rate is above the November 2024 and 2025 readings and below November 2023."
+  source_url: https://www.dane.gov.co/files/operaciones/IPC/nov2026/anex-IPC-nov2026.xlsx
 - date: '2026-12-04'
   change: "The official dollar reference rose 1.41% and remained down 3.12% over seven days. The policy rate and annual inflation readings still imply a 5.95-point ex-post spread. Causes, retail-price effects and the next board outcome remain unverified."
   source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3
