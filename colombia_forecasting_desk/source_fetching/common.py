@@ -54,6 +54,7 @@ ELTIEMPO_COLOMBIA_SECTION_URL = "https://www.eltiempo.com/colombia"
 ELTIEMPO_SECTION_EXTRACTION = "eltiempo_colombia_section_html"
 BOT_BLOCK_MARKERS = (
     "Radware Bot Manager",
+    "Radware Captcha Page",
     "Radware Page",
     "validate.perfdrive.com",
     "Access denied",

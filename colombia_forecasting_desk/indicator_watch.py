@@ -18,16 +18,18 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import math
 import re
 import unicodedata
 import zipfile
 from calendar import monthrange
 from dataclasses import dataclass, replace
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from importlib import resources
 from typing import Any, Callable, Iterable
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
+from zoneinfo import ZoneInfo
 
 import httpx
 import pdfplumber
@@ -139,6 +141,7 @@ XM_API_SOURCE_URL = "https://github.com/EquipoAnaliticaXM/API_XM"
 XM_HOURLY_API_URL = "https://servapibi.xm.com.co/hourly"
 XM_DAILY_API_URL = "https://servapibi.xm.com.co/daily"
 XM_LOOKBACK_DAYS = 10
+XM_SPOT_LOOKBACK_DAYS = 14  # Allow for publication lag before the seven-day comparison.
 XM_MIN_FULL_DAY_DEMAND_GWH = 100
 ANH_CRUDE_RESOURCE_ID = "fdvb-hsrf"
 ANH_GAS_RESOURCE_ID = "5dux-bfvx"
@@ -2303,28 +2306,76 @@ def reservoir_component_from_xm_response(
     )
 
 
+def _xm_spot_price(item: dict[str, Any]) -> float | None:
+    entities = item.get("DailyEntities")
+    if not isinstance(entities, list) or len(entities) != 1:
+        return None
+    entity = entities[0]
+    if not isinstance(entity, dict) or entity.get("Id", "Sistema") != "Sistema":
+        return None
+    # XM returns decimal strings, including values with exactly three decimals.
+    try:
+        value = float(str(entity.get("Value")).replace(",", "."))
+    except ValueError:
+        return None
+    return value if math.isfinite(value) else None
+
+
 def spot_price_component_from_xm_response(
     payload: dict[str, Any],
 ) -> IndicatorComponent | None:
-    item = _latest_xm_item(payload.get("Items", []))
-    if item is None:
+    metric = payload.get("Metric")
+    if isinstance(metric, dict) and metric.get("Id") not in (None, "PPPrecBolsNaci"):
         return None
-    price = _daily_entity_value(item)
+    items = payload.get("Items")
+    if not isinstance(items, list):
+        return None
+    prices: dict[date, float | None] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        try:
+            day = date.fromisoformat(str(item.get("Date")))
+        except ValueError:
+            continue
+        value = _xm_spot_price(item)
+        if day in prices and prices[day] != value:
+            # Conflicting observations do not establish a price for this date.
+            value = None
+        prices[day] = value
+    if not prices:
+        return None
+    latest = max(prices)
+    price = prices[latest]
     if price is None:
         return None
-    price = round(price, 2)
-    period = str(item["Date"])
+    period = latest.isoformat()
+    headline = f"XM {period}: weighted national spot price {price:.2f} COP/kWh."
+    # Anchor the history to the observation. A later scan with no new price
+    # must not look like a revision simply because the request window moved.
+    week_ago = latest - timedelta(days=7)
+    history = []
+    for day, base in sorted(prices.items()):
+        if day < week_ago or base is None:
+            continue
+        point = {"date": day.isoformat(), "cop_per_kwh": base}
+        if day < latest and base > 0:
+            change = (price - base) / base * 100
+            point["change_to_latest_pct"] = round(change, 4)
+            if day == week_ago:
+                headline += f" {change:+.1f}% from {base:.2f} on {day}."
+        history.append(point)
     return _component(
         component_id="spot_price",
         name="Spot price",
         status="observed",
         source_name="XM",
-        source_url=XM_API_SOURCE_URL,
+        source_url="https://sinergox.xm.com.co/Paginas/Home.aspx",
         period=period,
         release_date=_iso_date_from_ymd(period),
-        headline=f"XM {period}: weighted national spot price {price:.2f} COP/kWh.",
-        values={"spot_price_cop_per_kwh": price},
-        next_step="Add scarcity-price spread when useful.",
+        headline=headline,
+        values={"spot_price_cop_per_kwh": round(price, 2), "spot_price_history": history},
+        next_step="Use dates from this XM response for spot-price comparisons.",
     )
 
 
@@ -2986,9 +3037,11 @@ def _fetch_xm_component(
     url: str,
     metric_id: str,
     parser: Callable[[dict[str, Any]], IndicatorComponent | None],
+    *,
+    end_date: date,
 ) -> IndicatorComponent:
-    end_date = datetime.now(timezone.utc).date()
-    start_date = end_date - timedelta(days=XM_LOOKBACK_DAYS)
+    lookback = XM_SPOT_LOOKBACK_DAYS if component_id == "spot_price" else XM_LOOKBACK_DAYS
+    start_date = end_date - timedelta(days=lookback)
     try:
         response = client.post(
             url,
@@ -3191,8 +3244,9 @@ def fetch_structured_indicator_observations(
         external_trade = external_trade_observation_from_components(trade_components)
         if external_trade:
             observations.append(external_trade)
+        xm_date = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/Bogota")).date()
         energy_components = [
-            _fetch_xm_component(client, component_id, url, metric_id, parser)
+            _fetch_xm_component(client, component_id, url, metric_id, parser, end_date=xm_date)
             for component_id, url, metric_id, parser in _XM_ENERGY_COMPONENTS
         ]
         energy = energy_system_observation_from_components(energy_components)

@@ -121,6 +121,14 @@ def test_markdown_keeps_numeric_prose_without_allowing_authored_markup(
     assert f"\n\n{expected}\n" in render_reader_brief(brief)
 
 
+def test_markdown_links_the_complete_dian_address(brief):
+    address = "subdir_recaudo@dian.gov.co"
+    brief["changes"][0]["why_it_matters"] = f"Anyone can comment by emailing {address}."
+    rendered = render_reader_brief(brief)
+    assert f"emailing [{address}](mailto:{address}). Affected:" in rendered
+    assert r"subdir\_" not in rendered
+
+
 def test_unsafe_url_cannot_be_interpreted_as_markup(brief):
     brief["changes"][0]["source_url"] = 'https://example.gov.co/" onmouseover="alert(1)'
     assert validate_reader_brief(brief)

@@ -6,7 +6,7 @@ import re
 from typing import Any, Iterable
 from urllib.parse import quote
 
-from .plain_language import record_check_label, validate_plain_text, word_count
+from .plain_language import markdown_prose, record_check_label, validate_plain_text, word_count
 from .schemas.reader_brief import validate as validate_schema
 from .brief_charts import chart_html, chart_markdown, selected_chart, validate_chart_decision
 
@@ -16,7 +16,7 @@ def _text(value: str) -> str:
 
 
 def _md(value: str) -> str:
-    escaped = re.sub(r"([\\`*_{}\[\]#!<>])", r"\\\1", _text(value))
+    escaped = markdown_prose(value)
     # Parentheses and plus signs are ordinary prose except in leading list markers.
     escaped = re.sub(r"^\+(?=\s|$)", r"\\+", escaped)
     return re.sub(r"^(\d{1,9})\)(?=\s|$)", r"\1\\)", escaped)

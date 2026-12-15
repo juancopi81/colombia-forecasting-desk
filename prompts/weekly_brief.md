@@ -11,6 +11,8 @@ cutoff run's cases_snapshot, never from live cases. Earlier weeks may lack these
 snapshots or watchlist outputs; acknowledge those gaps. Preserve explicit parser
 corrections and distinguish them from a new official release or official revision.
 Repetition is not a new story. A missing calendar entry is not cancellation.
+For XM spot prices, use the latest eligible `spot_price_history` containing
+both dates. Omit comparisons that would mix observations from different pulls.
 
 Author `weekly_brief.json` using weekly_brief.v2 and the chart contract in
 `docs/BRIEF_CHART_CONTRACT.md` and `tests/fixtures/brief_charts/weekly_brief.v2.json`.

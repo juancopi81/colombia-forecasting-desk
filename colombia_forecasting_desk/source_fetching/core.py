@@ -19,6 +19,18 @@ from .socrata import *
 
 
 def fetch_html(source: Metasource, client: httpx.Client) -> list[RawItem]:
+    if source.id == "banrep_junta_calendar":
+        try:
+            items = _fetch_html_once(source, client)
+        except DynamicShellError:
+            items = []
+        if items:
+            return items
+        logger.warning("No rate decisions parsed from %s, retrying once", source.id)
+    return _fetch_html_once(source, client)
+
+
+def _fetch_html_once(source: Metasource, client: httpx.Client) -> list[RawItem]:
     fetched_at = _now_iso()
     if source.id == "banrep_eme_expectations" and urlsplit(source.url).hostname == "suameca.banrep.gov.co":
         with httpx.Client(timeout=30, follow_redirects=True, verify=banrep_ssl_context()) as eme_client:

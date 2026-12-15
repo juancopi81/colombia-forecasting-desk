@@ -23,6 +23,7 @@ from colombia_forecasting_desk.indicator_watch import (
     energy_system_observation_from_components,
     exports_component_from_html,
     external_trade_observation_from_components,
+    fetch_structured_indicator_observations,
     fiscal_tax_observation_from_dian_xlsx,
     fiscal_tax_observation_from_components,
     fiscalized_gas_component_from_anh_rows,
@@ -1133,6 +1134,67 @@ def test_energy_components_from_xm_responses_build_bundle() -> None:
     assert bundle.period == "2026-05-03"
     assert bundle.values["observed_components"] == 3
     assert bundle.values["components"]["electricity_demand"]["demand_gwh"] == 240.0
+
+
+def _spot_row(day: str, price: str) -> dict:
+    return {"Date": day, "DailyEntities": [{"Id": "Sistema", "Value": price}]}
+
+
+def test_spot_comparisons_use_one_query_and_unrounded_revised_prices(monkeypatch):
+    requests = []
+
+    def handler(request):
+        if request.method == "POST" and request.url.host == "servapibi.xm.com.co":
+            query = json.loads(request.content)
+            if query["MetricId"] == "PPPrecBolsNaci":
+                requests.append(query)
+                return httpx.Response(200, json={"Items": [
+                    _spot_row("2026-12-11", "921.91840"),
+                    _spot_row("2026-12-04", "1269.13476"),
+                    _spot_row("2026-12-08", "857.86259"),
+                ]})
+        return httpx.Response(503)
+
+    client_class = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kwargs: client_class(
+        transport=httpx.MockTransport(handler), **kwargs
+    ))
+    observations = fetch_structured_indicator_observations(
+        now=datetime(2026, 12, 15, 1, tzinfo=timezone.utc)
+    )
+    assert requests == [{
+        "MetricId": "PPPrecBolsNaci", "Entity": "Sistema",
+        "StartDate": "2026-11-30", "EndDate": "2026-12-14",
+    }]
+    energy = next(item for item in observations if item.indicator_id == "energy_system")
+    spot = next(part for part in energy.components if part.component_id == "spot_price")
+    assert spot.period == "2026-12-11"
+    assert spot.values["spot_price_cop_per_kwh"] == 921.92
+    assert "-27.4% from 1269.13 on 2026-12-04" in spot.headline
+    assert energy.values["components"]["spot_price"]["spot_price_history"] == [
+        {"date": "2026-12-04", "cop_per_kwh": 1269.13476, "change_to_latest_pct": -27.3585},
+        {"date": "2026-12-08", "cop_per_kwh": 857.86259, "change_to_latest_pct": 7.4669},
+        {"date": "2026-12-11", "cop_per_kwh": 921.9184},
+    ]
+
+
+def test_spot_history_excludes_ambiguous_prices_and_never_fills_a_missing_week():
+    rows = [
+        _spot_row("2026-12-03", "1000"),
+        _spot_row("2026-12-04", "900"),
+        _spot_row("2026-12-04", "901"),
+        _spot_row("2026-12-05", "NaN"),
+        _spot_row("2026-12-06", "0"),
+        _spot_row("2026-12-11", "921.918"),
+    ]
+    spot = spot_price_component_from_xm_response({"Items": rows})
+    assert spot is not None and "%" not in spot.headline
+    assert spot.values["spot_price_history"] == [
+        {"date": "2026-12-06", "cop_per_kwh": 0},
+        {"date": "2026-12-11", "cop_per_kwh": 921.918},
+    ]
+    rows.append(_spot_row("2026-12-11", "922"))
+    assert spot_price_component_from_xm_response({"Items": rows}) is None
 
 
 def test_anh_components_choose_latest_complete_period_and_build_bundle() -> None:

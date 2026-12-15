@@ -62,10 +62,17 @@ model's conclusion.
 5. Choose the case with the most consequential missing evidence after the initial review and perform one bounded
    official-source follow-up. Check no more than three official sources or
    spend no more than ten minutes. Record every source checked and the result.
+   For congressional outcomes, follow the article link and check the exact bill
+   in the registry using `scripts/capture_congress_followup.py` as described in
+   `docs/DAILY_READER_WORKFLOW.md`. Check the title, chamber numbers and dates
+   together. Report remaining gaps separately if either check fails.
 6. Select the best public-interest candidate and give it an explicit
    disposition.
 7. Decide whether one clean discretionary internal shadow forecast is justified.
    Scheduled family calls are handled separately through the reader workflow.
+
+For XM spot prices, use only `spot_price_history` from one response for all
+dates and changes. Earlier captures may carry superseded values.
 
 When a missing official document warrants it, use the optional `croma` MCP
 research tools within the same bounded follow-up. See

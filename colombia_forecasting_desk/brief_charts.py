@@ -376,7 +376,8 @@ def render_chart_svg(data: dict) -> str:
         label = f"{values[i]:.3g}"
         anchor = "start" if i == len(points) - 1 and len(label) <= 6 else "end"
         offset = 8 if anchor == "start" else -8
-        parts.append(f'<text x="{x(i) + offset:.2f}" y="{label_y[offset_index]:.2f}" text-anchor="{anchor}">{label}</text>')
+        parts.append(f'<text x="{x(i) + offset:.2f}" y="{label_y[offset_index]:.2f}" text-anchor="{anchor}" '
+                     f'paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">{label}</text>')
     ticks = sorted({0, (len(points) - 1) // 2, len(points) - 1})
     for i in ticks:
         label = points[i]["period"].replace("-Q", " Q")

@@ -12,6 +12,10 @@ INTERNAL_TOKENS = (
 _INTERNAL = re.compile(r"\b(?:" + "|".join(map(re.escape, INTERNAL_TOKENS)) + r")\b", re.I)
 _CODE = re.compile(r"\b(?:PL|PAL|Decreto|Resolución)\s*\d+(?:/\d+)?\b", re.I)
 _URL = re.compile(r"https?://\S+")
+_EMAIL = re.compile(
+    r"(?<![^\s(])([\w+-]+(?:\.[\w+-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})(?![\w@-]|\.\w)",
+    re.ASCII,
+)
 _DATASET_CODE = re.compile(r"\b[a-z0-9]{4}-[a-z0-9]{4}\b", re.I)
 DATASET_NAMES = {
     "jbjy-vk9h": "SECOP II contracts",
@@ -20,6 +24,18 @@ DATASET_NAMES = {
     "4n4q-k399": "recorded sanctions",
     "gdxc-w37w": "DANE's official place directory",
 }
+
+
+def markdown_prose(value: str, *, extra_escapes: str = "") -> str:
+    """Link plain email addresses before escaping underscores in surrounding prose."""
+    special = re.escape("\\`*_{}[]#!<>" + extra_escapes)
+    parts = _EMAIL.split(" ".join(value.split()))
+    for index, part in enumerate(parts):
+        if index % 2:
+            parts[index] = f"[{part}](mailto:{part})"
+        else:
+            parts[index] = re.sub(rf"([{special}])", r"\\\1", part)
+    return "".join(parts)
 
 
 def describe_datasets(text: str) -> str:

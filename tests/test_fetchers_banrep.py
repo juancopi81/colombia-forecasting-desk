@@ -3,7 +3,10 @@ from __future__ import annotations
 import io
 import json
 from pathlib import Path
+from unittest.mock import Mock
 import zipfile
+
+import pytest
 
 from colombia_forecasting_desk.config_loader import load_metasources
 from tests.fetcher_helpers import *  # noqa: F403
@@ -277,18 +280,23 @@ def _banrep_calendar_html() -> str:
     )
 
 
-def test_extract_banrep_calendar_keeps_only_policy_rate_decisions(
-    sample_source,
-) -> None:
-    source = replace(
+@pytest.fixture
+def banrep_calendar_source(sample_source):
+    return replace(
         sample_source,
         id="banrep_junta_calendar",
         name="BanRep Junta calendar",
         type="calendar",
+        fetch_method="html",
         url="https://www.banrep.gov.co/es/calendario-junta-directiva",
         trust_role="agenda_signal",
     )
 
+
+def test_extract_banrep_calendar_keeps_only_policy_rate_decisions(
+    banrep_calendar_source,
+) -> None:
+    source = banrep_calendar_source
     items = fetchers._extract_banrep_junta_calendar(
         _banrep_calendar_html(),
         source.url,
@@ -310,44 +318,80 @@ def test_extract_banrep_calendar_keeps_only_policy_rate_decisions(
     }
 
 
+@pytest.mark.parametrize(
+    "first_page",
+    [
+        None,
+        "",
+        "<html>Calendario Junta Directiva</html>",
+        _banrep_calendar_html().replace("Decisión sobre", "Informe sobre"),
+        "<app-root></app-root>",
+    ],
+    ids=["first-success", "blank", "missing-calendar", "no-decisions", "js-shell"],
+)
 def test_fetch_banrep_calendar_uses_structured_calendar_parser(
-    sample_source,
+    banrep_calendar_source,
+    first_page,
 ) -> None:
-    source = replace(
-        sample_source,
-        id="banrep_junta_calendar",
-        name="BanRep Junta calendar",
-        type="calendar",
-        url="https://www.banrep.gov.co/es/calendario-junta-directiva",
-        trust_role="agenda_signal",
-    )
-    transport = httpx.MockTransport(
-        lambda request: httpx.Response(
-            200,
-            text=_banrep_calendar_html(),
-            request=request,
-        )
-    )
+    source = banrep_calendar_source
+    requests = []
+
+    def handler(request):
+        requests.append(str(request.url))
+        if len(requests) == 1 and first_page is not None:
+            return httpx.Response(200, text=first_page)
+        return httpx.Response(200, text=_banrep_calendar_html())
+
+    transport = httpx.MockTransport(handler)
 
     with httpx.Client(transport=transport, follow_redirects=True) as client:
         items = fetch_html(source, client)
 
+    assert requests == [source.url] * (1 if first_page is None else 2)
     assert len(items) == 1
     assert items[0].metadata["scheduled_date"] == "2026-07-31"
 
 
-def test_fetch_banrep_calendar_uses_browser_on_bot_block(
-    sample_source,
-    monkeypatch,
+@pytest.mark.parametrize(
+    ("html", "expected_errors"),
+    [
+        ('<a href="/news">December 18 meeting</a>', []),
+        ("<app-root></app-root>", ["DynamicShellError"]),
+    ],
+    ids=["missing-calendar", "js-shell"],
+)
+def test_fetch_banrep_calendar_stops_after_one_empty_retry(
+    banrep_calendar_source,
+    html,
+    expected_errors,
 ) -> None:
-    source = replace(
-        sample_source,
-        id="banrep_junta_calendar",
-        name="BanRep Junta calendar",
-        type="calendar",
-        url="https://www.banrep.gov.co/es/calendario-junta-directiva",
-        trust_role="agenda_signal",
-    )
+    requests = []
+
+    def handler(request):
+        requests.append(str(request.url))
+        return httpx.Response(200, text=html)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        items, failures = fetchers.fetch_all([banrep_calendar_source], client)
+
+    assert requests == [banrep_calendar_source.url] * 2
+    assert items == []
+    assert [failure.error_class for failure in failures] == expected_errors
+
+
+@pytest.fixture(params=["Radware Bot Manager", "Radware Captcha Page"])
+def banrep_block_page(request):
+    return f"<html><head><title>{request.param}</title></head></html>"
+
+
+@pytest.mark.parametrize("empty_first", [False, True])
+def test_fetch_banrep_calendar_uses_browser_on_bot_block(
+    banrep_calendar_source,
+    banrep_block_page,
+    monkeypatch,
+    empty_first,
+) -> None:
+    source = banrep_calendar_source
     browser_item = RawItem(
         id="banrep-calendar-browser-item",
         source_id=source.id,
@@ -378,19 +422,42 @@ def test_fetch_banrep_calendar_uses_browser_on_bot_block(
         "_fetch_banrep_calendar_with_browser",
         fake_browser_fetch,
     )
-    transport = httpx.MockTransport(
-        lambda request: httpx.Response(200, text="<html>Radware Bot Manager</html>")
-    )
+    requests = []
+
+    def handler(request):
+        requests.append(str(request.url))
+        if empty_first and len(requests) == 1:
+            return httpx.Response(200, text="")
+        return httpx.Response(200, text=banrep_block_page)
+
+    transport = httpx.MockTransport(handler)
 
     with httpx.Client(transport=transport, follow_redirects=True) as client:
         items = fetch_html(source, client)
 
     assert items == [browser_item]
+    assert requests == [source.url] * (2 if empty_first else 1)
     assert calls == ["banrep_junta_calendar"]
+
+
+def test_banrep_calendar_reports_persistent_block(
+    banrep_calendar_source, banrep_block_page, monkeypatch,
+):
+    page = Mock()
+    page.content.return_value = banrep_block_page
+    monkeypatch.setattr(dane_fetchers, "_banrep_browser_page", lambda: (Mock(), Mock(), page))
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, text=banrep_block_page))
+    with httpx.Client(transport=transport) as client:
+        items, failures = fetchers.fetch_all([banrep_calendar_source], client)
+
+    page.goto.assert_called_once()
+    assert items == []
+    assert [failure.error_class for failure in failures] == ["BotBlockError"]
 
 
 def test_fetch_banrep_junta_uses_browser_on_bot_block(
     sample_source,
+    banrep_block_page,
     monkeypatch,
 ) -> None:
     source = replace(
@@ -426,7 +493,7 @@ def test_fetch_banrep_junta_uses_browser_on_bot_block(
     )
 
     transport = httpx.MockTransport(
-        lambda request: httpx.Response(200, text="<html>Radware Bot Manager</html>")
+        lambda request: httpx.Response(200, text=banrep_block_page)
     )
     with httpx.Client(transport=transport, follow_redirects=True) as client:
         items = fetch_html(source, client)

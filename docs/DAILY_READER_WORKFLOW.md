@@ -45,6 +45,15 @@ and challenge deterministic rankings. A calendar event or proposal is not an
 outcome. Treat failed, stale, link-only and unparsed sources as coverage gaps.
 Market rows and deterministic screens are context, not probability formulas.
 
+For XM, compare only dates present in a single `energy_system` card's
+`values.components.spot_price.spot_price_history`. Each `change_to_latest_pct`
+uses the unrounded price on that row and the latest date in the same response.
+Earlier runs can identify a comparison date, but XM can revise its price.
+If a date is missing, omit that comparison. Use the spot component's own date
+and source link. The BanRep decision calendar retries once on an empty result.
+If it stays empty, record the gap and keep any earlier date attributed to its
+original capture.
+
 Keep the current `candidate_questions.md`, `human_decisions.md`,
 `daily_comparison.md` and sampling bridge. Complete one bounded official-source
 follow-up on the case with the most consequential missing evidence: at most
@@ -53,6 +62,26 @@ unknown result. Author `agent_analysis.json` using
 [its contract](AGENT_ANALYSIS_CONTRACT.md) and `prompts/agent_analysis.md`.
 Review every triggered tension and at least one cross-bundle or unbundled
 relationship. Distinguish the public editorial decision from internal calls.
+
+For a congressional outcome, open the direct press article and check the exact
+bill in the legislative registry before reporting the outcome as unverified.
+Use the index to find the article link. The strict scan samples recent filings,
+so an older bill can be missing even after a new vote. Within the same follow-up
+budget, use the following command with the selected article and bill numbers.
+
+```bash
+./.venv/bin/python scripts/capture_congress_followup.py --article-url ARTICLE_URL --senate N/YYYY --house N/YYYY --output-dir runs/YYYY-MM-DD/sources/followup
+```
+
+Supply both chamber numbers when known, or omit the unknown one. For an older
+legislature specify `--legislature YYYY-YYYY`. Use a new output directory.
+The command reads one article, the Senate registry search and one matching
+detail page. Check the body against the bill title and chamber identifiers in
+`capture.json`. Exit 2 means partial coverage. Record each check and its direct
+URL in `official_source_follow_up.sources_checked` and the findings in
+`official_followup.md`. The saved originals and `receipts.json` support Friday
+review. Distinguish reported votes, registry status, adopted text and enactment.
+If the budget is spent, keep any headline-only lead out of confirmed changes.
 
 The optional [Croma MCP connection](CROMA_RESEARCH.md) can help retrieve a
 missing Gaceta document, full court ruling, tax doctrine or legal act during

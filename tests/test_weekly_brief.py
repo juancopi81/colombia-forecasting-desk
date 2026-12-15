@@ -212,6 +212,14 @@ def test_weekly_schema_render_caps_and_escaping(brief):
     assert validate_weekly_brief(brief)
 
 
+def test_weekly_markdown_links_addresses_but_escapes_surrounding_prose(brief):
+    brief["big_picture"] = "For tax_updates, email a_b@example.co (or c+d@example.co)."
+    assert (
+        r"For tax\_updates, email [a_b@example.co](mailto:a_b@example.co) "
+        r"\(or [c+d@example.co](mailto:c+d@example.co)\)."
+    ) in render_weekly_brief(brief)
+
+
 @pytest.mark.parametrize("render", [render_weekly_brief, render_weekly_html])
 @pytest.mark.parametrize("as_of, label", [
     ("2026-10-21", "record check scheduled for 2026-10-22"),
@@ -259,6 +267,22 @@ def test_historical_check_labels_use_bogota_cutoff_without_mutating_inputs(tmp_p
 def test_rendered_word_cap_is_not_a_json_character_count(brief):
     brief["top_stories"][0]["why_it_matters"] = " ".join(["growth"] * 450)
     assert any("450 words" in issue for issue in validate_weekly_brief(brief))
+
+
+@pytest.mark.parametrize("render", [render_weekly_brief, render_weekly_html])
+def test_weekly_v2_displays_upcoming_calls_once(brief, render):
+    brief.update(schema_version="weekly_brief.v2", chart_decision={"reason": "No chart needed.", "chart": None})
+    brief["next_week"] = [{"date": "2026-10-30", "event": "Rate decision", "our_call": {
+        "forecast_id": "upcoming", "probability": 0.6, "outcome": "the rate rises",
+    }}]
+    brief["open_forecasts"] = [
+        {"forecast_id": "upcoming", "plain_question": "Will the rate rise?", "probability": 0.6, "resolves_by": "2026-11-02"},
+        {"forecast_id": "waiting", "plain_question": "Did the bill clear committee?", "probability": 0.55, "resolves_by": "2026-10-20"},
+    ]
+    rendered = render(brief)
+    assert rendered.count("60%") == 1
+    assert "Did the bill clear committee?" in rendered
+    assert "Will the rate rise?" not in rendered
 
 
 def test_event_identity_and_open_records_are_checked(tmp_path, brief):

@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-from .plain_language import record_check_label, validate_plain_text, word_count
+from .plain_language import markdown_prose, record_check_label, validate_plain_text, word_count
 from .dedupe import canonicalize_url
 from .schemas.case_file import validate as validate_case
 from .schemas._common import iso_date, probability, text as nonempty_text
@@ -452,7 +452,7 @@ def build_weekly_facts(
 
 
 def _md(value: str) -> str:
-    return re.sub(r"([\\`*_{}\[\]()#+!<>])", r"\\\1", " ".join(value.split()))
+    return markdown_prose(value, extra_escapes="()+")
 
 
 def _week_date_range(brief: dict[str, Any], month_format: str) -> str:
@@ -466,6 +466,14 @@ def _week_date_range(brief: dict[str, Any], month_format: str) -> str:
     return f"{first_day}–{last_day}, {friday.year}"
 
 
+def _outstanding_forecasts(brief: dict[str, Any]) -> list[dict[str, Any]]:
+    open_forecasts = brief.get("open_forecasts", [])
+    if brief["schema_version"] == "weekly_brief.v1":
+        return open_forecasts
+    upcoming_ids = {event["our_call"]["forecast_id"] for event in brief["next_week"] if event.get("our_call")}
+    return [item for item in open_forecasts if item["forecast_id"] not in upcoming_ids]
+
+
 def _markdown(brief: dict[str, Any], chart_data: dict | None = None, chart_image_path: str = "brief_chart.png") -> str:
     lines = [f"# The week in Colombia — {_week_date_range(brief, '%b')}", "", f"**Big picture:** {_md(brief['big_picture'])}"]
     for number, story in enumerate(brief["top_stories"], 1):
@@ -475,11 +483,12 @@ def _markdown(brief: dict[str, Any], chart_data: dict | None = None, chart_image
         if selected_chart(brief) and selected_chart(brief)["story_index"] == number - 1:
             lines.extend(["", chart_markdown(brief, chart_data, chart_image_path)])
     lines.extend(["", f"**Our calls:** {_md(brief['our_calls'])}"])
-    if brief.get("open_forecasts"):
+    outstanding = _outstanding_forecasts(brief)
+    if outstanding:
         lines.extend(["", "**Open forecasts**"])
         lines.extend(f"- {_md(item['plain_question'])} {item['probability'] * 100:g}%; "
                      f"{record_check_label(item['resolves_by'], as_of=brief['as_of'])}."
-                     for item in brief["open_forecasts"])
+                     for item in outstanding)
     if brief["next_week"]:
         lines.extend(["", "**Coming up — next two weeks**"])
         for event in brief["next_week"]:
@@ -628,11 +637,12 @@ def render_weekly_html(brief: dict[str, Any], *, chart_data: dict | None = None)
         if selected_chart(brief) and selected_chart(brief)["story_index"] == number - 1:
             parts[-1] = parts[-1][:-10] + chart_html(brief, chart_data) + '</section>'
     parts.append(f'<section><h2>Our calls</h2><p>{esc(brief["our_calls"])}</p></section>')
-    if brief.get("open_forecasts"):
+    outstanding = _outstanding_forecasts(brief)
+    if outstanding:
         parts.append("<section><h2>Open forecasts</h2><ul>")
         parts.extend(f'<li>{esc(item["plain_question"])} {item["probability"] * 100:g}%; '
                      f'{esc(record_check_label(item["resolves_by"], as_of=brief["as_of"]))}.</li>'
-                     for item in brief["open_forecasts"])
+                     for item in outstanding)
         parts.append("</ul></section>")
     if brief["next_week"]:
         parts.append("<section><h2>Coming up — next two weeks</h2><ul>")
