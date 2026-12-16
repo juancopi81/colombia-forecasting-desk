@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from colombia_forecasting_desk.editorial import build_editorial_checks
 from colombia_forecasting_desk.analyst_leads import (
     OUTPUT_CONTRACT,
     build_analyst_leads,
@@ -35,6 +36,47 @@ def _excerpt() -> dict:
 def _required_fields_present(lead: dict) -> bool:
     required = OUTPUT_CONTRACT[lead["lead_type"]]["required_fields"]
     return all(field in lead for field in required)
+
+
+def test_editorial_review_groups_wage_clues_outside_the_forecast_packet(make_cleaned):
+    items = [
+        make_cleaned(
+            id=str(index), title=title, published_at="2026-12-15T20:23:00Z",
+            trust_role="official_signal" if index == 0 else "media_signal",
+        )
+        for index, title in enumerate([
+            "Función Pública acompaña la concertación del salario mínimo para 2027",
+            "El nuevo salario mínimo elevaría el umbral de cotizaciones",
+            "Salario mínimo del 2027 tuvo la menor brecha en seis años",
+        ])
+    ]
+    checks = build_editorial_checks(items, "2026-12-16")
+    assert len(checks) == 1
+    assert checks[0]["topic"] == "minimum_wage"
+    assert {row["item_id"] for row in checks[0]["evidence"]} == {"0", "1", "2"}
+    assert checks[0]["evidence"][0]["kind"] == "official_lead"
+
+
+def test_editorial_review_respects_local_dates_and_keeps_primary_evidence(make_cleaned):
+    def item(key, when, **kwargs):
+        return make_cleaned(id=key, title="Gobierno anunció ajuste de tarifas",
+                            published_at=when, **kwargs)
+
+    items = [
+        item("friday", "2026-12-12T02:00:00Z", metadata={"content_extraction": "article"}),
+        item("stale", "2026-12-11T04:50:00Z"),
+        item("calendar", "2026-12-14T10:00:00Z", source_type="calendar"),
+        item("future", "2026-12-15T08:00:00Z"),
+        item("missing", None),
+        make_cleaned(title="Foro de tarifas", published_at="2026-12-14T10:00:00Z"),
+    ]
+    check, = build_editorial_checks(items, "2026-12-14")
+    assert check["topic"] == "household_costs"
+    assert [row["item_id"] for row in check["evidence"]] == ["friday"]
+    items.extend(item(str(i), "2026-12-14T10:00:00Z", trust_role="media_signal") for i in range(5))
+    check, = build_editorial_checks(items, "2026-12-14")
+    assert len(check["evidence"]) == 3
+    assert check["evidence"][0]["kind"] == "official_text"
 
 
 def test_analyst_leads_promotes_only_ready_evidenced_items_to_forecast_questions() -> None:

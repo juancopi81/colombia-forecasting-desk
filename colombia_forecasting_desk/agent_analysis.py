@@ -163,7 +163,25 @@ def validate_agent_analysis(
                     "`shadow_forecast` must be null unless disposition is shadow_track.",
                 )
             )
+    if "editorial_reviews" in analysis:
+        reviews = analysis["editorial_reviews"]
+        if not isinstance(reviews, dict):
+            issues.append(AgentAnalysisIssue(
+                "invalid_editorial_review", "Use an object keyed by editorial topic."
+            ))
+        else:
+            for topic, review in reviews.items():
+                row = _mapping(review)
+                if (
+                    _text(row.get("decision")) not in {"consider", "hold", "skip"}
+                    or not isinstance(row.get("rationale"), str)
+                    or not row["rationale"].strip()
+                ):
+                    issues.append(AgentAnalysisIssue(
+                        "invalid_editorial_review", f"{topic} needs a decision and rationale."
+                    ))
     if run_dir is not None:
+        issues.extend(_validate_editorial_coverage(analysis, Path(run_dir)))
         issues.extend(
             _validate_tension_card_coverage(
                 analysis.get("tension_card_reviews"),
@@ -211,6 +229,14 @@ def render_agent_analysis(analysis: dict[str, Any]) -> str:
     lines.extend(_render_text_list(signal.get("alternative_explanations")))
     lines.extend(["", "### Falsifiers", ""])
     lines.extend(_render_text_list(signal.get("falsifiers")))
+
+    editorial = _mapping(analysis.get("editorial_reviews"))
+    if editorial:
+        lines.extend(["", "## Editorial review", ""])
+        for topic, review in sorted(editorial.items()):
+            lines.append(f"- {topic} ({review['decision']}) — {review['rationale']}")
+            if review.get("source_url"):
+                lines.append(f"  [Official source]({review['source_url']})")
 
     lines.extend(["", "## Tension Card Reviews", ""])
     reviews = _mapping_list(analysis.get("tension_card_reviews"))
@@ -402,6 +428,55 @@ def _validate_strongest_signal(value: Any) -> list[AgentAnalysisIssue]:
                 "strongest_changed_signal.evidence_refs",
             )
         )
+    return issues
+
+
+def _validate_editorial_coverage(
+    analysis: dict[str, Any], run_dir: Path,
+) -> list[AgentAnalysisIssue]:
+    path = run_dir / "analyst_leads.json"
+    if not path.exists():  # Older analyses and standalone fixtures.
+        return []
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [AgentAnalysisIssue("invalid_analyst_leads", str(exc))]
+    checks = _mapping(payload).get("editorial_checks", [])
+    if not isinstance(payload, dict) or not isinstance(checks, list) or any(
+        not isinstance(row, dict) or not isinstance(row.get("topic"), str) or not row["topic"]
+        for row in checks
+    ):
+        return [AgentAnalysisIssue("invalid_editorial_checks", "Invalid editorial checks.")]
+
+    reviews = _mapping(analysis.get("editorial_reviews"))
+    topics = {row["topic"] for row in checks}
+    issues = []
+    for topic in sorted(topics - reviews.keys()):
+        issues.append(AgentAnalysisIssue(
+            "missing_editorial_review", f"Review the reader impact of {topic}."
+        ))
+    for topic in sorted(reviews.keys() - topics):
+        issues.append(AgentAnalysisIssue(
+            "unknown_editorial_review", f"No editorial check for {topic}."
+        ))
+    follow_up = _mapping(analysis.get("official_source_follow_up"))
+    checked = _mapping_list(follow_up.get("sources_checked"))
+    for check in checks:
+        topic = check["topic"]
+        if topic not in reviews:
+            continue
+        review = _mapping(reviews[topic])
+        if _text(review.get("decision")) == "consider":
+            evidence = _mapping_list(check.get("evidence"))
+            official = {_text(row.get("url")) for row in evidence if row.get("kind") == "official_text"}
+            media = {_text(row.get("url")) for row in evidence if row.get("kind") == "media_lead"}
+            official.update(_text(row.get("url")) for row in checked if row.get("verified") is True)
+            url = _text(review.get("source_url"))
+            if not url.startswith("https://") or url not in official or url in media:
+                issues.append(AgentAnalysisIssue(
+                    "unsupported_editorial_review",
+                    f"{topic} needs a captured official article or a checked official source.",
+                ))
     return issues
 
 

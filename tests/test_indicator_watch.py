@@ -952,6 +952,55 @@ def test_construction_components_from_html_extract_dane_headlines() -> None:
     assert housing.values["real_purchase_disbursements_annual_variation_pct"] == 10.3
 
 
+@pytest.fixture
+def october_licenses_html() -> str:
+    return """
+        <main>
+          <p>En octubre de 2026 se licenciaron 2.020.709 m² para construcción,
+          un aumento de 314.430 m² frente a los 1.706.279 m² registrados en
+          el mismo mes de 2025. El área total licenciada presentó una variación
+          anual de 18,4%. Crecieron tanto el área licenciada para destinos no
+          habitacionales (51,1%) como el área aprobada para vivienda (9,3%).</p>
+          <p>Se aprobaron 1.455.814 m² para vivienda, 123.282 m² adicionales.
+          El área aprobada para destinos no habitacionales fue de 564.895 m²,
+          un incremento de 191.148 m².</p>
+          <p>Información actualizada el 15 de diciembre&nbsp; 2026</p>
+        </main>
+    """
+
+
+def test_construction_licenses_october_comparison_and_components(october_licenses_html):
+    licenses = construction_licenses_component_from_html(october_licenses_html)
+
+    assert licenses is not None
+    assert licenses.period == "2026-10"
+    assert licenses.release_date == "2026-12-15T00:00:00Z"
+    assert licenses.values == {
+        "licensed_area_m2": 2_020_709,
+        "prior_year_licensed_area_m2": 1_706_279,
+        "licensed_area_annual_variation_pct": 18.4,
+        "housing_area_annual_variation_pct": 9.3,
+        "non_residential_area_annual_variation_pct": 51.1,
+        "housing_area_m2": 1_455_814,
+        "non_residential_area_m2": 564_895,
+    }
+
+
+@pytest.mark.parametrize("old, new", [
+    ("mes de 2025", "mes de 2024"),
+    ("564.895", "191.148"),
+    ("(9,3%)", ""),
+])
+def test_construction_licenses_rejects_mismatched_data(october_licenses_html, old, new):
+    html = october_licenses_html.replace(old, new)
+    assert construction_licenses_component_from_html(html) is None
+
+
+def test_construction_licenses_does_not_borrow_a_previous_month(october_licenses_html):
+    partial = "<p>En noviembre de 2026 se licenciaron 2.020.709 m² para construcción.</p>"
+    assert construction_licenses_component_from_html(partial + october_licenses_html) is None
+
+
 def test_construction_bundle_merges_components_with_icoced(make_raw) -> None:
     cement = cement_component_from_html(
         """

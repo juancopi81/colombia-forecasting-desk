@@ -120,6 +120,36 @@ When the run directory is available, validation compares
 `indicator_tension_cards.json`. Every triggered card must be reviewed exactly
 once, and reviews may not invent untriggered card IDs.
 
+## Editorial review
+
+For each topic in `analyst_leads.json` → `editorial_checks`, record one entry
+in the `editorial_reviews` object. A new run with no checks can omit it.
+Older runs without the checks remain valid. For example, a review awaiting
+confirmation could contain the following entry.
+
+```json
+{
+  "editorial_reviews": {
+    "minimum_wage": {
+      "decision": "hold",
+      "rationale": "The reports describe an agreement. The official notice was inaccessible."
+    }
+  }
+}
+```
+
+- Use `consider` for a verified development worth weighing for the brief.
+  Supply `source_url` matching the topic's `official_text` or a source in
+  `official_source_follow_up.sources_checked` marked `"verified": true`.
+  Set that flag only after reading the underlying official evidence and
+  recording what it confirms in `result`. A successful request alone is insufficient.
+- Use `hold` for an evidence gap and `skip` for a repeat or immaterial story.
+  Explain each decision in `rationale`.
+
+The validator checks topic coverage and source references. The author must
+check the actual decision and its scope. These reviews do not create forecast
+questions, set probabilities or require every topic to appear in the brief.
+
 ## Relationship Requirement
 
 At least one relationship is mandatory. Its type is either:

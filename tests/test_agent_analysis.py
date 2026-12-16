@@ -212,6 +212,49 @@ def test_run_validation_requires_exact_triggered_tension_card_coverage(
     assert "Tension card review `not_triggered_today` was not triggered in this run." in messages
 
 
+def test_editorial_review_cannot_skip_a_topic_or_treat_a_link_as_evidence(tmp_path):
+    (tmp_path / "indicator_tension_cards.json").write_text("[]")
+    article = "https://www.presidencia.gov.co/prensa/Paginas/Salario-minimo-20261215.aspx"
+    media = "https://example.org/news"
+    evidence = [{"kind": "link_only", "url": article}, {"kind": "media_lead", "url": media}]
+    leads = {"editorial_checks": [{"topic": "minimum_wage", "evidence": evidence}]}
+    (tmp_path / "analyst_leads.json").write_text(json.dumps(leads))
+    analysis = _valid_analysis(tension_card_reviews=[])
+
+    def codes():
+        return {issue.code for issue in validate_agent_analysis(analysis, run_dir=tmp_path)}
+
+    assert codes() == {"missing_editorial_review"}
+    row = {"decision": "hold", "rationale": "Only headlines are available."}
+    analysis["editorial_reviews"] = {"minimum_wage": row}
+    assert codes() == set()
+    assert "Only headlines are available." in render_agent_analysis(analysis)
+    row.update(decision="consider", source_url=article)
+    checked = {"source_id": "presidencia_noticias", "url": article, "result": "Blocked"}
+    analysis["official_source_follow_up"]["sources_checked"] = [checked]
+    assert codes() == {"unsupported_editorial_review"}
+    checked.update(verified=True, result="Read the wage agreement and eligibility terms.")
+    row.update(rationale="Confirmed January pay change.")
+    assert codes() == set()
+    row["source_url"] = media
+    assert codes() == {"unsupported_editorial_review"}
+    row.update(decision="skip", rationale=" ")
+    assert codes() == {"invalid_editorial_review"}
+    analysis["editorial_reviews"] = {"wrong": {"decision": "skip", "rationale": "Repeated."}}
+    assert codes() == {"unknown_editorial_review", "missing_editorial_review"}
+
+
+def test_editorial_review_accepts_captured_official_text_without_extra_follow_up(tmp_path):
+    url = "https://www.dian.gov.co/normatividad/proyecto"
+    check = {"topic": "taxes", "evidence": [{"url": url, "kind": "official_text"}]}
+    (tmp_path / "indicator_tension_cards.json").write_text("[]")
+    (tmp_path / "analyst_leads.json").write_text(json.dumps({"editorial_checks": [check]}))
+    analysis = _valid_analysis(tension_card_reviews=[], editorial_reviews={
+        "taxes": {"decision": "consider", "rationale": "Earlier deadline.", "source_url": url},
+    })
+    assert not validate_agent_analysis(analysis, run_dir=tmp_path)
+
+
 def test_each_tension_card_review_requires_an_accountable_assessment() -> None:
     analysis = _valid_analysis(
         tension_card_reviews=[

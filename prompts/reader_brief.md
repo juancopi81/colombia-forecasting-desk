@@ -9,6 +9,12 @@ Read the validated daily analysis and its evidence first. Then read the family
 slots and forecasts, case updates and dated case snapshots, watchlist hits and
 the refreshed scoreboard. These are inputs to your judgment, not conclusions.
 
+Read the analysis's `editorial_reviews` before choosing the lead. Weigh
+verified changes against the other stories by impact and urgency, even if
+they have no forecast. A media lead or an unreadable official link alone
+cannot support a confirmed change. For a minimum wage announcement, check
+the base wage, who qualifies for any allowance and when the change starts.
+
 Write in English, using plain names before official codes. Say what happened,
 why it matters and who is affected. Include at most three changed items, five
 upcoming events and two material data problems. The complete rendered Markdown,

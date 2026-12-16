@@ -48,6 +48,24 @@ its release date and `freshness_status`; a stale survey may explain what the
 market previously expected but is not current evidence and must not become the
 model's conclusion.
 
+## Check decisions that matter to readers
+
+Before choosing the strongest signal, inspect `analyst_leads.json` →
+`editorial_checks` and the underlying dated articles. Look beyond these
+topics in rejected and unranked items too. A completed decision may have
+little left to forecast and still affect millions of people. Compare with
+the previous brief. Give confirmed changes in pay, benefits, obligations or
+deadlines appropriate weight.
+
+Record an `editorial_reviews` object keyed by every triggered topic. Give
+each a `decision` (`consider`, `hold` or `skip`) and a specific `rationale`.
+For `consider`, add the exact `source_url` of captured `official_text` or a
+verified primary source from the single follow-up described below. Mark a
+checked source `"verified": true` only when you read the official text and
+its `result` confirms the claim. If the Presidency article was blocked, use
+the direct link for an official check when that is the most consequential
+gap. Never extract figures from a URL or treat commentary as confirmation.
+
 ## Required Reasoning
 
 1. Identify the strongest materially changed signal and cite exact artifact

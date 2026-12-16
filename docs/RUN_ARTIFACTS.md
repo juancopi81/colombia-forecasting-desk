@@ -54,7 +54,7 @@ cutoff and use dated snapshots rather than current case state.
 - `m2_ranked_questions.json` — advisory M2 legislative triage with transparent scores, buckets, review queue, and heuristic-risk audit
 - `m2_review_packet.json` — balanced, content-rich M2 review queue that attaches source excerpts, structured context, traceability, and advisory cross-impact hypotheses to M1/M2 candidates
 - `m2_review_packet.md` — paste-ready M2 review packet that tells the reviewer to read excerpts before trusting heuristic scores or cross-impact prompts
-- `analyst_leads.json` / `.md` — final output-surface v0 that separates forecast-question candidates from analyst insights and investigation leads
+- `analyst_leads.json` / `.md` — forecast questions, analyst insights, investigation leads and a separate `editorial_checks` list for public decisions. The checks scan recent dated items independently of forecast ranking and retain up to three leads per topic. Each topic requires a [review](AGENT_ANALYSIS_CONTRACT.md#editorial-review).
 - `m2_sampling_decisions.json` / `.md` — post-editorial bridge artifacts generated after `candidate_questions.md`, recording sampled candidates, M2 decisions, missing M3 fields, duplicate status, and deterministic M2-ranker links
 - `m1_candidates.json` — deterministic candidate/rejection/source-caveat database used as the M2 input contract
 - `metasource_brief.md` — the human-readable daily brief

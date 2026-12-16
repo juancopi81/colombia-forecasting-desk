@@ -11,6 +11,7 @@ from .imprenta import *
 from .mincit import *
 from .minhacienda import *
 from .pdf import *
+from .presidencia import fetch_presidencia_news
 from .registraduria import *
 from .registries import *
 from .rss import *
@@ -39,6 +40,8 @@ def _fetch_html_once(source: Metasource, client: httpx.Client) -> list[RawItem]:
         return _fetch_corte_comunicados_api(source, client, fetched_at)
     if source.id == "dian_proyectos_normas":
         return _fetch_dian_regulatory_projects_api(source, client, fetched_at)
+    if source.id == "presidencia_noticias":
+        return fetch_presidencia_news(source, client, fetched_at)
     if source.id == "registraduria_noticias":
         return _fetch_registraduria_noticias(
             source,

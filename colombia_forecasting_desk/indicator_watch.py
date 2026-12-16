@@ -363,7 +363,7 @@ def _release_date_from_text(text: str) -> str:
             continue
     month_words = "|".join((*_MONTHS_ES, *_MONTH_ABBR_ES))
     date_patterns = (
-        rf"\b(\d{{1,2}})\s+de\s+({month_words})\s+de\s+(20\d{{2}})\b",
+        rf"\b(\d{{1,2}})\s+de\s+({month_words})\s+(?:de\s+)?(20\d{{2}})\b",
         rf"\b(\d{{1,2}})[-\s]({month_words})[-\s](20\d{{2}})\b",
     )
     for pattern in date_patterns:
@@ -1457,31 +1457,53 @@ def cement_component_from_html(html: str) -> IndicatorComponent | None:
 
 def construction_licenses_component_from_html(html: str) -> IndicatorComponent | None:
     text = _folded_text_from_html(html)
-    match = re.search(
+    headline = re.search(
         rf"en\s+({_MONTH_NAMES})\s+de\s+(20\d{{2}})\s+se licenciaron "
-        rf"{_NUMBER}\s*m2?\s+para construccion.*?registrada en el mismo mes "
-        rf"de 20\d{{2}}\s+\({_NUMBER}\s*m2?\).*?crecimiento anual de "
-        rf"{_PERCENT}.*?aumento de\s+{_PERCENT}\s+en el area aprobada para "
-        rf"destinos no habitacionales.*?area aprobada para vivienda "
-        rf"(aumento|disminuyo|disminucion|disminuyó)\s+{_PERCENT}",
+        rf"{_NUMBER}\s*m2?\s+para construccion",
         text,
     )
-    if not match:
+    if not headline:
         return None
+    month_name, year, area = headline.groups()
+    period = _month_period(month_name, year)
+    licensed_area = _to_float(area)
+    prior_year = int(year) - 1
+    # Keep the comparison and breakdown within the same monthly release.
+    body = text[headline.end() :].partition("se licenciaron ")[0]
+    comparison = re.search(
+        rf"frente a los {_NUMBER}\s*m2? registrados en el mismo mes de {prior_year}\b"
+        rf".*?variacion anual de {_PERCENT}.*?destinos no habitacionales \({_PERCENT}\)"
+        rf".*?area aprobada para vivienda \({_PERCENT}\)",
+        body,
+    )
+    if comparison:
+        prior, total, non_res, housing = comparison.groups()
+        housing_declined = False
+    else:
+        # Earlier releases put the prior area in parentheses and spell out the sign.
+        comparison = re.search(
+            rf"registrada en el mismo mes de {prior_year}\s+\({_NUMBER}\s*m2?\)"
+            rf".*?crecimiento anual de {_PERCENT}.*?aumento de {_PERCENT} en el area "
+            rf"aprobada para destinos no habitacionales.*?area aprobada para vivienda "
+            rf"(aumento|disminuyo|disminucion) {_PERCENT}",
+            body,
+        )
+        if not comparison:
+            return None
+        prior, total, non_res, direction, housing = comparison.groups()
+        housing_declined = direction.startswith("dismin")
+    prior_area, total_growth, non_res_growth, housing_growth = map(
+        _to_float, (prior, total, non_res, housing)
+    )
+    if None in (licensed_area, prior_area, total_growth, non_res_growth, housing_growth):
+        return None
+    if housing_declined:
+        housing_growth = -abs(housing_growth)
     area_match = re.search(
         rf"se aprobaron\s+{_NUMBER}\s*m2?\s+para vivienda.*?"
-        rf"destinos no habitacionales alcanzo\s+{_NUMBER}\s*m2?",
-        text,
+        rf"destinos no habitacionales (?:alcanzo|fue de)\s+{_NUMBER}\s*m2?",
+        body,
     )
-    month_name, year = match.group(1), match.group(2)
-    period = _month_period(month_name, year)
-    licensed_area = _to_float(match.group(3))
-    prior_area = _to_float(match.group(4))
-    total_growth = _to_float(match.group(5))
-    non_res_growth = _to_float(match.group(6))
-    housing_growth = _to_float(match.group(8))
-    if housing_growth is not None and match.group(7).startswith("dismin"):
-        housing_growth = -housing_growth
     values: dict[str, Any] = {
         "licensed_area_m2": licensed_area,
         "prior_year_licensed_area_m2": prior_area,
@@ -1490,8 +1512,15 @@ def construction_licenses_component_from_html(html: str) -> IndicatorComponent |
         "non_residential_area_annual_variation_pct": non_res_growth,
     }
     if area_match:
-        values["housing_area_m2"] = _to_float(area_match.group(1))
-        values["non_residential_area_m2"] = _to_float(area_match.group(2))
+        housing_area, non_res_area = map(_to_float, area_match.groups())
+        if (
+            housing_area is None
+            or non_res_area is None
+            or housing_area + non_res_area != licensed_area
+        ):
+            return None
+        values["housing_area_m2"] = housing_area
+        values["non_residential_area_m2"] = non_res_area
     return _component(
         component_id="licenses",
         name="Construction licenses",

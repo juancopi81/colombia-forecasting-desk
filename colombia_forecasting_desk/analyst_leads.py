@@ -5,12 +5,13 @@ import re
 from typing import Any
 
 from .cleaner import normalize_whitespace
+from .editorial import build_editorial_checks
 from .court_rulings import (
     COURT_DEADLINE_PENDING_STATUS,
     court_text_signals,
     is_corte_source_id,
 )
-from .models import RunSummary
+from .models import CleanedItem, RunSummary
 
 SCHEMA_VERSION = "analyst_leads.v1"
 MAX_FORECAST_QUESTIONS = 4
@@ -81,6 +82,7 @@ def build_analyst_leads(
     procurement_concentration_leads: list[dict[str, Any]] | None = None,
     zona_franca_land_use_leads: list[dict[str, Any]] | None = None,
     *,
+    cleaned_items: list[CleanedItem] | None = None,
     generated_at: str | None = None,
 ) -> dict[str, Any]:
     """Build the first human-facing output surface after M2 packet assembly."""
@@ -161,6 +163,7 @@ def build_analyst_leads(
             "procurement_concentration_lead_count": len(procurement_leads),
             "zona_franca_land_use_lead_count": len(land_use_leads),
         },
+        "editorial_checks": build_editorial_checks(cleaned_items or [], run_summary.run_date),
         "leads": leads,
     }
 
@@ -205,6 +208,21 @@ def render_analyst_leads(payload: dict[str, Any]) -> str:
             "",
         ]
     )
+
+    if payload.get("editorial_checks"):
+        lines.extend([
+            "## Decisions to check for the reader brief", "",
+            "Verify each topic before selecting the lead. Headlines and links alone "
+            "cannot establish a decision or its terms.", "",
+        ])
+        for check in payload["editorial_checks"]:
+            lines.append(f"### {check['topic']}")
+            for row in check["evidence"]:
+                lines.append(
+                    f"- {row['kind']} · {row['source_id']} · {row['item_id']} · "
+                    f"[{row['title']}]({row['url']})"
+                )
+            lines.append("")
 
     sections = (
         ("Forecast Questions", "forecast_question"),

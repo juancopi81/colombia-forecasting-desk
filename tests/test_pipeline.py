@@ -315,6 +315,21 @@ def test_run_keeps_future_calendar_items_inside_planning_window(
     assert result.source_health[0].rankable_count == 1
 
 
+def test_daily_editorial_review_survives_a_nonforecastable_wage_headline(monkeypatch, tmp_path):
+    # A short news headline is excluded from clustering and cannot seed a forecast.
+    item = _raw(title="Nuevo salario mínimo para 2027", raw_text="")
+    monkeypatch.setattr(pipeline, "load_metasources", lambda _: [_source()])
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None: ([item], []))
+    monkeypatch.setattr(pipeline, "fetch_structured_indicator_observations", lambda now: [])
+    result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
+    assert not result.clusters
+    assert not result.m1_candidates["candidates"]
+    checks = result.analyst_leads["editorial_checks"]
+    assert [check["topic"] for check in checks] == ["minimum_wage"]
+    assert checks[0]["evidence"][0]["kind"] == "media_lead"
+    assert "Nuevo salario mínimo" in (result.run_dir / "analyst_leads.md").read_text()
+
+
 def test_run_rejects_invalid_date(tmp_path) -> None:
     with pytest.raises(ValueError, match="--date must use YYYY-MM-DD format"):
         pipeline.run(date="2026/04/27", runs_root=tmp_path)

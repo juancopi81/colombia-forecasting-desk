@@ -189,7 +189,7 @@ def _raw_item_content_kind(item: RawItem) -> str:
     metadata = item.metadata or {}
     if metadata.get("content_extraction") or metadata.get("parsed_content"):
         return "parsed_content"
-    if metadata.get("extraction") == "imprenta_nacional_jsf_table":
+    if metadata.get("extraction") in ("imprenta_nacional_jsf_table", "presidencia_sitemap"):
         return "document_link"
 
     path = urlsplit(item.url).path.lower()
@@ -534,6 +534,7 @@ def run_single_source(
             indicator_tension_cards,
             procurement_concentration_leads,
             zona_franca_land_use_leads,
+            cleaned_items=cleaned,
             generated_at=finished_at,
         )
         analyst_summary = analyst_leads.get("summary") or {}
@@ -894,6 +895,7 @@ def run(
             indicator_tension_cards,
             procurement_concentration_leads,
             zona_franca_land_use_leads,
+            cleaned_items=cleaned,
             generated_at=finished_at,
         )
         analyst_summary = analyst_leads.get("summary") or {}

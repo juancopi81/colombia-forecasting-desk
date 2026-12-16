@@ -225,7 +225,7 @@ metasources:
 
   - id: presidencia_noticias
     name: Presidencia — Noticias
-    url: https://www.presidencia.gov.co/prensa/noticias
+    url: https://www.presidencia.gov.co/sitemap0.xml
     type: official_updates
     country_relevance: high
     access_status: html_public
@@ -235,8 +235,9 @@ metasources:
     trust_role: official_signal
     parsing_difficulty: medium
     enabled: true
-    onboarding_status: needs_parser
-    notes: "Executive branch announcements. Read as official signal, not neutral analysis. Currently returns 0 raw items via generic anchor extractor."
+    max_items: 12
+    onboarding_status: working
+    notes: "Dated news entries from the official sitemap. Only matched article text supports reporting. Unreadable links remain leads for verification."
 
   - id: centro_nacional_consultoria
     name: Centro Nacional de Consultoría

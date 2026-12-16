@@ -54,6 +54,20 @@ and source link. The BanRep decision calendar retries once on an empty result.
 If it stays empty, record the gap and keep any earlier date attributed to its
 original capture.
 
+Before selecting the lead, review `analyst_leads.json` → `editorial_checks`
+and scan rejected headlines for other decisions affecting readers. Weigh
+consequences independently of forecastability. For example, a national wage
+agreement may warrant the lead after negotiations end. Compare the dated
+announcement with the previous brief and distinguish an agreement, an
+implementing decree and the effective date.
+
+The Presidency collector uses the official press sitemap. It sorts by the
+date in each release URL and tries to read the newest 12 articles. A blocked
+article remains a link with an extraction error. Its filename supplies a
+search clue only. If this is the most consequential gap, use the existing
+follow-up to read the exact official article or another primary document.
+When retrieval fails, record the gap and withhold unsupported figures.
+
 Keep the current `candidate_questions.md`, `human_decisions.md`,
 `daily_comparison.md` and sampling bridge. Complete one bounded official-source
 follow-up on the case with the most consequential missing evidence: at most
