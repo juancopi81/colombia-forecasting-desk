@@ -16,16 +16,34 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-12-09'
-  text: "XM’s national wholesale price fell for a second day, from COP 1,266.81/kWh on December 4 to COP 1,094.69 on December 6. Useful reservoirs were 74.73% on December 8. Household electricity prices rose 4.01% in November. December household tariffs and transfers to AIR-E remain unverified."
+  date: '2026-12-18'
+  text: "Wholesale electricity rose 5.3% from December 14 to 15 and 20.6% over the week to COP 1,034.89 per kWh. Reservoirs held 73.44% of useful capacity on December 17. The effect on household bills and any AIR-E transfers remains uncertain."
   confidence: confirmed
 next_trigger:
   date: null
-  event: An official AIR-E disbursement or service report, new supply measure, or material reservoir or price change appears.
+  event: "Check household tariffs, AIR-E transfers, service reports and further changes in prices or reservoirs."
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-18'
+  change: "XM’s December 15 wholesale price reached COP 1,034.89 per kWh after COP 982.58 on December 14. This series puts December 8 at COP 857.86. An earlier estimate for that day was revised."
+  source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
+- date: '2026-12-17'
+  change: "XM’s latest series puts wholesale electricity at COP 1,004.27 per kWh on December 12, 977.18 on December 13 and 982.58 on December 14. The latest day recovered 0.6% from the previous day. Reservoir and demand data cover different dates."
+  source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
+- date: '2026-12-15'
+  change: "In one XM response, the national average rose from COP 857.86 per kWh on December 8 to 921.92 on December 11 and 1,004.27 on December 12. The December 8 value replaces the earlier 857.67 comparison. Useful reservoir volume eased from 74.51% on December 13 to 74.30% the next day. These dates differ."
+  source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
+- date: '2026-12-14'
+  change: "XM’s national weighted price rose 7.5% from December 8 to December 11. It remained 27.2% below December 4. Useful reservoir volume edged down from 74.57% on December 10 to 74.51% on December 13. The observations cover different days and leave household billing effects unknown."
+  source_url: https://portalxm-cal.xm.com.co/
+- date: '2026-12-11'
+  change: "The December 8 national wholesale price fell 16.0% from December 7 and 32.3% from December 4. Useful reservoir volume fell from 74.69% on December 9 to 74.57% on December 10. Demand compares December 5 and 6, a Saturday and Sunday. The series use different days and do not establish a tariff change."
+  source_url: https://portalxm-cal.xm.com.co/
+- date: '2026-12-10'
+  change: "The December 7 national wholesale price fell 6.7% from December 6. Useful reservoir volume moved from 74.73% on December 8 to 74.69% on December 9. A change in household bills remains unverified."
+  source_url: https://portalxm-cal.xm.com.co/
 - date: '2026-12-09'
   change: "The December 6 national wholesale price fell 5.7% from December 5 and 13.6% from December 4. Useful reservoirs rose from 74.58% on December 7 to 74.73% on December 8. These separately dated observations leave the drivers and retail effect unknown."
   source_url: https://portalxm-cal.xm.com.co/

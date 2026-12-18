@@ -22,20 +22,44 @@ identifiers:
   - comercio minorista
   - licencias de construcción
 current_view:
-  date: '2026-12-03'
-  text: "October goods exports rose 19.1% from a year earlier, following 16.4% in September. Fuel and extractive receipts led the gain. October’s goods balance remains unverified. Comfamiliar Huila accepts eligible earthquake job-loss applications through December 31, including people already unemployed before the earthquake."
+  date: '2026-12-18'
+  text: "Annual growth slowed from 1.44% in September to 0.59% in October. Retail sales rose 10.2%, but agriculture and mining together fell 2.87% and manufacturing and construction together fell 1.23%. The December wage agreement would add COP 222,000 a month for eligible minimum-wage workers. Its implementing decree remains unverified."
   confidence: confirmed
 next_trigger:
   date: '2026-12-22'
-  event: Check the official October goods balance when October imports are released and compare later
-    national jobs and participation readings at matching periods.
+  event: "Check October imports and the matched trade balance, then December 31 national employment figures. Verify the wage and transport decrees."
 forecast_ids:
+- family_ise_annual_up_2026-12-18
 - family_unemployment_down_yoy_2026-10-30
 - family_ise_annual_up_2026-11-17
 - family_unemployment_down_yoy_2026-11-30
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-18'
+  change: "The first October release showed 0.59% annual growth in the original series. September stayed at 1.44%. The adjusted measure fell 0.37% from September. A group including government, education, health and recreation added 0.77 percentage points to annual growth, more than the net gain."
+  source_url: https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf
+- date: '2026-12-18'
+  change: "October building permits covered 2,020,709 square meters, up 18.4% from a year earlier. Housing area rose 9.3% and other uses 51.1%. Actual construction can start later."
+  source_url: https://www.dane.gov.co/index.php/estadisticas-por-tema/construccion/licencias-de-construccion
+- date: '2026-12-17'
+  change: "The Presidency announced an agreement on December 15. The monthly minimum would rise 10.1% to COP 1,927,746 from January 1, 2027. Workers on that wage who qualify for the COP 294,254 transport allowance would receive COP 2,222,000 in total. This corrects an omission in the December 16 brief."
+  source_url: https://www.presidencia.gov.co/prensa/Paginas/Salario-minimo-para-2027-aumenta-10-1-revela-presidente-Abelardo-De-La-Espriella-20261215.aspx
+- date: '2026-12-17'
+  change: "For comparison, the official payroll calculator uses COP 1,750,905 for the 2026 minimum and COP 249,095 for transport. Together these total COP 2,000,000. With the allowance, the announced increase comes to 11.1% before deductions."
+  source_url: https://www.supervigilancia.gov.co/supervi/calculadora
+- date: '2026-12-15'
+  change: "Annual growth in real factory sales fell from 0.6% in September to −0.8% in October. Real output growth slowed from 1.5% to 0.0%. DANE reported lower production in 28 of 39 industries and a 1.5% drop in factory employment."
+  source_url: https://www.dane.gov.co/index.php/estadisticas-por-tema/industria/encuesta-mensual-manufacturera-con-enfoque-territorial-emmet
+- date: '2026-12-15'
+  change: "The October national workbook’s unadjusted employment index shows ten consecutive months below year-earlier levels, starting in January. The updated series puts September’s decline at 1.3%, compared with 1.4% previously. In October, 25 of 39 industries employed fewer people year over year."
+  source_url: https://www.dane.gov.co/files/operaciones/EMMET/anex-EMMET-TotalNacional-oct2026.xlsx
+- date: '2026-12-15'
+  change: "Real retail sales growth rose from 9.7% year over year in September to 10.2% in October. Employment growth edged up from 1.2% to 1.3%. The divergence from factory sales leaves the broader activity result open."
+  source_url: https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-interno/encuesta-mensual-de-comercio-emc
+- date: '2026-12-11'
+  change: "Recorded the prospective internal December 18 call at 45% for October original-series national annual activity growth strictly above September’s 1.44%. The baseline is explicitly uninformative at 50%. Weak October employment and a mixed September factory and retail picture temper the nominal exports signal. Only the exact first DANE release can resolve this call."
+  source_url: https://www.dane.gov.co/index.php/calendario/icalrepeat.detail/2026/12/18/11152/-/indicador-de-seguimiento-a-la-economia-ise
 - date: '2026-12-03'
   change: "DANE reported October goods exports of USD 5,120.4 million FOB, below September’s USD 5,410.7 million. Year-over-year growth rose from 16.4% to 19.1%. Fuel and extractive receipts rose 44.8% and accounted for 42.6% of exports. The official goods balance still covers September."
   source_url: https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-internacional/exportaciones

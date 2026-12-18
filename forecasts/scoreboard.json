@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-18",
   "caveat": "Descriptive scores only; these samples do not establish calibration. Public and internal forecasts remain separate. A 50/50 call has no directional success or failure.",
   "coverage": {
     "complete_calendar_coverage": false,
@@ -36,15 +36,22 @@
       "2026-12-04",
       "2026-12-07",
       "2026-12-08",
-      "2026-12-09"
+      "2026-12-09",
+      "2026-12-10",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18"
     ],
     "scope": "observed_calendar_slots"
   },
   "families": [
     {
-      "calls": 1,
+      "calls": 2,
       "disabled_events": 0,
-      "events": 1,
+      "events": 2,
       "family_id": "banrep_rate_decision",
       "missed_events": 0,
       "missed_slot_ids": [],
@@ -58,7 +65,94 @@
         "n_scored": 1,
         "needs_review": [],
         "no_direction_n": 0,
-        "open": [],
+        "open": [
+          {
+            "baseline": {
+              "inputs": [],
+              "label": "uninformative_50_50",
+              "probability": 0.5,
+              "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+              "rule": "uninformative_50_50",
+              "window": null
+            },
+            "created_at": "2026-12-16T15:43:37.308308+00:00",
+            "evidence_refs": [
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=e9898d60f31fdfb1"
+              },
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=7ae0045c72747588"
+              },
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=b9d89470b25521a4"
+              },
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=c65407827e557cfc"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=policy_rate_ibr"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=ipc_inflation"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=retail_sales"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=manufacturing"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=gdp_growth"
+              }
+            ],
+            "falsifier": "An official December 18 board communiqué setting the rate at or below 12.25% would falsify the hike call. A missing statement or an overnight money-market observation cannot settle it.",
+            "family_event": {
+              "comparison": "gt",
+              "cutoff_at": "2026-12-18T08:30:00-05:00",
+              "cutoff_basis": "official_event_clock",
+              "event_at": "2026-12-18T08:30:00-05:00",
+              "event_date": "2026-12-18",
+              "indicator_id": "policy_rate_ibr",
+              "reference_period": "2026-12-18",
+              "series_variant": "policy_rate",
+              "threshold": 12.25,
+              "value_key": "policy_rate_pct"
+            },
+            "forecast_family": "banrep_rate_decision",
+            "forecast_id": "family_banrep_rate_decision_2026-12-18",
+            "model": "GPT-6 (exact runtime variant unavailable)",
+            "probability": 0.55,
+            "question": "Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision?",
+            "rationale_against": [
+              "The board held at 12.25% in October. That rate still exceeds trailing inflation by 5.63 points, so the board could wait for existing policy to work. This gap does not measure expected inflation.",
+              "Third-quarter GDP grew just 0.5% year over year. October factory sales fell 0.8% and employment fell 1.5%. The contrast with retail argues against assuming widespread overheating. The November survey’s rate horizon has expired. No December vote distribution is established."
+            ],
+            "rationale_for": [
+              "Annual inflation reached 6.62% in November, more than twice the 3% target the board reaffirmed on November 30. With prices up 0.37% for the month, inflation persistence gives the board a reason to resume tightening after October’s pause.",
+              "October real retail sales grew 10.2% year over year and 12.1% excluding fuel. Strong goods demand gives some room to raise the rate. With weak industry and an already high rate, these factors support only a slight lean toward a hike."
+            ],
+            "reasoning_effort": "Unavailable from runtime",
+            "resolution_check_window_end": "2026-12-21",
+            "resolution_criteria": "YES: The first comparable official release for 2026-12-18, series policy_rate, reports a value strictly above 12.25%. NO: That release expressly reports a value at or below 12.25%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+            "resolution_deadline": "2026-12-18",
+            "resolution_source": "https://www.banrep.gov.co/es/comunicados-junta",
+            "run_date": "2026-12-16",
+            "schema_version": "shadow_forecast.v1",
+            "slot_id": "banrep_rate_decision:2026-12-18",
+            "source_analysis": "runs/2026-12-16/family_forecasts.json",
+            "status": "open",
+            "visibility": "internal"
+          }
+        ],
         "resolved": [
           {
             "baseline": {
@@ -147,7 +241,94 @@
         "right_side_n": 0,
         "right_side_rate": 0.0,
         "void": [],
-        "waiting_for_records": []
+        "waiting_for_records": [
+          {
+            "baseline": {
+              "inputs": [],
+              "label": "uninformative_50_50",
+              "probability": 0.5,
+              "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+              "rule": "uninformative_50_50",
+              "window": null
+            },
+            "created_at": "2026-12-16T15:43:37.308308+00:00",
+            "evidence_refs": [
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=e9898d60f31fdfb1"
+              },
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=7ae0045c72747588"
+              },
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=b9d89470b25521a4"
+              },
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=c65407827e557cfc"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=policy_rate_ibr"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=ipc_inflation"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=retail_sales"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=manufacturing"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=gdp_growth"
+              }
+            ],
+            "falsifier": "An official December 18 board communiqué setting the rate at or below 12.25% would falsify the hike call. A missing statement or an overnight money-market observation cannot settle it.",
+            "family_event": {
+              "comparison": "gt",
+              "cutoff_at": "2026-12-18T08:30:00-05:00",
+              "cutoff_basis": "official_event_clock",
+              "event_at": "2026-12-18T08:30:00-05:00",
+              "event_date": "2026-12-18",
+              "indicator_id": "policy_rate_ibr",
+              "reference_period": "2026-12-18",
+              "series_variant": "policy_rate",
+              "threshold": 12.25,
+              "value_key": "policy_rate_pct"
+            },
+            "forecast_family": "banrep_rate_decision",
+            "forecast_id": "family_banrep_rate_decision_2026-12-18",
+            "model": "GPT-6 (exact runtime variant unavailable)",
+            "probability": 0.55,
+            "question": "Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision?",
+            "rationale_against": [
+              "The board held at 12.25% in October. That rate still exceeds trailing inflation by 5.63 points, so the board could wait for existing policy to work. This gap does not measure expected inflation.",
+              "Third-quarter GDP grew just 0.5% year over year. October factory sales fell 0.8% and employment fell 1.5%. The contrast with retail argues against assuming widespread overheating. The November survey’s rate horizon has expired. No December vote distribution is established."
+            ],
+            "rationale_for": [
+              "Annual inflation reached 6.62% in November, more than twice the 3% target the board reaffirmed on November 30. With prices up 0.37% for the month, inflation persistence gives the board a reason to resume tightening after October’s pause.",
+              "October real retail sales grew 10.2% year over year and 12.1% excluding fuel. Strong goods demand gives some room to raise the rate. With weak industry and an already high rate, these factors support only a slight lean toward a hike."
+            ],
+            "reasoning_effort": "Unavailable from runtime",
+            "resolution_check_window_end": "2026-12-21",
+            "resolution_criteria": "YES: The first comparable official release for 2026-12-18, series policy_rate, reports a value strictly above 12.25%. NO: That release expressly reports a value at or below 12.25%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+            "resolution_deadline": "2026-12-18",
+            "resolution_source": "https://www.banrep.gov.co/es/comunicados-junta",
+            "run_date": "2026-12-16",
+            "schema_version": "shadow_forecast.v1",
+            "slot_id": "banrep_rate_decision:2026-12-18",
+            "source_analysis": "runs/2026-12-16/family_forecasts.json",
+            "status": "open",
+            "visibility": "internal"
+          }
+        ]
       },
       "skips": 0,
       "upcoming_slot_ids": []
@@ -384,20 +565,20 @@
       "upcoming_slot_ids": []
     },
     {
-      "calls": 1,
+      "calls": 2,
       "disabled_events": 0,
-      "events": 1,
+      "events": 2,
       "family_id": "ise_annual_up",
       "missed_events": 0,
       "missed_slot_ids": [],
       "scores": {
         "baseline_brier": 0.25,
-        "baseline_n": 1,
-        "directional_n": 1,
+        "baseline_n": 2,
+        "directional_n": 2,
         "improvement": 0.0475,
         "mean_brier": 0.2025,
         "model_brier_paired": 0.2025,
-        "n_scored": 1,
+        "n_scored": 2,
         "needs_review": [],
         "no_direction_n": 0,
         "open": [],
@@ -510,9 +691,120 @@
             "source_analysis": "runs/2026-11-10/family_forecasts.json",
             "status": "resolved",
             "visibility": "internal"
+          },
+          {
+            "baseline": {
+              "inputs": [],
+              "label": "uninformative_50_50",
+              "probability": 0.5,
+              "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+              "rule": "uninformative_50_50",
+              "window": null
+            },
+            "baseline_brier_score": 0.25,
+            "brier_improvement_vs_baseline": 0.0475,
+            "brier_score": 0.2025,
+            "created_at": "2026-12-12T01:56:43.025525+00:00",
+            "evidence_refs": [
+              {
+                "artifact": "raw_items.json",
+                "locator": "id=2d89b9e3e3d5c0d1"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=ise_activity"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=external_trade"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=retail_sales"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=manufacturing"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=gdp_growth"
+              },
+              {
+                "artifact": "indicator_watch.json",
+                "locator": "indicator_id=labor_market"
+              }
+            ],
+            "falsifier": "The exact October total national original-series annual ISE growth in DANE's December 18 first release exceeds September's frozen 1.44%.",
+            "family_event": {
+              "comparison": "gt",
+              "cutoff_at": "2026-12-18T10:00:00-05:00",
+              "cutoff_basis": "official_event_clock",
+              "event_at": "2026-12-18T10:00:00-05:00",
+              "event_date": "2026-12-18",
+              "indicator_id": "ise_activity",
+              "reference_period": "2026-10",
+              "series_variant": "original_total_annual",
+              "threshold": 1.44,
+              "value_key": "annual_growth_pct"
+            },
+            "forecast_family": "ise_annual_up",
+            "forecast_id": "family_ise_annual_up_2026-12-18",
+            "model": "GPT-6 (exact runtime variant unavailable)",
+            "outcome": "NO",
+            "probability": 0.45,
+            "question": "Will DANE report original-series annual ISE growth for 2026-10 above 1.44%?",
+            "rationale_against": [
+              "September's rebound raises the comparison bar. Third-quarter real GDP was up only 0.5% year over year, and the October employment-to-population ratio fell from 59.7% to 58.1% year over year. That tilts the call slightly below even odds.",
+              "September real manufacturing sales rose only 0.6% year over year and employment fell 1.4%. Matched October retail and factory readings are due December 15 and were unavailable for this call."
+            ],
+            "rationale_for": [
+              "September real retail sales grew 9.7% year over year, and original ISE strengthened to 1.44%. Robust retail can carry into the following month.",
+              "October goods exports grew 19.1% in dollar value from a year earlier. That is limited support because the gain was fuel-led and value growth is not volume growth."
+            ],
+            "reasoning_effort": "Unavailable from runtime",
+            "resolution_artifact": "runs/2026-12-18/sources/family_evidence/3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43.pdf",
+            "resolution_check_window_end": "2026-12-21",
+            "resolution_criteria": "YES: The first comparable official release for 2026-10, series original_total_annual, reports a value strictly above 1.44%. NO: That release expressly reports a value at or below 1.44%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+            "resolution_deadline": "2026-12-18",
+            "resolution_evidence": {
+              "artifact": "runs/2026-12-18/sources/family_evidence/3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43.pdf",
+              "captured_at": "2026-12-18T15:37:52.092629+00:00",
+              "document_kind": "dated_original_technical_bulletin",
+              "event_date": "2026-12-18",
+              "extraction_scope": "first twelve pages; exact period and original national series",
+              "first_release_verified": true,
+              "last_modified": "Fri, 18 Dec 2026 15:00:05 GMT",
+              "locator": "family_release_evidence.json:slot_id=ise_annual_up:2026-12-18",
+              "pdf_metadata": {
+                "Author": "Brandon Steve Rojas Guerra",
+                "CreationDate": "D:20261216180832-05'00'",
+                "Creator": "Microsoft® Word para Microsoft 365",
+                "ModDate": "D:20261216180832-05'00'",
+                "Producer": "Microsoft® Word para Microsoft 365"
+              },
+              "period": "2026-10",
+              "published_at": "2026-12-18T00:00:00-05:00",
+              "series_variant": "original_total_annual",
+              "sha256": "3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43",
+              "source_url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf",
+              "text_sha256": "d2fc0d60602d2b679169cc65b979e324bd62f176de1d9aa3729236d5b76bf5d4",
+              "value": 0.59,
+              "value_key": "annual_growth_pct"
+            },
+            "resolution_source": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/indicador-de-seguimiento-a-la-economia-ise",
+            "resolution_url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf",
+            "resolution_value": "First official 2026-10 original_total_annual value: 0.59%",
+            "resolved_at": "2026-12-18T15:42:05.592680+00:00",
+            "run_date": "2026-12-11",
+            "schema_version": "shadow_forecast.v1",
+            "slot_id": "ise_annual_up:2026-12-18",
+            "source_analysis": "runs/2026-12-11/family_forecasts.json",
+            "status": "resolved",
+            "visibility": "internal"
           }
         ],
-        "right_side_n": 1,
+        "right_side_n": 2,
         "right_side_rate": 1.0,
         "void": [],
         "waiting_for_records": []
@@ -5720,9 +6012,9 @@
     }
   ],
   "internal": {
-    "baseline_brier": 0.270333,
-    "baseline_n": 9,
-    "directional_n": 9,
+    "baseline_brier": 0.2683,
+    "baseline_n": 10,
+    "directional_n": 10,
     "discretionary": {
       "baseline_brier": 0.304067,
       "baseline_n": 3,
@@ -6113,16 +6405,103 @@
       ]
     },
     "family": {
-      "baseline_brier": 0.253467,
-      "baseline_n": 6,
-      "directional_n": 6,
-      "improvement": -0.024867,
-      "mean_brier": 0.278333,
-      "model_brier_paired": 0.278333,
-      "n_scored": 6,
+      "baseline_brier": 0.252971,
+      "baseline_n": 7,
+      "directional_n": 7,
+      "improvement": -0.014529,
+      "mean_brier": 0.2675,
+      "model_brier_paired": 0.2675,
+      "n_scored": 7,
       "needs_review": [],
       "no_direction_n": 0,
-      "open": [],
+      "open": [
+        {
+          "baseline": {
+            "inputs": [],
+            "label": "uninformative_50_50",
+            "probability": 0.5,
+            "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+            "rule": "uninformative_50_50",
+            "window": null
+          },
+          "created_at": "2026-12-16T15:43:37.308308+00:00",
+          "evidence_refs": [
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=e9898d60f31fdfb1"
+            },
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=7ae0045c72747588"
+            },
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=b9d89470b25521a4"
+            },
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=c65407827e557cfc"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=policy_rate_ibr"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=ipc_inflation"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=retail_sales"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=manufacturing"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=gdp_growth"
+            }
+          ],
+          "falsifier": "An official December 18 board communiqué setting the rate at or below 12.25% would falsify the hike call. A missing statement or an overnight money-market observation cannot settle it.",
+          "family_event": {
+            "comparison": "gt",
+            "cutoff_at": "2026-12-18T08:30:00-05:00",
+            "cutoff_basis": "official_event_clock",
+            "event_at": "2026-12-18T08:30:00-05:00",
+            "event_date": "2026-12-18",
+            "indicator_id": "policy_rate_ibr",
+            "reference_period": "2026-12-18",
+            "series_variant": "policy_rate",
+            "threshold": 12.25,
+            "value_key": "policy_rate_pct"
+          },
+          "forecast_family": "banrep_rate_decision",
+          "forecast_id": "family_banrep_rate_decision_2026-12-18",
+          "model": "GPT-6 (exact runtime variant unavailable)",
+          "probability": 0.55,
+          "question": "Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision?",
+          "rationale_against": [
+            "The board held at 12.25% in October. That rate still exceeds trailing inflation by 5.63 points, so the board could wait for existing policy to work. This gap does not measure expected inflation.",
+            "Third-quarter GDP grew just 0.5% year over year. October factory sales fell 0.8% and employment fell 1.5%. The contrast with retail argues against assuming widespread overheating. The November survey’s rate horizon has expired. No December vote distribution is established."
+          ],
+          "rationale_for": [
+            "Annual inflation reached 6.62% in November, more than twice the 3% target the board reaffirmed on November 30. With prices up 0.37% for the month, inflation persistence gives the board a reason to resume tightening after October’s pause.",
+            "October real retail sales grew 10.2% year over year and 12.1% excluding fuel. Strong goods demand gives some room to raise the rate. With weak industry and an already high rate, these factors support only a slight lean toward a hike."
+          ],
+          "reasoning_effort": "Unavailable from runtime",
+          "resolution_check_window_end": "2026-12-21",
+          "resolution_criteria": "YES: The first comparable official release for 2026-12-18, series policy_rate, reports a value strictly above 12.25%. NO: That release expressly reports a value at or below 12.25%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+          "resolution_deadline": "2026-12-18",
+          "resolution_source": "https://www.banrep.gov.co/es/comunicados-junta",
+          "run_date": "2026-12-16",
+          "schema_version": "shadow_forecast.v1",
+          "slot_id": "banrep_rate_decision:2026-12-18",
+          "source_analysis": "runs/2026-12-16/family_forecasts.json",
+          "status": "open",
+          "visibility": "internal"
+        }
+      ],
       "resolved": [
         {
           "baseline": {
@@ -11688,17 +12067,215 @@
           "source_analysis": "runs/2026-12-01/family_forecasts.json",
           "status": "resolved",
           "visibility": "internal"
+        },
+        {
+          "baseline": {
+            "inputs": [],
+            "label": "uninformative_50_50",
+            "probability": 0.5,
+            "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+            "rule": "uninformative_50_50",
+            "window": null
+          },
+          "baseline_brier_score": 0.25,
+          "brier_improvement_vs_baseline": 0.0475,
+          "brier_score": 0.2025,
+          "created_at": "2026-12-12T01:56:43.025525+00:00",
+          "evidence_refs": [
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=2d89b9e3e3d5c0d1"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=ise_activity"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=external_trade"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=retail_sales"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=manufacturing"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=gdp_growth"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=labor_market"
+            }
+          ],
+          "falsifier": "The exact October total national original-series annual ISE growth in DANE's December 18 first release exceeds September's frozen 1.44%.",
+          "family_event": {
+            "comparison": "gt",
+            "cutoff_at": "2026-12-18T10:00:00-05:00",
+            "cutoff_basis": "official_event_clock",
+            "event_at": "2026-12-18T10:00:00-05:00",
+            "event_date": "2026-12-18",
+            "indicator_id": "ise_activity",
+            "reference_period": "2026-10",
+            "series_variant": "original_total_annual",
+            "threshold": 1.44,
+            "value_key": "annual_growth_pct"
+          },
+          "forecast_family": "ise_annual_up",
+          "forecast_id": "family_ise_annual_up_2026-12-18",
+          "model": "GPT-6 (exact runtime variant unavailable)",
+          "outcome": "NO",
+          "probability": 0.45,
+          "question": "Will DANE report original-series annual ISE growth for 2026-10 above 1.44%?",
+          "rationale_against": [
+            "September's rebound raises the comparison bar. Third-quarter real GDP was up only 0.5% year over year, and the October employment-to-population ratio fell from 59.7% to 58.1% year over year. That tilts the call slightly below even odds.",
+            "September real manufacturing sales rose only 0.6% year over year and employment fell 1.4%. Matched October retail and factory readings are due December 15 and were unavailable for this call."
+          ],
+          "rationale_for": [
+            "September real retail sales grew 9.7% year over year, and original ISE strengthened to 1.44%. Robust retail can carry into the following month.",
+            "October goods exports grew 19.1% in dollar value from a year earlier. That is limited support because the gain was fuel-led and value growth is not volume growth."
+          ],
+          "reasoning_effort": "Unavailable from runtime",
+          "resolution_artifact": "runs/2026-12-18/sources/family_evidence/3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43.pdf",
+          "resolution_check_window_end": "2026-12-21",
+          "resolution_criteria": "YES: The first comparable official release for 2026-10, series original_total_annual, reports a value strictly above 1.44%. NO: That release expressly reports a value at or below 1.44%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+          "resolution_deadline": "2026-12-18",
+          "resolution_evidence": {
+            "artifact": "runs/2026-12-18/sources/family_evidence/3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43.pdf",
+            "captured_at": "2026-12-18T15:37:52.092629+00:00",
+            "document_kind": "dated_original_technical_bulletin",
+            "event_date": "2026-12-18",
+            "extraction_scope": "first twelve pages; exact period and original national series",
+            "first_release_verified": true,
+            "last_modified": "Fri, 18 Dec 2026 15:00:05 GMT",
+            "locator": "family_release_evidence.json:slot_id=ise_annual_up:2026-12-18",
+            "pdf_metadata": {
+              "Author": "Brandon Steve Rojas Guerra",
+              "CreationDate": "D:20261216180832-05'00'",
+              "Creator": "Microsoft® Word para Microsoft 365",
+              "ModDate": "D:20261216180832-05'00'",
+              "Producer": "Microsoft® Word para Microsoft 365"
+            },
+            "period": "2026-10",
+            "published_at": "2026-12-18T00:00:00-05:00",
+            "series_variant": "original_total_annual",
+            "sha256": "3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43",
+            "source_url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf",
+            "text_sha256": "d2fc0d60602d2b679169cc65b979e324bd62f176de1d9aa3729236d5b76bf5d4",
+            "value": 0.59,
+            "value_key": "annual_growth_pct"
+          },
+          "resolution_source": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/indicador-de-seguimiento-a-la-economia-ise",
+          "resolution_url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf",
+          "resolution_value": "First official 2026-10 original_total_annual value: 0.59%",
+          "resolved_at": "2026-12-18T15:42:05.592680+00:00",
+          "run_date": "2026-12-11",
+          "schema_version": "shadow_forecast.v1",
+          "slot_id": "ise_annual_up:2026-12-18",
+          "source_analysis": "runs/2026-12-11/family_forecasts.json",
+          "status": "resolved",
+          "visibility": "internal"
         }
       ],
-      "right_side_n": 3,
-      "right_side_rate": 0.5,
+      "right_side_n": 4,
+      "right_side_rate": 0.5714285714285714,
       "void": [],
-      "waiting_for_records": []
+      "waiting_for_records": [
+        {
+          "baseline": {
+            "inputs": [],
+            "label": "uninformative_50_50",
+            "probability": 0.5,
+            "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+            "rule": "uninformative_50_50",
+            "window": null
+          },
+          "created_at": "2026-12-16T15:43:37.308308+00:00",
+          "evidence_refs": [
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=e9898d60f31fdfb1"
+            },
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=7ae0045c72747588"
+            },
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=b9d89470b25521a4"
+            },
+            {
+              "artifact": "raw_items.json",
+              "locator": "id=c65407827e557cfc"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=policy_rate_ibr"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=ipc_inflation"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=retail_sales"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=manufacturing"
+            },
+            {
+              "artifact": "indicator_watch.json",
+              "locator": "indicator_id=gdp_growth"
+            }
+          ],
+          "falsifier": "An official December 18 board communiqué setting the rate at or below 12.25% would falsify the hike call. A missing statement or an overnight money-market observation cannot settle it.",
+          "family_event": {
+            "comparison": "gt",
+            "cutoff_at": "2026-12-18T08:30:00-05:00",
+            "cutoff_basis": "official_event_clock",
+            "event_at": "2026-12-18T08:30:00-05:00",
+            "event_date": "2026-12-18",
+            "indicator_id": "policy_rate_ibr",
+            "reference_period": "2026-12-18",
+            "series_variant": "policy_rate",
+            "threshold": 12.25,
+            "value_key": "policy_rate_pct"
+          },
+          "forecast_family": "banrep_rate_decision",
+          "forecast_id": "family_banrep_rate_decision_2026-12-18",
+          "model": "GPT-6 (exact runtime variant unavailable)",
+          "probability": 0.55,
+          "question": "Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision?",
+          "rationale_against": [
+            "The board held at 12.25% in October. That rate still exceeds trailing inflation by 5.63 points, so the board could wait for existing policy to work. This gap does not measure expected inflation.",
+            "Third-quarter GDP grew just 0.5% year over year. October factory sales fell 0.8% and employment fell 1.5%. The contrast with retail argues against assuming widespread overheating. The November survey’s rate horizon has expired. No December vote distribution is established."
+          ],
+          "rationale_for": [
+            "Annual inflation reached 6.62% in November, more than twice the 3% target the board reaffirmed on November 30. With prices up 0.37% for the month, inflation persistence gives the board a reason to resume tightening after October’s pause.",
+            "October real retail sales grew 10.2% year over year and 12.1% excluding fuel. Strong goods demand gives some room to raise the rate. With weak industry and an already high rate, these factors support only a slight lean toward a hike."
+          ],
+          "reasoning_effort": "Unavailable from runtime",
+          "resolution_check_window_end": "2026-12-21",
+          "resolution_criteria": "YES: The first comparable official release for 2026-12-18, series policy_rate, reports a value strictly above 12.25%. NO: That release expressly reports a value at or below 12.25%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+          "resolution_deadline": "2026-12-18",
+          "resolution_source": "https://www.banrep.gov.co/es/comunicados-junta",
+          "run_date": "2026-12-16",
+          "schema_version": "shadow_forecast.v1",
+          "slot_id": "banrep_rate_decision:2026-12-18",
+          "source_analysis": "runs/2026-12-16/family_forecasts.json",
+          "status": "open",
+          "visibility": "internal"
+        }
+      ]
     },
-    "improvement": 0.015522,
-    "mean_brier": 0.254811,
-    "model_brier_paired": 0.254811,
-    "n_scored": 9,
+    "improvement": 0.01872,
+    "mean_brier": 0.24958,
+    "model_brier_paired": 0.24958,
+    "n_scored": 10,
     "needs_review": [
       {
         "baseline": {
@@ -11814,6 +12391,92 @@
         "run_date": "2026-10-26",
         "schema_version": "shadow_forecast.v1",
         "source_analysis": "runs/2026-10-26/agent_analysis.json",
+        "status": "open",
+        "visibility": "internal"
+      },
+      {
+        "baseline": {
+          "inputs": [],
+          "label": "uninformative_50_50",
+          "probability": 0.5,
+          "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+          "rule": "uninformative_50_50",
+          "window": null
+        },
+        "created_at": "2026-12-16T15:43:37.308308+00:00",
+        "evidence_refs": [
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=e9898d60f31fdfb1"
+          },
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=7ae0045c72747588"
+          },
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=b9d89470b25521a4"
+          },
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=c65407827e557cfc"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=policy_rate_ibr"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=ipc_inflation"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=retail_sales"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=manufacturing"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=gdp_growth"
+          }
+        ],
+        "falsifier": "An official December 18 board communiqué setting the rate at or below 12.25% would falsify the hike call. A missing statement or an overnight money-market observation cannot settle it.",
+        "family_event": {
+          "comparison": "gt",
+          "cutoff_at": "2026-12-18T08:30:00-05:00",
+          "cutoff_basis": "official_event_clock",
+          "event_at": "2026-12-18T08:30:00-05:00",
+          "event_date": "2026-12-18",
+          "indicator_id": "policy_rate_ibr",
+          "reference_period": "2026-12-18",
+          "series_variant": "policy_rate",
+          "threshold": 12.25,
+          "value_key": "policy_rate_pct"
+        },
+        "forecast_family": "banrep_rate_decision",
+        "forecast_id": "family_banrep_rate_decision_2026-12-18",
+        "model": "GPT-6 (exact runtime variant unavailable)",
+        "probability": 0.55,
+        "question": "Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision?",
+        "rationale_against": [
+          "The board held at 12.25% in October. That rate still exceeds trailing inflation by 5.63 points, so the board could wait for existing policy to work. This gap does not measure expected inflation.",
+          "Third-quarter GDP grew just 0.5% year over year. October factory sales fell 0.8% and employment fell 1.5%. The contrast with retail argues against assuming widespread overheating. The November survey’s rate horizon has expired. No December vote distribution is established."
+        ],
+        "rationale_for": [
+          "Annual inflation reached 6.62% in November, more than twice the 3% target the board reaffirmed on November 30. With prices up 0.37% for the month, inflation persistence gives the board a reason to resume tightening after October’s pause.",
+          "October real retail sales grew 10.2% year over year and 12.1% excluding fuel. Strong goods demand gives some room to raise the rate. With weak industry and an already high rate, these factors support only a slight lean toward a hike."
+        ],
+        "reasoning_effort": "Unavailable from runtime",
+        "resolution_check_window_end": "2026-12-21",
+        "resolution_criteria": "YES: The first comparable official release for 2026-12-18, series policy_rate, reports a value strictly above 12.25%. NO: That release expressly reports a value at or below 12.25%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+        "resolution_deadline": "2026-12-18",
+        "resolution_source": "https://www.banrep.gov.co/es/comunicados-junta",
+        "run_date": "2026-12-16",
+        "schema_version": "shadow_forecast.v1",
+        "slot_id": "banrep_rate_decision:2026-12-18",
+        "source_analysis": "runs/2026-12-16/family_forecasts.json",
         "status": "open",
         "visibility": "internal"
       }
@@ -17580,10 +18243,121 @@
         "source_analysis": "runs/2026-12-01/family_forecasts.json",
         "status": "resolved",
         "visibility": "internal"
+      },
+      {
+        "baseline": {
+          "inputs": [],
+          "label": "uninformative_50_50",
+          "probability": 0.5,
+          "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+          "rule": "uninformative_50_50",
+          "window": null
+        },
+        "baseline_brier_score": 0.25,
+        "brier_improvement_vs_baseline": 0.0475,
+        "brier_score": 0.2025,
+        "created_at": "2026-12-12T01:56:43.025525+00:00",
+        "evidence_refs": [
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=2d89b9e3e3d5c0d1"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=ise_activity"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=external_trade"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=retail_sales"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=manufacturing"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=gdp_growth"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=labor_market"
+          }
+        ],
+        "falsifier": "The exact October total national original-series annual ISE growth in DANE's December 18 first release exceeds September's frozen 1.44%.",
+        "family_event": {
+          "comparison": "gt",
+          "cutoff_at": "2026-12-18T10:00:00-05:00",
+          "cutoff_basis": "official_event_clock",
+          "event_at": "2026-12-18T10:00:00-05:00",
+          "event_date": "2026-12-18",
+          "indicator_id": "ise_activity",
+          "reference_period": "2026-10",
+          "series_variant": "original_total_annual",
+          "threshold": 1.44,
+          "value_key": "annual_growth_pct"
+        },
+        "forecast_family": "ise_annual_up",
+        "forecast_id": "family_ise_annual_up_2026-12-18",
+        "model": "GPT-6 (exact runtime variant unavailable)",
+        "outcome": "NO",
+        "probability": 0.45,
+        "question": "Will DANE report original-series annual ISE growth for 2026-10 above 1.44%?",
+        "rationale_against": [
+          "September's rebound raises the comparison bar. Third-quarter real GDP was up only 0.5% year over year, and the October employment-to-population ratio fell from 59.7% to 58.1% year over year. That tilts the call slightly below even odds.",
+          "September real manufacturing sales rose only 0.6% year over year and employment fell 1.4%. Matched October retail and factory readings are due December 15 and were unavailable for this call."
+        ],
+        "rationale_for": [
+          "September real retail sales grew 9.7% year over year, and original ISE strengthened to 1.44%. Robust retail can carry into the following month.",
+          "October goods exports grew 19.1% in dollar value from a year earlier. That is limited support because the gain was fuel-led and value growth is not volume growth."
+        ],
+        "reasoning_effort": "Unavailable from runtime",
+        "resolution_artifact": "runs/2026-12-18/sources/family_evidence/3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43.pdf",
+        "resolution_check_window_end": "2026-12-21",
+        "resolution_criteria": "YES: The first comparable official release for 2026-10, series original_total_annual, reports a value strictly above 1.44%. NO: That release expressly reports a value at or below 1.44%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+        "resolution_deadline": "2026-12-18",
+        "resolution_evidence": {
+          "artifact": "runs/2026-12-18/sources/family_evidence/3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43.pdf",
+          "captured_at": "2026-12-18T15:37:52.092629+00:00",
+          "document_kind": "dated_original_technical_bulletin",
+          "event_date": "2026-12-18",
+          "extraction_scope": "first twelve pages; exact period and original national series",
+          "first_release_verified": true,
+          "last_modified": "Fri, 18 Dec 2026 15:00:05 GMT",
+          "locator": "family_release_evidence.json:slot_id=ise_annual_up:2026-12-18",
+          "pdf_metadata": {
+            "Author": "Brandon Steve Rojas Guerra",
+            "CreationDate": "D:20261216180832-05'00'",
+            "Creator": "Microsoft® Word para Microsoft 365",
+            "ModDate": "D:20261216180832-05'00'",
+            "Producer": "Microsoft® Word para Microsoft 365"
+          },
+          "period": "2026-10",
+          "published_at": "2026-12-18T00:00:00-05:00",
+          "series_variant": "original_total_annual",
+          "sha256": "3f84c2ba1ab1cb9f05f99b829f912d5cadc5a5dd18d5b21a17c29c237ebeab43",
+          "source_url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf",
+          "text_sha256": "d2fc0d60602d2b679169cc65b979e324bd62f176de1d9aa3729236d5b76bf5d4",
+          "value": 0.59,
+          "value_key": "annual_growth_pct"
+        },
+        "resolution_source": "https://www.dane.gov.co/index.php/estadisticas-por-tema/cuentas-nacionales/indicador-de-seguimiento-a-la-economia-ise",
+        "resolution_url": "https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf",
+        "resolution_value": "First official 2026-10 original_total_annual value: 0.59%",
+        "resolved_at": "2026-12-18T15:42:05.592680+00:00",
+        "run_date": "2026-12-11",
+        "schema_version": "shadow_forecast.v1",
+        "slot_id": "ise_annual_up:2026-12-18",
+        "source_analysis": "runs/2026-12-11/family_forecasts.json",
+        "status": "resolved",
+        "visibility": "internal"
       }
     ],
-    "right_side_n": 5,
-    "right_side_rate": 0.5555555555555556,
+    "right_side_n": 6,
+    "right_side_rate": 0.6,
     "void": [],
     "waiting_for_records": [
       {
@@ -17640,6 +18414,92 @@
         "run_date": "2026-10-26",
         "schema_version": "shadow_forecast.v1",
         "source_analysis": "runs/2026-10-26/agent_analysis.json",
+        "status": "open",
+        "visibility": "internal"
+      },
+      {
+        "baseline": {
+          "inputs": [],
+          "label": "uninformative_50_50",
+          "probability": 0.5,
+          "rationale": "No published outcome distribution or comparable official historical frequency is available; 50/50 is explicitly uninformative.",
+          "rule": "uninformative_50_50",
+          "window": null
+        },
+        "created_at": "2026-12-16T15:43:37.308308+00:00",
+        "evidence_refs": [
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=e9898d60f31fdfb1"
+          },
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=7ae0045c72747588"
+          },
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=b9d89470b25521a4"
+          },
+          {
+            "artifact": "raw_items.json",
+            "locator": "id=c65407827e557cfc"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=policy_rate_ibr"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=ipc_inflation"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=retail_sales"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=manufacturing"
+          },
+          {
+            "artifact": "indicator_watch.json",
+            "locator": "indicator_id=gdp_growth"
+          }
+        ],
+        "falsifier": "An official December 18 board communiqué setting the rate at or below 12.25% would falsify the hike call. A missing statement or an overnight money-market observation cannot settle it.",
+        "family_event": {
+          "comparison": "gt",
+          "cutoff_at": "2026-12-18T08:30:00-05:00",
+          "cutoff_basis": "official_event_clock",
+          "event_at": "2026-12-18T08:30:00-05:00",
+          "event_date": "2026-12-18",
+          "indicator_id": "policy_rate_ibr",
+          "reference_period": "2026-12-18",
+          "series_variant": "policy_rate",
+          "threshold": 12.25,
+          "value_key": "policy_rate_pct"
+        },
+        "forecast_family": "banrep_rate_decision",
+        "forecast_id": "family_banrep_rate_decision_2026-12-18",
+        "model": "GPT-6 (exact runtime variant unavailable)",
+        "probability": 0.55,
+        "question": "Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision?",
+        "rationale_against": [
+          "The board held at 12.25% in October. That rate still exceeds trailing inflation by 5.63 points, so the board could wait for existing policy to work. This gap does not measure expected inflation.",
+          "Third-quarter GDP grew just 0.5% year over year. October factory sales fell 0.8% and employment fell 1.5%. The contrast with retail argues against assuming widespread overheating. The November survey’s rate horizon has expired. No December vote distribution is established."
+        ],
+        "rationale_for": [
+          "Annual inflation reached 6.62% in November, more than twice the 3% target the board reaffirmed on November 30. With prices up 0.37% for the month, inflation persistence gives the board a reason to resume tightening after October’s pause.",
+          "October real retail sales grew 10.2% year over year and 12.1% excluding fuel. Strong goods demand gives some room to raise the rate. With weak industry and an already high rate, these factors support only a slight lean toward a hike."
+        ],
+        "reasoning_effort": "Unavailable from runtime",
+        "resolution_check_window_end": "2026-12-21",
+        "resolution_criteria": "YES: The first comparable official release for 2026-12-18, series policy_rate, reports a value strictly above 12.25%. NO: That release expressly reports a value at or below 12.25%. Missing, postponed, contradictory or incomparable records remain unresolved. Later revisions do not change the first-release outcome.",
+        "resolution_deadline": "2026-12-18",
+        "resolution_source": "https://www.banrep.gov.co/es/comunicados-junta",
+        "run_date": "2026-12-16",
+        "schema_version": "shadow_forecast.v1",
+        "slot_id": "banrep_rate_decision:2026-12-18",
+        "source_analysis": "runs/2026-12-16/family_forecasts.json",
         "status": "open",
         "visibility": "internal"
       }

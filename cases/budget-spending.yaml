@@ -1,8 +1,7 @@
 schema_version: case_file.v1
 case_id: budget-spending
 plain_title: The spending cut and next year’s budget
-plain_summary: Budget decrees and distinct fiscal proposals change or could change public spending and
-  household taxes. The Senate reports first-debate passage of the economic-rescue bill. The adopted wording on household VAT relief remains unverified. The supplementary 2026 budget, the 2027–28 royalties budget and the royalties oversight staffing bill have separate records.
+plain_summary: "Colombia reduced this year’s budget again. Congress has extra time to consider the economic rescue bill and a separate budget for the electoral council."
 why_it_matters: Budget authority can change public services and project funding.
 who_is_affected: Public bodies, contractors and users of public services.
 identifiers:
@@ -21,22 +20,69 @@ identifiers:
   - Decreto 1585/2026
   - Decreto 1599/2026
   - Decreto 1815/2026
+  - Decreto 1942/2026
+  - Decreto 1948/2026
   indicator_ids:
   - fiscal_tax_pulse
   nits: []
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-09'
-  text: "The Senate reports first-debate approval of a separate national budget section for the electoral council. Both plenary votes lie ahead. The December 9 royalties oversight votes remain unverified. The rescue bill’s separate checkout VAT pilot and diesel wording, and Colombia Mayor payment dates, remain unverified."
+  date: '2026-12-18'
+  text: "The Senate backed six months of proposed powers to reorganize ministries. Its registry lists the economic rescue bill in reconciliation but leaves both final vote dates blank. The agreed text remains unverified. Separately, two cuts reduced 2026 spending authority by COP 17.06 trillion. The latest protects formal commitments."
   confidence: confirmed
 next_trigger:
-  date: null
-  event: Check separate plenary votes for electoral council funding and royalties oversight, royalties budget publication, adopted rescue-bill text and Colombia Mayor payment dates.
+  date: '2026-12-21'
+  event: "Check the chamber texts and any reconciliation by the end of extraordinary sessions. Verify signed measures separately. Check agency commitments, royalties oversight and Colombia Mayor payments."
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-18'
+  change: "The Senate reported a 60–27 vote on Article 7. It would let the president merge, split or eliminate ministries and reorganize staffing for six months. The tally covers that provision alone."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7852-plenaria-del-senado-aprueba-facultades-extraordinarias-al-gobierno
+- date: '2026-12-18'
+  change: "The Senate registry now lists the economic rescue bill in reconciliation. It pairs Senate 328 and House 477 of 2026 but gives no second-debate approval dates or agreed text."
+  source_url: https://leyes.senado.gov.co/api/get_detalle_pdly.php?id=10252
+- date: '2026-12-18'
+  change: "The House reported on December 16 that it backed the main report by 105–40 and separately passed an initial group of articles allowing 2027 transfers to be postponed or reduced. The December 17 agenda alone missed that earlier progress."
+  source_url: https://www.camara.gov.co/plenaria-de-la-camara-avanza-en-la-aprobacion-del-articulado-de-la-ley-de-rescate-fiscal/
+- date: '2026-12-17'
+  change: "The House listed the economic rescue bill for second debate during the December 17–21 extraordinary sessions. The agenda records joint committee approval on December 3 and 4 and lists competing reports. The earlier references to first debate describe those reports’ publication history."
+  source_url: https://www.camara.gov.co/wp-content/uploads/2026/12/Plenaria-Orden-del-Dia-Proyectos-2026-12-17-Extraordinaria-1.pdf
+- date: '2026-12-16'
+  change: "Decree 1942 took effect the day after publication. It reduced the 2026 budget by COP 3.254 trillion, on top of COP 13.808 trillion in October. The revenue and spending reductions are two sides of the same adjustment. The decree protects funds backing commitments already formalized. Actual payments remain to be checked."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.723
+- date: '2026-12-16'
+  change: "Page 33 lists a COP 46.80 billion cut for the Colombian Family Welfare Institute. That includes COP 12.41 billion for expanding early childhood care in high-risk areas. The figures do not establish a loss of places. Agencies with overall cuts must report the affected items to Finance within three days of publication."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.723
+- date: '2026-12-16'
+  change: "Decree 1948 calls Congress into extraordinary sessions December 17–21 for the economic rescue bill and the electoral council’s budget autonomy. Page 3 identifies both pairs of chamber numbers. Reconciliation is included where necessary. The calendar leaves tax provisions and final votes open."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.723
+- date: '2026-12-15'
+  change: "House Gaceta 2012 of December 14 contains a favorable report for the second debate on economic rescue. The heading identifies the same bill in both chambers. This is a recommendation to the House. It does not establish adopted wording on diesel or compulsory vehicle insurance."
+  source_url: https://svrpubindc.imprenta.gov.co/gacetas/index.xhtml?gaceta=2012#project-proyecto-de-ley-477-de-2026-camara-y-328-de-2026-senado-por-la-cual-se-expide-la-ley-de-re
+- date: '2026-12-15'
+  change: "House Gaceta 2016 of December 14 also carries an alternative second-debate report on economic rescue. Keep it separate from the favorable report and the first-debate text."
+  source_url: https://svrpubindc.imprenta.gov.co/gacetas/index.xhtml?gaceta=2016#project-proyecto-de-ley-328-de-2026-senado-por-la-cual-se-elpide-la-ley-de-rescate-economico-con-e
+- date: '2026-12-15'
+  change: "The December 14 review after the scan verified a 55–14 Senate vote on December 10 to continue royalties oversight through 2028. The House reported 375 posts. The Senate account did not specify a final count."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7823-plenaria-del-senado-aprobo-el-control-fiscal-de-regalias-hasta-2028
+- date: '2026-12-15'
+  change: "At the December 14 post-scan check, the Senate listed the royalties oversight bill as awaiting transmission for presidential signature. That stage does not establish enactment."
+  source_url: https://leyes.senado.gov.co/api/get_detalle_pdly.php?id=10212
+- date: '2026-12-14'
+  change: "The Senate's news index reports plenary approval of royalties oversight through 2028. The prior House report described 375 audit positions. The Senate headline leaves the number of posts, agreement on the wording and enactment unverified. The royalties budget is a separate bill."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias
+- date: '2026-12-14'
+  change: "In a December 11 report reviewed today, the Senate said talks resumed and both chambers could begin debating the economic rescue bill on December 14. Pacto Histórico asked to remove provisions on diesel and compulsory vehicle insurance. The report confirms neither removal nor a vote."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7824-se-reanuda-dialogo-en-el-congreso-sobre-la-ley-de-rescate-economico
+- date: '2026-12-11'
+  change: "The House docket now links the first-debate text adopted December 3–4 and names second-debate rapporteurs. Article 48 (pages 45–47) would keep IVA Cero at participating sellers for a selected sample, capped at three tax units per person monthly and compatible with existing compensation. Articles 51–53 and 57 set distinct diesel producer-income, tax-base, border and blending-biodiesel treatment. The alternative Gaceta 2004 is a different proposal. Plenary votes, final law and figures for actual spending or retail prices remain unverified."
+  source_url: https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/TEXTO-APROBADO-PRIMER-DEBATE-PROYECTO-DE-LEY-N%C2%B0.-477-DE-2026-C-328-DE-2026-S-RESCATE-ECONOMICO.pdf
+- date: '2026-12-10'
+  change: "The official House news index reports December 9 plenary approval of the royalties oversight staffing proposal and describes 375 audit positions. The registry and agenda pair the bill as PL 499/2026 Cámara and PL 288/2026 Senado. The Senate result, adopted wording and enactment remain unverified."
+  source_url: https://www.camara.gov.co/noticias/
 - date: '2026-12-09'
   change: "The Senate reports joint Fourth Committee first-debate approval of PL 527/2026 Cámara and PL 331/2026 Senado. The bill would give the Consejo Nacional Electoral a separate section in the national budget. Both plenaries still have to vote. The adopted text and certified tallies remain unverified."
   source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7815-congreso-da-primer-debate-a-la-autonomia-presupuestal-del-cne

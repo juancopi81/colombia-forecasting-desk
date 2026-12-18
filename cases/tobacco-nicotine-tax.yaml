@@ -19,9 +19,8 @@ identifiers:
   - nicotina
   - vapeador
 current_view:
-  date: '2026-12-01'
-  text: The December 1 Senate agenda lists a vote on reconciliation of the tobacco and vape tax bill.
-    The vote, adopted tax provisions and publication remain unverified.
+  date: '2026-12-18'
+  text: "The Senate says it approved proposed nicotine vape taxes in the economic rescue bill. The final terms and start date remain unverified. The separate tobacco bill still needs its own reconciliation record."
   confidence: confirmed
 next_trigger:
   date: null
@@ -30,6 +29,12 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-18'
+  change: "The Senate’s report on a group of 17 new articles mentions taxes starting at 10% for nicotine vaping products from May 1, 2027. The final text is needed to compare these with the earlier per-milliliter proposal. No current liability follows from this report."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7852-plenaria-del-senado-aprueba-facultades-extraordinarias-al-gobierno
+- date: '2026-12-11'
+  change: "The separate economic-rescue PL 477/2026 Cámara and PL 328/2026 Senado includes COP 9,500 per 20 cigarettes and COP 2,000 per milliliter of vaping liquid with or without nicotine in Article 44, pages 40–42 of its committee-approved text. Those are proposed tax components. The standalone PL 243/2026 Senado reconciliation outcome remains unknown."
+  source_url: https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/TEXTO-APROBADO-PRIMER-DEBATE-PROYECTO-DE-LEY-N%C2%B0.-477-DE-2026-C-328-DE-2026-S-RESCATE-ECONOMICO.pdf
 - date: '2026-12-01'
   change: "The Senate agenda expressly places PL 243/2026 Senado, PL 136/2025 Cámara and accumulated PL 290/2025 Cámara under votes on reconciliation reports. The agenda cites Gacetas 1860 and 1883 of 2026. The exact adopted text, chamber votes and entry into force remain unverified."
   source_url: https://www.senado.gov.co/index.php/documentos/senado-prensa/agenda-legislativa-actual/9801-agenda-legislativa-del-30-de-noviembre-al-04-de-diciembre-de-2026-1/file#project-1

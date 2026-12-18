@@ -16,20 +16,26 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-12-08'
-  text: "Annual inflation rose from 6.30% in October to 6.62% in November, its highest November reading since 2023. Prices rose 0.37% in the month, led by housing and utilities and by restaurants and hotels. The recorded 60% call resolved yes. The policy rate remains 12.25% ahead of the December 18 meeting."
+  date: '2026-12-17'
+  text: "The median analyst forecast for year-end matches today’s 12.25% policy rate. The survey ended before the minimum wage announcement. Annual inflation rose from 6.30% in October to 6.62% in November. Our December 16 call still gives a rate increase on December 18 a 55% chance."
   confidence: confirmed
 next_trigger:
-  date: '2026-12-11'
-  event: DANE publishes inflation excluding food and regulated prices at 14:00 Bogotá.
-    The next BanRep policy meeting is December 18.
+  date: '2026-12-18'
+  event: "Check the official December 18 rate decision against 12.25%. The December 11 core inflation release remains unverified here."
 forecast_ids:
+- family_banrep_rate_decision_2026-12-18
 - family_banrep_rate_decision_2026-10-30
 - family_ipc_annual_up_2026-11-09
 - family_ipc_annual_up_2026-12-07
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-17'
+  change: "The central bank surveyed analysts on December 9–11. The median of 37 year-end rate estimates was 12.25%. The mean inflation estimate for December rose from 6.79% in November’s survey to 6.87% in December’s. These estimates do not measure the probability of a rate increase."
+  source_url: https://suameca.banrep.gov.co/archivos/encuestas/encuesta_mensual_analistas_economicos/res_inf_dic2026.xlsx
+- date: '2026-12-16'
+  change: "The official calendar is available again and confirms the December 18 rate meeting. We recorded a 55% chance that the board raises the rate above 12.25%. The meeting time is the forecast cutoff. The dated board decision will settle the call."
+  source_url: https://www.banrep.gov.co/es/noticias/calendario-actividades-junta-directiva/reunion-diciembre-2026
 - date: '2026-12-08'
   change: "DANE's December 7 first bulletin reports November annual inflation of 6.62%, versus 6.30% in October and 5.30% a year earlier. That clears the original 6.30% threshold. The internal 60% call resolved yes on December 8. Housing and utilities and restaurants and hotels contributed 0.33 percentage points of the 0.37% monthly rise."
   source_url: https://www.dane.gov.co/files/operaciones/IPC/nov2026/bol-IPC-nov2026.pdf
