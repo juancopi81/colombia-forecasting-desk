@@ -510,6 +510,23 @@ def test_extract_camara_agenda_room_and_bill_text_cannot_supply_action_or_title(
     )
 
 
+@pytest.mark.parametrize("heading, expected", [
+    ("ProyectoS PARA SEGUNDO DEBATE Publicación ponencia para primer debate", "segundo debate"),
+    ("Proyectos para primer debate Publicación de la ponencia para segundo debate", "primer debate"),
+    ("DISCUSIÓN Y VOTACIÓN EN TERCER DEBATE Publicación ponencia para primer debate", "tercer debate"),
+    ("Publicación ponencia para primer debate", "agenda legislativa"),
+])
+def test_camara_stage_ignores_interleaved_publication_history(make_raw, heading, expected):
+    text = (
+        f"{heading}: Gaceta del Congreso No. 1935 de 2026\n"
+        "1. Proyecto de Ley N° 477 de 2026 Cámara - 328 de 2026 Senado "
+        '"Por la cual se expide la Ley de Rescate Económico".'
+    )
+    entry, = _extract_camara_agenda_entries_from_text(make_raw(), text)
+    assert entry.metadata["agenda_action_type"] == expected
+    assert expected in entry.title
+
+
 def test_extract_camara_agenda_entries_from_live_plenary_text_shape(
     sample_source,
 ) -> None:

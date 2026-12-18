@@ -121,8 +121,11 @@ def test_markdown_keeps_numeric_prose_without_allowing_authored_markup(
     assert f"\n\n{expected}\n" in render_reader_brief(brief)
 
 
-def test_markdown_links_the_complete_dian_address(brief):
-    address = "subdir_recaudo@dian.gov.co"
+@pytest.mark.parametrize("address", [
+    "subdir_recaudo@dian.gov.co",
+    "Subdir_Cobranzas_Controlextensivo@dian.gov.co",
+])
+def test_markdown_links_the_complete_dian_address(brief, address):
     brief["changes"][0]["why_it_matters"] = f"Anyone can comment by emailing {address}."
     rendered = render_reader_brief(brief)
     assert f"emailing [{address}](mailto:{address}). Affected:" in rendered

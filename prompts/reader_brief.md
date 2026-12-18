@@ -44,12 +44,15 @@ Do not promote a vote schedule into an approval or a truncated excerpt into an
 unread finding. Use confirmed, likely or uncertain confidence accurately.
 When reporting an application or comment period, use the issuing body's written
 dates. A participating institution can confirm its own intake window. Name the
-institution and who can use that window.
+institution and who can use that window. For email consultations, include
+the exact verified address for that project, preserving underscores. Check
+DIAN's `comment_mailbox` on the matching row and prefer a verified direct notice.
 
 For congressional outcomes, cite the direct article or identified bill record.
 Leave a headline-only lead out of confirmed changes. State the latest verified
 step, including any pending transmission or signature, and attribute staffing
-figures or other provisions to the text or chamber that supports them.
+figures or other provisions to the text or chamber that supports them. Specify
+whether a vote covered a motion, a report, a group of articles or the full bill.
 
 For XM, use the spot component's dates, source link and `spot_price_history`
 from the current response. Use `change_to_latest_pct` for the chosen base date.

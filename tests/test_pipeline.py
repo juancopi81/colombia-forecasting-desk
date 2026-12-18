@@ -143,7 +143,7 @@ def test_run_date_controls_age_filter_and_low_quality_stays_out_of_clusters(
     ]
 
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [source])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None: (items, []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: (items, []))
 
     result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
 
@@ -307,7 +307,7 @@ def test_run_keeps_future_calendar_items_inside_planning_window(
     ]
 
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [source])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None: (items, []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: (items, []))
 
     result = pipeline.run(date="2026-05-06", runs_root=tmp_path)
 
@@ -319,7 +319,7 @@ def test_daily_editorial_review_survives_a_nonforecastable_wage_headline(monkeyp
     # A short news headline is excluded from clustering and cannot seed a forecast.
     item = _raw(title="Nuevo salario mínimo para 2027", raw_text="")
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [_source()])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None: ([item], []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: ([item], []))
     monkeypatch.setattr(pipeline, "fetch_structured_indicator_observations", lambda now: [])
     result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
     assert not result.clusters
@@ -343,7 +343,7 @@ def test_run_single_source_writes_to_sandbox(monkeypatch, tmp_path) -> None:
 
     captured: dict = {}
 
-    def fake_fetch_all(sources, trace=None):
+    def fake_fetch_all(sources, trace=None, run_dir=None):
         captured["sources"] = sources
         captured["trace"] = trace
         return items, []
@@ -489,7 +489,7 @@ def test_source_health_propagates_onboarding_status(monkeypatch, tmp_path) -> No
     source = _source()
     object.__setattr__(source, "onboarding_status", "needs_parser")
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [source])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None: ([], []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: ([], []))
 
     result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
 

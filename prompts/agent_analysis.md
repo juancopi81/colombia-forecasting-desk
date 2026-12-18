@@ -57,6 +57,16 @@ little left to forecast and still affect millions of people. Compare with
 the previous brief. Give confirmed changes in pay, benefits, obligations or
 deadlines appropriate weight.
 
+For `camara_votes` and `senado_votes`, compare the direct reports from both
+chambers with the active agenda heading. Separate publication history from
+the scheduled stage. Identify the specific question voted on, including
+motions to shelve, reports, blocks of articles and the full bill.
+
+For `gaceta_visual_review`, inspect the rendered title and signature pages
+linked in `analyst_leads.md`. Check the relevant provision in the saved PDF
+using `scripts/render_gaceta_pages.py`. Cite the pages inspected or record the
+gap. Ignore garbled text and unrelated bill numbers in hidden text layers.
+
 Record an `editorial_reviews` object keyed by every triggered topic. Give
 each a `decision` (`consider`, `hold` or `skip`) and a specific `rationale`.
 For `consider`, add the exact `source_url` of captured `official_text` or a
@@ -83,7 +93,11 @@ gap. Never extract figures from a URL or treat commentary as confirmation.
    For congressional outcomes, follow the article link and check the exact bill
    in the registry using `scripts/capture_congress_followup.py` as described in
    `docs/DAILY_READER_WORKFLOW.md`. Check the title, chamber numbers and dates
-   together. Report remaining gaps separately if either check fails.
+   together. Check `house_crosscheck.approved_texts` even on partial results.
+   Use `--check-house` if an otherwise complete registry conflicts with another
+   source. Verify the chamber on the signed page before attributing passage.
+   A House-hosted Senate PDF alone cannot establish House approval, a common
+   text or enactment. Report remaining gaps separately.
 6. Select the best public-interest candidate and give it an explicit
    disposition.
 7. Decide whether one clean discretionary internal shadow forecast is justified.

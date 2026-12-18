@@ -502,6 +502,18 @@ def _camara_registry_row_to_item(
     )
 
 
+def _camara_search_form(
+    nonce: str, legislature_id: str, *, limit: int, term: str = "",
+) -> dict[str, str]:
+    return {
+        "action": "get_proyectos_ley_page", "_ajax_nonce": nonce,
+        "page": "1", "per_page": str(limit), "term": term,
+        "comision": "", "tipo": "All", "estado": "All", "origen": "All",
+        "legislatura": legislature_id, "ley_numero": "", "ley_fecha": "",
+        "comision_adv": "All",
+    }
+
+
 def _fetch_camara_proyectos_ley_registry(
     source: Metasource,
     client: httpx.Client,
@@ -520,21 +532,7 @@ def _fetch_camara_proyectos_ley_registry(
         response = _http_post_form(
             client,
             ajax_url,
-            {
-                "action": "get_proyectos_ley_page",
-                "_ajax_nonce": nonce,
-                "page": "1",
-                "per_page": str(limit),
-                "term": "",
-                "comision": "",
-                "tipo": "All",
-                "estado": "All",
-                "origen": "All",
-                "legislatura": legislature_id,
-                "ley_numero": "",
-                "ley_fecha": "",
-                "comision_adv": "All",
-            },
+            _camara_search_form(nonce, legislature_id, limit=limit),
         )
         payload = response.json()
         data = payload.get("data") if isinstance(payload, dict) else None

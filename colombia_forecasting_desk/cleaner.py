@@ -89,6 +89,8 @@ def clean(raw: RawItem, source: Metasource) -> CleanedItem:
         notes.append("low_quality:unparsed_pdf_link")
     if raw.metadata.get("extraction") == "presidencia_sitemap" and not raw.raw_text:
         notes.append("low_quality:unparsed_presidencia_link")
+    if raw.metadata.get("extraction") == "congress_press_listing" and not raw.raw_text:
+        notes.append("low_quality:unparsed_congress_link")
     if (
         raw.source_id == "gacetas_congreso"
         and raw.metadata.get("content_extraction") == "gaceta_pdf_text"

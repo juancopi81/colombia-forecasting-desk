@@ -77,9 +77,33 @@ unknown result. Author `agent_analysis.json` using
 Review every triggered tension and at least one cross-bundle or unbundled
 relationship. Distinguish the public editorial decision from internal calls.
 
-For a congressional outcome, open the direct press article and check the exact
-bill in the legislative registry before reporting the outcome as unverified.
-Use the index to find the article link. The strict scan samples recent filings,
+The scan follows direct links from both chambers' news pages. Check
+`camara_votes` and `senado_votes` separately in `editorial_checks`. Read the
+article body to identify the motion, the chamber and the scope of each vote.
+An agenda shows the scheduled stage. Publication references can describe
+earlier debates. A vote on a report or a block of articles leaves the
+outcome of the full bill open.
+
+When `gaceta_visual_review` appears in `analyst_leads.md`, open the linked
+cover and closing images. Overlapping text layers can supply another bill's
+number, and a scanned body can be absent from extracted text. The scan keeps
+these issues out of ranking and stores the original, hash receipt and previews
+under `sources/gacetas/` in the run. Check the printed title, bill numbers,
+chamber, vote date and signed certification. Read the relevant provision
+before reporting its wording. Render additional pages from the saved PDF
+offline, using the actual page numbers needed for this issue.
+
+```bash
+./.venv/bin/python scripts/render_gaceta_pages.py --pdf PATH_TO_CAPTURED_PDF --pages 2 3
+```
+
+Record the page references and findings in the editorial review. If the
+document remains unreadable, keep the lead unverified. A preview alone
+cannot confirm a vote or resolve a forecast.
+
+For a congressional outcome, check the exact bill in the legislative registry
+alongside the direct article. If only a headline was captured, follow the link
+before relying on it. The strict scan samples recent filings,
 so an older bill can be missing even after a new vote. Within the same follow-up
 budget, use the following command with the selected article and bill numbers.
 
@@ -89,12 +113,22 @@ budget, use the following command with the selected article and bill numbers.
 
 Supply both chamber numbers when known, or omit the unknown one. For an older
 legislature specify `--legislature YYYY-YYYY`. Use a new output directory.
-The command reads one article, the Senate registry search and one matching
-detail page. Check the body against the bill title and chamber identifiers in
-`capture.json`. Exit 2 means partial coverage. Record each check and its direct
-URL in `official_source_follow_up.sources_checked` and the findings in
-`official_followup.md`. The saved originals and `receipts.json` support Friday
-review. Distinguish reported votes, registry status, adopted text and enactment.
+The command checks the article and the Senate registry. Missing records,
+incomplete dates or conflicting statuses trigger a third source, the House
+bill registry. Add `--check-house` when another report contradicts an otherwise
+complete Senate record. The House search matches the requested legislature
+and bill numbers, checks them again on the individual bill page and follows
+at most one unambiguous plenary PDF per chamber. When both the scan and
+the House supply a Gaceta, compare the SHA-256 values in their receipts
+before carrying page references from one copy to the other.
+
+Read `house_crosscheck.approved_texts` in `capture.json` even on exit 2
+(partial coverage). Check the rendered pages as above. A House page may host
+the Senate text. Attribute it to the chamber named in the document. Keep
+article votes, passage in one chamber, reconciliation and enactment separate.
+Record source URLs, verified pages and unresolved discrepancies in
+`official_source_follow_up.sources_checked` and `official_followup.md`.
+The saved originals and `receipts.json` support Friday review.
 If the budget is spent, keep any headline-only lead out of confirmed changes.
 
 The optional [Croma MCP connection](CROMA_RESEARCH.md) can help retrieve a

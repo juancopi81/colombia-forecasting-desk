@@ -46,6 +46,8 @@ Include, in this order and only when present:
    that verified destination. If linking to instructions, describe them as a guide.
    For consultations, say that the issuing agency takes
    comments from anyone, so readers don't mistake it for replying on X.
+   When the brief gives a verified contact email for that project, copy it
+   exactly, including underscores. Shorten the surrounding prose to fit.
 4. Official news, only when items 1–3 leave nothing new: one post for each
    confirmed change item in the brief that cites an official source, at most
    two. For statistics, give the official figure, its period and what it is

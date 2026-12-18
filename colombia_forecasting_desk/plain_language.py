@@ -13,7 +13,9 @@ _INTERNAL = re.compile(r"\b(?:" + "|".join(map(re.escape, INTERNAL_TOKENS)) + r"
 _CODE = re.compile(r"\b(?:PL|PAL|Decreto|Resolución)\s*\d+(?:/\d+)?\b", re.I)
 _URL = re.compile(r"https?://\S+")
 _EMAIL = re.compile(
-    r"(?<![^\s(])([\w+-]+(?:\.[\w+-]+)*@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,})(?![\w@-]|\.\w)",
+    r"(?<![^\s(])([\w+-]+(?:\.[\w+-]+)*@"
+    r"(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+"
+    r"[a-zA-Z]{2,63})(?![\w@-]|\.\w)",
     re.ASCII,
 )
 _DATASET_CODE = re.compile(r"\b[a-z0-9]{4}-[a-z0-9]{4}\b", re.I)
@@ -95,7 +97,10 @@ def validate_plain_text(text: str, *, max_words: int | None = None) -> list[str]
             issues.append(f"dataset code is not reader text: {match.group()}")
     if _CODE.search(visible) and word_count(_CODE.sub("", visible)) < 8:
         issues.append("a bill or decree code needs at least eight words of description")
-    if any(len(token) >= 30 for token in visible.split()):
+    if any(
+        len(token) >= 30 and not _EMAIL.fullmatch(token.removeprefix("(").rstrip(").,;:!?"))
+        for token in visible.split()
+    ):
         issues.append("reader text contains a token of at least 30 characters")
     if max_words is not None and word_count(text) > max_words:
         issues.append(f"reader text exceeds {max_words} words")

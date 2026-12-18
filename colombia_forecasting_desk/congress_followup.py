@@ -1,6 +1,7 @@
-"""Capture a selected congressional press article and the exact bill's registry entry."""
+"""Capture the press report, Senate record and any needed House cross-check."""
 from __future__ import annotations
 
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -10,23 +11,14 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 import httpx
 
-from .cleaner import normalize_whitespace
+from .cleaner import fold_accents
+from .house_approvals import check_house_approvals
 from .source_fetching.common import _current_legislature_label, _now_iso
+from .source_fetching.congress import congress_article_body
 from .source_fetching.registries import _extract_detail_label_values, _registry_project_records
 
 
 REGISTRY = "https://leyes.senado.gov.co/api/"
-
-
-def _article_body(html: str) -> str:
-    soup = BeautifulSoup(html, "html.parser")
-    bodies = soup.select('[itemprop="articleBody"], .featured-image-content, .entry-content')
-    if len(bodies) != 1:
-        raise ValueError("Expected one congressional article body")
-    text = "\n".join(normalize_whitespace(p.get_text(" ", strip=True)) for p in bodies[0].find_all("p"))
-    if not text.strip():
-        raise ValueError("Congressional article has no readable paragraphs")
-    return text
 
 
 def _bill_matches(row: dict, requested: list[dict[str, str]]) -> bool:
@@ -37,9 +29,21 @@ def _bill_matches(row: dict, requested: list[dict[str, str]]) -> bool:
     return all(record in records for record in requested)
 
 
+def _plenary_date(value: str | None) -> bool:
+    if value:
+        for fmt in ("%Y/%m/%d", "%Y-%m-%d", "%d/%m/%Y"):
+            try:
+                datetime.strptime(value, fmt)
+                return True
+            except ValueError:
+                continue
+    return False
+
+
 def capture_congress_followup(
     output_dir: Path, *, article_url: str, senate: str, house: str,
     client: httpx.Client, legislature: str | None = None,
+    check_house: bool = False,
 ) -> dict:
     """Keep press and registry evidence separate for editorial review, even on partial failure."""
     url = urlsplit(article_url)
@@ -59,7 +63,7 @@ def capture_congress_followup(
     receipts = []
     report = {
         "requested": requested, "legislature": legislature,
-        "article": None, "registry": None, "notices": [],
+        "article": None, "registry": None, "house_crosscheck": None, "notices": [],
     }
 
     def preserve(name: str, response: httpx.Response) -> None:
@@ -75,10 +79,14 @@ def capture_congress_followup(
     try:
         article = client.get(article_url, follow_redirects=False)
         preserve("article.html", article)
-        report["article"] = {"url": article_url, "body": _article_body(article.text)}
+        report["article"] = {
+            "url": article_url,
+            "body": congress_article_body(BeautifulSoup(article.text, "html.parser")),
+        }
     except (httpx.HTTPError, ValueError) as exc:
         report["notices"].append(f"Direct article unavailable: {exc}")
 
+    registry_notices = []
     try:
         search = client.post(
             REGISTRY + "search_pdly.php", data={"legislatura": legislature}, follow_redirects=False
@@ -112,10 +120,36 @@ def capture_congress_followup(
             "senate_plenary_approval": fields.get("fecha_de_aprobacion_segundo_debate"),
             "house_plenary_approval": fields.get("fecha_de_aprobacion_segundo_debate_camara"),
         }
-        if not fields.get("estado"):
-            report["notices"].append("No status in the registry detail")
+        status = fold_accents((fields.get("estado") or "").lower())
+        search_status = fold_accents(str(row.get("estado") or "").lower())
+        if not status:
+            registry_notices.append("No status in the registry detail")
+        elif search_status and status != search_status:
+            registry_notices.append("Senate search and detail statuses disagree")
+        if not all(_plenary_date(report["registry"][field]) for field in (
+            "senate_plenary_approval", "house_plenary_approval",
+        )):
+            registry_notices.append("One or both Senate registry plenary dates are missing or invalid")
+        elif re.search(r"pendiente.*debate|primer debate|en comision", status):
+            registry_notices.append("Senate status conflicts with plenary dates")
     except (httpx.HTTPError, ValueError) as exc:
-        report["notices"].append(f"Registry check unavailable: {exc}")
+        registry_notices.append(f"Registry check unavailable: {exc}")
+
+    report["notices"].extend(registry_notices)
+    if check_house or registry_notices:
+        # A registry gap must not erase press evidence or imply that no vote took place.
+        identifiers = requested
+        if report["registry"]:
+            identifiers = _registry_project_records(
+                numero_senado=report["registry"]["senate"],
+                numero_camara=report["registry"]["house"],
+            )
+        try:
+            report["house_crosscheck"] = check_house_approvals(
+                client, identifiers, legislature, output_dir, preserve, report["notices"],
+            )
+        except (httpx.HTTPError, ValueError) as exc:
+            report["notices"].append(f"House cross-check unavailable: {exc}")
 
     metadata = {"finished_at": _now_iso(), "sources": receipts}
     for name, data in (("receipts.json", metadata), ("capture.json", report)):

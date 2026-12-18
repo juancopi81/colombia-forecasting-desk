@@ -61,3 +61,12 @@ def test_reader_words_are_counted_without_markdown_targets():
     assert word_count("Read [the source](https://example.gov.co/a-very-long-url).") == 3
     assert not validate_plain_text("Read https://example.gov.co/" + "x" * 60)
     assert not validate_plain_text("The budget decree sets next year's spending ceiling for public services (Decreto 1599).")
+
+
+def test_long_contact_address_is_exempt_only_from_the_token_length_rule():
+    address = "Subdir_Cobranzas_Controlextensivo@dian.gov.co"
+    assert not validate_plain_text(f"Comment by email ({address}).")
+    assert validate_plain_text(f"Comment at {address}.", max_words=1)
+    for invalid in ("x" * 30, address + "/other", address.replace("@", "@@"),
+                    address.replace("dian", "-dian"), address.replace("@", "@.")):
+        assert validate_plain_text(f"Contact {invalid}.")

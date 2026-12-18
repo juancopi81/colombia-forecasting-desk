@@ -4,6 +4,7 @@ from ..observability import RunTrace
 from ..banrep_tls import banrep_ssl_context
 from .common import *
 from .camara import *
+from .congress import fetch_congress_news
 from .corte import *
 from .dane import *
 from .html import *
@@ -19,7 +20,9 @@ from .senado import *
 from .socrata import *
 
 
-def fetch_html(source: Metasource, client: httpx.Client) -> list[RawItem]:
+def fetch_html(
+    source: Metasource, client: httpx.Client, *, run_dir: Path | None = None,
+) -> list[RawItem]:
     if source.id == "banrep_junta_calendar":
         try:
             items = _fetch_html_once(source, client)
@@ -28,10 +31,12 @@ def fetch_html(source: Metasource, client: httpx.Client) -> list[RawItem]:
         if items:
             return items
         logger.warning("No rate decisions parsed from %s, retrying once", source.id)
-    return _fetch_html_once(source, client)
+    return _fetch_html_once(source, client, run_dir=run_dir)
 
 
-def _fetch_html_once(source: Metasource, client: httpx.Client) -> list[RawItem]:
+def _fetch_html_once(
+    source: Metasource, client: httpx.Client, *, run_dir: Path | None = None,
+) -> list[RawItem]:
     fetched_at = _now_iso()
     if source.id == "banrep_eme_expectations" and urlsplit(source.url).hostname == "suameca.banrep.gov.co":
         with httpx.Client(timeout=30, follow_redirects=True, verify=banrep_ssl_context()) as eme_client:
@@ -42,6 +47,8 @@ def _fetch_html_once(source: Metasource, client: httpx.Client) -> list[RawItem]:
         return _fetch_dian_regulatory_projects_api(source, client, fetched_at)
     if source.id == "presidencia_noticias":
         return fetch_presidencia_news(source, client, fetched_at)
+    if source.id in {"camara_noticias", "senado_noticias"}:
+        return fetch_congress_news(source, client, fetched_at)
     if source.id == "registraduria_noticias":
         return _fetch_registraduria_noticias(
             source,
@@ -230,7 +237,9 @@ def _fetch_html_once(source: Metasource, client: httpx.Client) -> list[RawItem]:
             query_param="gaceta",
         )
         if items:
-            return _enrich_gaceta_pdfs(items, client, response.text, str(response.url))
+            return _enrich_gaceta_pdfs(
+                items, client, response.text, str(response.url), run_dir=run_dir,
+            )
     items = _extract_dated_anchors(
         response.text,
         str(response.url),
@@ -254,11 +263,13 @@ def _cap_items(source: Metasource, items: list[RawItem]) -> list[RawItem]:
     return items[: source.max_items]
 
 
-def _fetch_one(source: Metasource, client: httpx.Client) -> list[RawItem]:
+def _fetch_one(
+    source: Metasource, client: httpx.Client, *, run_dir: Path | None = None,
+) -> list[RawItem]:
     if source.fetch_method == "rss":
         return fetch_rss(source, client)
     if source.fetch_method == "html":
-        return fetch_html(source, client)
+        return fetch_html(source, client, run_dir=run_dir)
     if source.fetch_method == "api":
         return fetch_api(source, client)
     raise ValueError(f"unsupported fetch_method: {source.fetch_method}")
@@ -268,6 +279,7 @@ def fetch_all(
     sources: list[Metasource],
     client: httpx.Client | None = None,
     trace: RunTrace | None = None,
+    *, run_dir: Path | None = None,
 ) -> tuple[list[RawItem], list[SourceFailure]]:
     items: list[RawItem] = []
     failures: list[SourceFailure] = []
@@ -294,7 +306,7 @@ def fetch_all(
                 source_owns_client = True
             try:
                 if trace is None:
-                    fetched = _cap_items(source, _fetch_one(source, source_client))
+                    fetched = _cap_items(source, _fetch_one(source, source_client, run_dir=run_dir))
                 else:
                     with trace.span(
                         "fetch_source",
@@ -308,7 +320,7 @@ def fetch_all(
                             "verify_ssl": source.verify_ssl,
                         },
                     ) as span:
-                        fetched = _cap_items(source, _fetch_one(source, source_client))
+                        fetched = _cap_items(source, _fetch_one(source, source_client, run_dir=run_dir))
                         span.set_counts(raw_items=len(fetched))
                 items.extend(fetched)
                 logger.info("Fetched %d items from %s", len(fetched), source.id)

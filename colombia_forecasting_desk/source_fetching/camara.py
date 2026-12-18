@@ -40,7 +40,7 @@ _CAMARA_AGENDA_SECTION_RE = re.compile(
     r"\b(?i:TEMA|Hora|Lugar)\s*:"
     r"|^\s*(?:COMISI[ÓO]N(?:ES)?|PLENARIA)\b"
     r"|^\s*(?:(?:ESTUDIO,?\s+)?DISCUSI[ÓO]N\s+Y\s+VOTACI[ÓO]N"
-    r"|(?i:PROYECTOS)\s+PARA\s+(?:PRIMER|SEGUNDO|TERCER|CUARTO)\s+DEBATE"
+    r"|(?i:PROYECTOS\s+PARA\s+(?:PRIMER|SEGUNDO|TERCER|CUARTO)\s+DEBATE)"
     r"|INFORMES?\s+DE\s+CONCILIACI[ÓO]N)\b",
     re.MULTILINE,
 )
@@ -141,6 +141,12 @@ def _camara_agenda_action(context: str) -> str:
     # An explicit hearing heading can describe the bill's debate stage below it.
     if re.match(r"^(?:tema\s*:\s*)?audiencia\b", folded):
         return "audiencia"
+    # In two-column agendas the other column's publication history can
+    # appear on the same line as the active section heading.
+    section = re.search(r"\bproyectos para ((?:primer|segundo|tercer|cuarto) debate)\b", folded)
+    if section:
+        return section.group(1)
+    folded = re.split(r"\bpublicacion (?:de (?:la )?)?ponencia\b", folded, maxsplit=1)[0]
     if "reunion" in folded and "votacion" not in folded:
         return "reunion"
     if re.search(r"\bestudio\s+en\s+(?:primer|segundo|tercer|cuarto)\s+debate", folded):

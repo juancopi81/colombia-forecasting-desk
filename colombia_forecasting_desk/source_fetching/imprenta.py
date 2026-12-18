@@ -2,7 +2,9 @@ from __future__ import annotations
 
 import signal
 import threading
+from dataclasses import replace
 
+from ..gaceta_review import review_reason, save_visual_review
 from .common import *
 from .pdf import *
 from .senado import _normalize_senado_chamber
@@ -733,6 +735,7 @@ def _enrich_gaceta_pdfs(
     current_url: str,
     *,
     max_items: int = GACETA_PDF_PARSE_LIMIT,
+    run_dir: Path | None = None,
 ) -> list[RawItem]:
     context = _extract_imprenta_download_context(html, current_url)
     if context is None:
@@ -758,48 +761,26 @@ def _enrich_gaceta_pdfs(
                 and not response.content.startswith(b"%PDF")
             ):
                 raise ValueError(f"download did not return a PDF: {content_type}")
-            text, pdf_text_extractor = _extract_gaceta_pdf_text(response.content)
-            metadata["pdf_text_extractor"] = pdf_text_extractor
         except Exception as exc:  # noqa: BLE001 - preserve link-level row
             metadata["content_extraction_error"] = f"{exc.__class__.__name__}: {exc}"
-            enriched.append(
-                RawItem(
-                    id=item.id,
-                    source_id=item.source_id,
-                    source_name=item.source_name,
-                    source_type=item.source_type,
-                    url=item.url,
-                    title=item.title,
-                    fetched_at=item.fetched_at,
-                    published_at=item.published_at,
-                    raw_text=item.raw_text,
-                    metadata=metadata,
-                )
-            )
+            enriched.append(replace(item, metadata=metadata))
             parsed_count += 1
             continue
-        parsed_documents = _parse_gaceta_pdf_documents(item, text)
-        if not parsed_documents:
-            metadata.update(
-                {
-                    "content_extraction_error": "no usable Gaceta project/title text found",
-                    "pdf_text_chars": len(text),
-                }
+        try:
+            text, metadata["pdf_text_extractor"] = _extract_gaceta_pdf_text(response.content)
+            metadata["pdf_text_chars"] = len(text)
+            parsed_documents = _parse_gaceta_pdf_documents(item, text)
+            reason = review_reason(response.content, text, parsed=bool(parsed_documents))
+        except Exception as exc:
+            reason = f"Gaceta extraction failed: {type(exc).__name__}: {exc}"
+        if reason:
+            metadata["content_extraction_error"] = reason
+            metadata["pdf_parse_status"] = "not_parsed"
+            metadata["visual_review"] = save_visual_review(
+                response.content, run_dir=run_dir, url=item.url,
+                fetched_at=item.fetched_at, reason=reason,
             )
-            enriched.append(
-                RawItem(
-                    id=item.id,
-                    source_id=item.source_id,
-                    source_name=item.source_name,
-                    source_type=item.source_type,
-                    url=item.url,
-                    title=item.title,
-                    fetched_at=item.fetched_at,
-                    published_at=item.published_at,
-                    raw_text=item.raw_text,
-                    metadata=metadata,
-                )
-            )
+            enriched.append(replace(item, metadata=metadata))
             parsed_count += 1
             continue
         for split_index, parsed in enumerate(parsed_documents, start=1):

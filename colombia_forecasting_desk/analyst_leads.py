@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+from pathlib import Path
 import re
 from typing import Any
 
@@ -222,6 +223,17 @@ def render_analyst_leads(payload: dict[str, Any]) -> str:
                     f"- {row['kind']} · {row['source_id']} · {row['item_id']} · "
                     f"[{row['title']}]({row['url']})"
                 )
+                visual = row.get("visual_review")
+                if visual:
+                    lines.append(f"  - Check the rendered pages. {visual['reason']}.")
+                    if visual.get("pdf"):
+                        pdf = Path(visual["pdf"])
+                        links = [f"[Original PDF]({pdf})"] + [
+                            f"[{name}]({pdf.parent / name})" for name in visual.get("images", [])
+                        ]
+                        lines.append("  - " + " · ".join(links))
+                    if visual.get("error"):
+                        lines.append(f"  - Preview unavailable. {visual['error']}")
             lines.append("")
 
     sections = (

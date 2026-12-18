@@ -189,7 +189,9 @@ def _raw_item_content_kind(item: RawItem) -> str:
     metadata = item.metadata or {}
     if metadata.get("content_extraction") or metadata.get("parsed_content"):
         return "parsed_content"
-    if metadata.get("extraction") in ("imprenta_nacional_jsf_table", "presidencia_sitemap"):
+    if metadata.get("extraction") in (
+        "imprenta_nacional_jsf_table", "presidencia_sitemap", "congress_press_listing",
+    ):
         return "document_link"
 
     path = urlsplit(item.url).path.lower()
@@ -387,8 +389,9 @@ def run_single_source(
         span.set_counts(enabled_sources=len(sources))
     logger.info("Sandbox run for source: %s", source.id)
 
+    run_dir = Path(runs_root) / SANDBOX_DIR_NAME / source.id
     with trace.span("fetch_sources", metadata={"source_count": 1}) as span:
-        raw_items, failures = fetch_all([source], trace=trace)
+        raw_items, failures = fetch_all([source], trace=trace, run_dir=run_dir)
         span.set_counts(raw_items=len(raw_items), source_failures=len(failures))
     with trace.span("load_resolved_status_overrides") as span:
         resolved_status_overrides = load_resolved_status_overrides()
@@ -565,7 +568,6 @@ def run_single_source(
             warnings=acceptance_report.get("warning_count"),
         )
 
-    run_dir = Path(runs_root) / SANDBOX_DIR_NAME / source.id
     with trace.span("write_artifacts", metadata={"run_dir": str(run_dir)}) as span:
         run_dir.mkdir(parents=True, exist_ok=True)
         _write_json(run_dir / "raw_items.json", [asdict(r) for r in raw_items])
@@ -700,8 +702,9 @@ def run(
         span.set_counts(enabled_sources=len(sources))
     logger.info("Loaded %d enabled sources from %s", len(sources), config_path)
 
+    run_dir = Path(runs_root) / run_date
     with trace.span("fetch_sources", metadata={"source_count": len(sources)}) as span:
-        raw_items, failures = fetch_all(sources, trace=trace)
+        raw_items, failures = fetch_all(sources, trace=trace, run_dir=run_dir)
         span.set_counts(raw_items=len(raw_items), source_failures=len(failures))
     with trace.span("enrich_raw_items") as span:
         raw_items = add_mincit_zonas_francas_change_events(
@@ -926,7 +929,6 @@ def run(
             warnings=acceptance_report.get("warning_count"),
         )
 
-    run_dir = Path(runs_root) / run_date
     with trace.span("write_artifacts", metadata={"run_dir": str(run_dir)}) as span:
         run_dir.mkdir(parents=True, exist_ok=True)
         _write_json(run_dir / "raw_items.json", [asdict(r) for r in raw_items])
