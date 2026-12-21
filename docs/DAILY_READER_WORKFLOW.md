@@ -181,9 +181,16 @@ mean is not a probability. Otherwise label the 50/50 comparator uninformative.
 ```bash
 ./.venv/bin/python scripts/append_family_forecasts.py --date YYYY-MM-DD --model ACTUAL_MODEL --reasoning-effort ACTUAL_EFFORT
 ./.venv/bin/python scripts/resolve_family_forecasts.py --date YYYY-MM-DD
+./.venv/bin/python scripts/institutional_forecasts.py from-run YYYY-MM-DD
 ./.venv/bin/python scripts/build_scoreboard.py --date YYYY-MM-DD
 ./.venv/bin/python scripts/summarize_shadow_experiment.py
 ```
+
+The institutional import rechecks any quarter-end DANE bulletin captured above.
+The build also refreshes the separate [BanRep inflation scorecard](INSTITUTIONAL_FORECASTS.md).
+Check its notices for new IPM editions and missing December releases. Capture the
+dated official files as described there and rebuild the institutional report.
+Keep these point estimates out of Desk forecast counts and X draft selection.
 
 Check due discretionary shadows too. Only their declared official records may
 establish YES or NO through `resolve_shadow_forecast.py`. Source silence is not

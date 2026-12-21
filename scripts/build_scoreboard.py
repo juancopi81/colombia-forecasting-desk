@@ -1,4 +1,4 @@
-"""Refresh public and internal scores with an explicit historical cutoff."""
+"""Refresh Desk scores and the separate institutional report at a dated cutoff."""
 from __future__ import annotations
 import argparse
 from datetime import datetime
@@ -11,6 +11,8 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from colombia_forecasting_desk.forecast_families import write_scoreboard  # noqa: E402
+from colombia_forecasting_desk.institutional_evidence import LEDGER  # noqa: E402
+from colombia_forecasting_desk.institutional_scorecard import write_institutional_scorecard  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -20,6 +22,11 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         artifact = write_scoreboard(args.repo_root, as_of=args.date)
+        if (args.repo_root / LEDGER).exists():
+            card = write_institutional_scorecard(args.repo_root, as_of=args.date)
+            print(args.repo_root / "forecasts/institutional_scorecard.md")
+            for notice in card["notices"]:
+                print(f"Institutional scorecard: {notice}")
     except (ValueError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

@@ -45,6 +45,12 @@ at most 450 words. Start with [the daily procedure](docs/DAILY_READER_WORKFLOW.m
 The personal watchlist ships with two labeled demonstration organizations;
 replace them in `config/watchlist.yaml`.
 
+The separate [institutional scorecard](forecasts/institutional_scorecard.md)
+compares BanRep staff projections for December inflation with analysts and a
+no-change baseline. Open [the interactive report](forecasts/institutional_scorecard.html)
+locally to explore revisions by target year. See the
+[sources and scoring method](docs/INSTITUTIONAL_FORECASTS.md).
+
 New reader and weekly briefs record a chart decision: at most one source-checked
 historical chart or a written skip. The existing finalizers validate its captured
 JSON/XLSX observations and embed a PNG in the brief plus accessible SVG in HTML.

@@ -35,3 +35,5 @@ runs/review_index.html
 weekly/*/
 # Separate, refreshable organization history cache
 data/entity_history/
+# Original IPM, EME and DANE files behind the compact institutional records
+data/institutional_evidence/
