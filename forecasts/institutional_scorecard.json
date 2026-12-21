@@ -1,0 +1,859 @@
+{
+  "as_of": "2026-12-21",
+  "by_horizon": [
+    {
+      "analysts": {
+        "banrep_mae_pp": 0.0,
+        "benchmark_mae_pp": 0.11,
+        "n": 1
+      },
+      "historical": true,
+      "mae_pp": 0.0,
+      "mean_error_pp": 0.0,
+      "months_ahead": 2,
+      "n": 1,
+      "persistence": {
+        "banrep_mae_pp": 0.0,
+        "benchmark_mae_pp": 0.08,
+        "n": 1
+      }
+    },
+    {
+      "analysts": {
+        "banrep_mae_pp": 0.4,
+        "benchmark_mae_pp": 0.31,
+        "n": 1
+      },
+      "historical": true,
+      "mae_pp": 0.4,
+      "mean_error_pp": -0.4,
+      "months_ahead": 5,
+      "n": 1,
+      "persistence": {
+        "banrep_mae_pp": 0.4,
+        "benchmark_mae_pp": 0.28,
+        "n": 1
+      }
+    },
+    {
+      "analysts": {
+        "banrep_mae_pp": 0.7,
+        "benchmark_mae_pp": 0.51,
+        "n": 1
+      },
+      "historical": true,
+      "mae_pp": 0.7,
+      "mean_error_pp": -0.7,
+      "months_ahead": 8,
+      "n": 1,
+      "persistence": {
+        "banrep_mae_pp": 0.7,
+        "benchmark_mae_pp": 0.01,
+        "n": 1
+      }
+    },
+    {
+      "analysts": {
+        "banrep_mae_pp": 1.05,
+        "benchmark_mae_pp": 0.89,
+        "n": 1
+      },
+      "historical": true,
+      "mae_pp": 1.05,
+      "mean_error_pp": -1.05,
+      "months_ahead": 11,
+      "n": 1,
+      "persistence": {
+        "banrep_mae_pp": 1.05,
+        "benchmark_mae_pp": 0.1,
+        "n": 1
+      }
+    }
+  ],
+  "distinct_outcomes": 1,
+  "editions": 8,
+  "forecasts": [
+    {
+      "actual_pct": 5.1,
+      "analysts": {
+        "absolute_error_pp": 0.89,
+        "error_pp": -0.89,
+        "pct": 4.21
+      },
+      "banrep": {
+        "absolute_error_pp": 1.05,
+        "error_pp": -1.05,
+        "pct": 4.05
+      },
+      "days_from_publication": 330,
+      "edition": "2025-01",
+      "historical": true,
+      "months_ahead": 11,
+      "persistence": {
+        "absolute_error_pp": 0.1,
+        "error_pp": 0.1,
+        "pct": 5.2
+      },
+      "persistence_period": "2024-12",
+      "previous_edition": null,
+      "published": "2025-02-04",
+      "recorded_on": "2026-12-21",
+      "released": "2026-01-08",
+      "revision_pp": null,
+      "status": "scored",
+      "target": "2025-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.65
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.05
+      },
+      "days_from_publication": 695,
+      "edition": "2025-01",
+      "historical": false,
+      "months_ahead": 23,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 5.2
+      },
+      "persistence_period": "2024-12",
+      "previous_edition": null,
+      "published": "2025-02-04",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": null,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": 5.1,
+      "analysts": {
+        "absolute_error_pp": 0.51,
+        "error_pp": -0.51,
+        "pct": 4.59
+      },
+      "banrep": {
+        "absolute_error_pp": 0.7,
+        "error_pp": -0.7,
+        "pct": 4.4
+      },
+      "days_from_publication": 240,
+      "edition": "2025-04",
+      "historical": true,
+      "months_ahead": 8,
+      "persistence": {
+        "absolute_error_pp": 0.01,
+        "error_pp": -0.01,
+        "pct": 5.09
+      },
+      "persistence_period": "2025-03",
+      "previous_edition": "2025-01",
+      "published": "2025-05-05",
+      "recorded_on": "2026-12-21",
+      "released": "2026-01-08",
+      "revision_pp": 0.35,
+      "status": "scored",
+      "target": "2025-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.73
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.0
+      },
+      "days_from_publication": 605,
+      "edition": "2025-04",
+      "historical": false,
+      "months_ahead": 20,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 5.09
+      },
+      "persistence_period": "2025-03",
+      "previous_edition": "2025-01",
+      "published": "2025-05-05",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": -0.05,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": 5.1,
+      "analysts": {
+        "absolute_error_pp": 0.31,
+        "error_pp": -0.31,
+        "pct": 4.79
+      },
+      "banrep": {
+        "absolute_error_pp": 0.4,
+        "error_pp": -0.4,
+        "pct": 4.7
+      },
+      "days_from_publication": 149,
+      "edition": "2025-07",
+      "historical": true,
+      "months_ahead": 5,
+      "persistence": {
+        "absolute_error_pp": 0.28,
+        "error_pp": -0.28,
+        "pct": 4.82
+      },
+      "persistence_period": "2025-06",
+      "previous_edition": "2025-04",
+      "published": "2025-08-04",
+      "recorded_on": "2026-12-21",
+      "released": "2026-01-08",
+      "revision_pp": 0.3,
+      "status": "scored",
+      "target": "2025-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.79
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.2
+      },
+      "days_from_publication": 514,
+      "edition": "2025-07",
+      "historical": false,
+      "months_ahead": 17,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.82
+      },
+      "persistence_period": "2025-06",
+      "previous_edition": "2025-04",
+      "published": "2025-08-04",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.2,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": 5.1,
+      "analysts": {
+        "absolute_error_pp": 0.11,
+        "error_pp": 0.11,
+        "pct": 5.21
+      },
+      "banrep": {
+        "absolute_error_pp": 0.0,
+        "error_pp": 0.0,
+        "pct": 5.1
+      },
+      "days_from_publication": 56,
+      "edition": "2025-10",
+      "historical": true,
+      "months_ahead": 2,
+      "persistence": {
+        "absolute_error_pp": 0.08,
+        "error_pp": 0.08,
+        "pct": 5.18
+      },
+      "persistence_period": "2025-09",
+      "previous_edition": "2025-07",
+      "published": "2025-11-05",
+      "recorded_on": "2026-12-21",
+      "released": "2026-01-08",
+      "revision_pp": 0.4,
+      "status": "scored",
+      "target": "2025-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.23
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.6
+      },
+      "days_from_publication": 421,
+      "edition": "2025-10",
+      "historical": false,
+      "months_ahead": 14,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 5.18
+      },
+      "persistence_period": "2025-09",
+      "previous_edition": "2025-07",
+      "published": "2025-11-05",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.4,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.19
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.3
+      },
+      "days_from_publication": 331,
+      "edition": "2026-01",
+      "historical": false,
+      "months_ahead": 11,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 5.1
+      },
+      "persistence_period": "2025-12",
+      "previous_edition": "2025-10",
+      "published": "2026-02-03",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 2.7,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.71
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.7
+      },
+      "days_from_publication": 696,
+      "edition": "2026-01",
+      "historical": false,
+      "months_ahead": 23,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 5.1
+      },
+      "persistence_period": "2025-12",
+      "previous_edition": null,
+      "published": "2026-02-03",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": null,
+      "status": "open",
+      "target": "2027-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.34
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.4
+      },
+      "days_from_publication": 240,
+      "edition": "2026-04",
+      "historical": false,
+      "months_ahead": 8,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": null
+      },
+      "persistence_period": "2026-03",
+      "previous_edition": "2026-01",
+      "published": "2026-05-05",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.1,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.77
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 3.7
+      },
+      "days_from_publication": 605,
+      "edition": "2026-04",
+      "historical": false,
+      "months_ahead": 20,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": null
+      },
+      "persistence_period": "2026-03",
+      "previous_edition": "2026-01",
+      "published": "2026-05-05",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.0,
+      "status": "open",
+      "target": "2027-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.68
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.9
+      },
+      "days_from_publication": 149,
+      "edition": "2026-07",
+      "historical": false,
+      "months_ahead": 5,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.14
+      },
+      "persistence_period": "2026-06",
+      "previous_edition": "2026-04",
+      "published": "2026-08-04",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.5,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.98
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.3
+      },
+      "days_from_publication": 514,
+      "edition": "2026-07",
+      "historical": false,
+      "months_ahead": 17,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.14
+      },
+      "persistence_period": "2026-06",
+      "previous_edition": "2026-04",
+      "published": "2026-08-04",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.6,
+      "status": "open",
+      "target": "2027-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.83
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 7.1
+      },
+      "days_from_publication": 57,
+      "edition": "2026-10",
+      "historical": false,
+      "months_ahead": 2,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.29
+      },
+      "persistence_period": "2026-09",
+      "previous_edition": "2026-07",
+      "published": "2026-11-04",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.2,
+      "status": "open",
+      "target": "2026-12"
+    },
+    {
+      "actual_pct": null,
+      "analysts": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 5.16
+      },
+      "banrep": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 4.8
+      },
+      "days_from_publication": 422,
+      "edition": "2026-10",
+      "historical": false,
+      "months_ahead": 14,
+      "persistence": {
+        "absolute_error_pp": null,
+        "error_pp": null,
+        "pct": 6.29
+      },
+      "persistence_period": "2026-09",
+      "previous_edition": "2026-07",
+      "published": "2026-11-04",
+      "recorded_on": "2026-12-21",
+      "released": null,
+      "revision_pp": 0.5,
+      "status": "open",
+      "target": "2027-12"
+    }
+  ],
+  "institution": "Banco de la República technical staff",
+  "notices": [
+    "2026-04 lacks verified first-release CPI for 2026-03."
+  ],
+  "pending": 12,
+  "schema_version": "institutional_scorecard.v1",
+  "scored": 4,
+  "series": "Colombia national headline IPC, December year over year",
+  "sources": {
+    "eme:2025-01": {
+      "fieldwork_end": "2025-01-14",
+      "kind": "eme",
+      "last_modified": "Thu, 16 Jan 2025 19:37:51 GMT",
+      "period": "2025-01",
+      "recorded_on": "2026-12-21",
+      "sha256": "72a4e0ceffc17bc6ce2be7689e89663ceb3e54e3796cfe83420e394d03a58c15",
+      "source_date": "2025-01-16",
+      "url": "https://www.banrep.gov.co/sites/default/files/res_inf_ene2025.xlsx",
+      "values": {
+        "2025": 4.21,
+        "2026": 3.65
+      }
+    },
+    "eme:2025-04": {
+      "fieldwork_end": "2025-04-10",
+      "kind": "eme",
+      "last_modified": "Mon, 14 Apr 2025 20:18:27 GMT",
+      "period": "2025-04",
+      "recorded_on": "2026-12-21",
+      "sha256": "e3492d36b356dfe0de98207b0438b7f61c2db0c6f12a1fc58bb2c3d1ec63181a",
+      "source_date": "2025-04-14",
+      "url": "https://www.banrep.gov.co/sites/default/files/res_inf_abr2025.xlsx",
+      "values": {
+        "2025": 4.59,
+        "2026": 3.73
+      }
+    },
+    "eme:2025-07": {
+      "fieldwork_end": "2025-07-10",
+      "kind": "eme",
+      "last_modified": "Mon, 14 Jul 2025 21:55:24 GMT",
+      "period": "2025-07",
+      "recorded_on": "2026-12-21",
+      "sha256": "9257360763c2aecce28d0552f519f9002396e930175feddfd1c26f236b6795ff",
+      "source_date": "2025-07-14",
+      "url": "https://www.banrep.gov.co/sites/default/files/res_inf_jul2025.xlsx",
+      "values": {
+        "2025": 4.79,
+        "2026": 3.79
+      }
+    },
+    "eme:2025-10": {
+      "fieldwork_end": "2025-10-10",
+      "kind": "eme",
+      "last_modified": "Thu, 16 Oct 2025 19:29:25 GMT",
+      "period": "2025-10",
+      "recorded_on": "2026-12-21",
+      "sha256": "ed860ccc66b901003c89cf07093e11306ad924b0111f4eba150238ba7f520ef5",
+      "source_date": "2025-10-16",
+      "url": "https://www.banrep.gov.co/sites/default/files/res_inf_oct2025.xlsx",
+      "values": {
+        "2025": 5.21,
+        "2026": 4.23
+      }
+    },
+    "eme:2026-01": {
+      "fieldwork_end": "2026-01-14",
+      "kind": "eme",
+      "last_modified": "Mon, 19 Jan 2026 21:51:54 GMT",
+      "period": "2026-01",
+      "recorded_on": "2026-12-21",
+      "sha256": "387ab2e84aecb33bc74bde47982c22772181b83bb6f71423bbf540bfc092faff",
+      "source_date": "2026-01-19",
+      "url": "https://www.banrep.gov.co/sites/default/files/res_inf_ene2026.xlsx",
+      "values": {
+        "2026": 6.19,
+        "2027": 4.71
+      }
+    },
+    "eme:2026-04": {
+      "fieldwork_end": "2026-04-14",
+      "kind": "eme",
+      "last_modified": "Fri, 17 Apr 2026 20:16:10 GMT",
+      "period": "2026-04",
+      "recorded_on": "2026-12-21",
+      "sha256": "341c596dcefe69aafe3dabdbd573bfacffd09b24d73cc5c8aae534d7d90c7698",
+      "source_date": "2026-04-17",
+      "url": "https://www.banrep.gov.co/sites/default/files/res_inf_abr2026.xlsx",
+      "values": {
+        "2026": 6.34,
+        "2027": 4.77
+      }
+    },
+    "eme:2026-07": {
+      "fieldwork_end": "2026-07-10",
+      "kind": "eme",
+      "last_modified": "Thu, 16 Jul 2026 16:32:09 GMT",
+      "period": "2026-07",
+      "recorded_on": "2026-12-21",
+      "sha256": "2929708200a72dbf735e8a441e3515fac78f7efe6fdc1142fb2b4cbfc6f0e1cd",
+      "source_date": "2026-07-16",
+      "url": "https://suameca.banrep.gov.co/archivos/encuestas/encuesta_mensual_analistas_economicos/res_inf_jul2026.xlsx",
+      "values": {
+        "2026": 6.68,
+        "2027": 4.98
+      }
+    },
+    "eme:2026-10": {
+      "fieldwork_end": "2026-10-13",
+      "kind": "eme",
+      "last_modified": "Fri, 16 Oct 2026 15:39:52 GMT",
+      "period": "2026-10",
+      "recorded_on": "2026-12-21",
+      "sha256": "5eda101a45fc66b8589cfd6913452a08ad9f157fc5137176301a2fe33341314c",
+      "source_date": "2026-10-16",
+      "url": "https://suameca.banrep.gov.co/archivos/encuestas/encuesta_mensual_analistas_economicos/res_inf_oct2026.xlsx",
+      "values": {
+        "2026": 6.83,
+        "2027": 5.16
+      }
+    },
+    "ipc:2024-12": {
+      "kind": "ipc",
+      "last_modified": "Thu, 09 Jan 2025 23:04:07 GMT",
+      "period": "2024-12",
+      "recorded_on": "2026-12-21",
+      "sha256": "f7c918e8ac18acdf0da9b9cb8757d89ce0e6fe65aca1a7cfce24869a7e420faa",
+      "source_date": "2025-01-09",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/dic2024/bol-IPC-dic2024.pdf",
+      "values": {
+        "2024-12": 5.2
+      }
+    },
+    "ipc:2025-03": {
+      "kind": "ipc",
+      "last_modified": "Mon, 07 Apr 2025 23:01:22 GMT",
+      "period": "2025-03",
+      "recorded_on": "2026-12-21",
+      "sha256": "16be8061c8b52bd899d4ebba2abbb4f83db13cdf4ae1a56452b419ec1c5c3e62",
+      "source_date": "2025-04-07",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/mar2025/bol-IPC-mar2025.pdf",
+      "values": {
+        "2025-03": 5.09
+      }
+    },
+    "ipc:2025-06": {
+      "kind": "ipc",
+      "last_modified": "Mon, 07 Jul 2025 22:17:49 GMT",
+      "period": "2025-06",
+      "recorded_on": "2026-12-21",
+      "sha256": "b32a5221cb31f229768224ce6c337e01e13897eb33f087be507407ef75059567",
+      "source_date": "2025-07-07",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/jun2025/bol-IPC-jun2025.pdf",
+      "values": {
+        "2025-06": 4.82
+      }
+    },
+    "ipc:2025-09": {
+      "kind": "ipc",
+      "last_modified": "Tue, 07 Oct 2025 23:01:27 GMT",
+      "period": "2025-09",
+      "recorded_on": "2026-12-21",
+      "sha256": "e4cdaef059c702245626bee6c1b8f794afa0976b726cfac3d76e1e6ef72a7590",
+      "source_date": "2025-10-07",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/sep2025/bol-IPC-sep2025.pdf",
+      "values": {
+        "2025-09": 5.18
+      }
+    },
+    "ipc:2025-12": {
+      "kind": "ipc",
+      "last_modified": "Thu, 08 Jan 2026 23:02:54 GMT",
+      "period": "2025-12",
+      "recorded_on": "2026-12-21",
+      "sha256": "2de164e4c811cacbaddb641945d685ff45e5ec1e096bc4e2beda283dd0fdfd4a",
+      "source_date": "2026-01-08",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/dic2025/bol-IPC-dic2025.pdf",
+      "values": {
+        "2025-12": 5.1
+      }
+    },
+    "ipc:2026-06": {
+      "kind": "ipc",
+      "last_modified": "Tue, 07 Jul 2026 23:00:37 GMT",
+      "period": "2026-06",
+      "recorded_on": "2026-12-21",
+      "sha256": "b9fc42eddcdca71d3e585919da9d854b8987ebc9281ca4ea723f7c7456c91b9c",
+      "source_date": "2026-07-07",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/jun2026/bol-IPC-jun2026.pdf",
+      "values": {
+        "2026-06": 6.14
+      }
+    },
+    "ipc:2026-09": {
+      "kind": "ipc",
+      "last_modified": "Wed, 07 Oct 2026 22:59:05 GMT",
+      "period": "2026-09",
+      "recorded_on": "2026-12-21",
+      "sha256": "454cc653a63752840e1050f735d5c2bcb740ec3ec560291d9487d8a3a01d276c",
+      "source_date": "2026-10-07",
+      "url": "https://www.dane.gov.co/files/operaciones/IPC/sep2026/bol-IPC-sep2026.pdf",
+      "values": {
+        "2026-09": 6.29
+      }
+    },
+    "ipm:2025-01": {
+      "kind": "ipm",
+      "period": "2025-01",
+      "recorded_on": "2026-12-21",
+      "sha256": "69716f7de5d49cfda5847b4bd85e0396e07fd0ecdbef4a171fff2a96cf9f700a",
+      "source_date": "2025-02-04",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/44643753-0da8-48e6-96fc-fbc2fcbe96d8/content",
+      "values": {
+        "2025": 4.05,
+        "2026": 3.05
+      }
+    },
+    "ipm:2025-04": {
+      "kind": "ipm",
+      "period": "2025-04",
+      "recorded_on": "2026-12-21",
+      "sha256": "e204ab87b996842aba5561b2f1390821203eb43c2d1dc1dac31881628a17f5fe",
+      "source_date": "2025-05-05",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/987620b2-0613-4a92-987b-b90a93b39947/content",
+      "values": {
+        "2025": 4.4,
+        "2026": 3.0
+      }
+    },
+    "ipm:2025-07": {
+      "kind": "ipm",
+      "period": "2025-07",
+      "recorded_on": "2026-12-21",
+      "sha256": "70967d116528e09b0cfe4f8b48c674bebc7083ff08e84960e0aeb7ffb659dbaa",
+      "source_date": "2025-08-04",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/ca118f3e-0849-4594-a00a-d280267720bd/content",
+      "values": {
+        "2025": 4.7,
+        "2026": 3.2
+      }
+    },
+    "ipm:2025-10": {
+      "kind": "ipm",
+      "period": "2025-10",
+      "recorded_on": "2026-12-21",
+      "sha256": "2fea9ed06d67a2413fa81da44f569c011089c441198558e004bbb5ce2453d97c",
+      "source_date": "2025-11-05",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/850721b4-84ea-434d-b985-868788b8f511/content",
+      "values": {
+        "2025": 5.1,
+        "2026": 3.6
+      }
+    },
+    "ipm:2026-01": {
+      "kind": "ipm",
+      "period": "2026-01",
+      "recorded_on": "2026-12-21",
+      "sha256": "bd006eb423d014bb1385ca11ad2336fa8c59d99b5e90234fef849bfa008995dd",
+      "source_date": "2026-02-03",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/16dee81c-1119-4e85-a501-04bb6085041b/content",
+      "values": {
+        "2026": 6.3,
+        "2027": 3.7
+      }
+    },
+    "ipm:2026-04": {
+      "kind": "ipm",
+      "period": "2026-04",
+      "recorded_on": "2026-12-21",
+      "sha256": "a0a18284da38b37dc6fee34088f0edec3ef70d42841306c8227b7d4b692bd06b",
+      "source_date": "2026-05-05",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/c40a4661-f07d-4120-a1cd-45c27d052b93/content",
+      "values": {
+        "2026": 6.4,
+        "2027": 3.7
+      }
+    },
+    "ipm:2026-07": {
+      "kind": "ipm",
+      "period": "2026-07",
+      "recorded_on": "2026-12-21",
+      "sha256": "6524e4a6b0f2a96183ddd1605a813c419f5d374d57fa57c0696dd3113a76462c",
+      "source_date": "2026-08-04",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/ce4e3c92-503c-4052-ab8b-2e466afdee4f/content",
+      "values": {
+        "2026": 6.9,
+        "2027": 4.3
+      }
+    },
+    "ipm:2026-10": {
+      "kind": "ipm",
+      "period": "2026-10",
+      "recorded_on": "2026-12-21",
+      "sha256": "ad572a86a6698dd8a7d7225ac78a8237bbccb995f3b8d7601fa68e2bc666f8a4",
+      "source_date": "2026-11-04",
+      "url": "https://repositorio.banrep.gov.co/server/api/core/bitstreams/22599e01-c62c-4be0-b4df-b62688b54efc/content",
+      "values": {
+        "2026": 7.1,
+        "2027": 4.8
+      }
+    }
+  }
+}
