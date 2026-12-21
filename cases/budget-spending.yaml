@@ -1,7 +1,7 @@
 schema_version: case_file.v1
 case_id: budget-spending
 plain_title: The spending cut and next year’s budget
-plain_summary: "Colombia reduced this year’s budget again. Congress has extra time to consider the economic rescue bill and a separate budget for the electoral council."
+plain_summary: "Congress agreed on the economic rescue bill and approved a separate budget measure for the electoral council. Presidential signatures remain unverified."
 why_it_matters: Budget authority can change public services and project funding.
 who_is_affected: Public bodies, contractors and users of public services.
 identifiers:
@@ -28,16 +28,28 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-18'
-  text: "The Senate backed six months of proposed powers to reorganize ministries. Its registry lists the economic rescue bill in reconciliation but leaves both final vote dates blank. The agreed text remains unverified. Separately, two cuts reduced 2026 spending authority by COP 17.06 trillion. The latest protects formal commitments."
+  date: '2026-12-21'
+  text: "Both chambers approved a common economic rescue bill. It would give the president six months to reorganize ministries and change how service contractors pay contributions. Presidential signature remains unverified. Earlier cuts reduced 2026 spending authority by COP 17.06 trillion."
   confidence: confirmed
 next_trigger:
-  date: '2026-12-21'
-  event: "Check the chamber texts and any reconciliation by the end of extraordinary sessions. Verify signed measures separately. Check agency commitments, royalties oversight and Colombia Mayor payments."
+  date: null
+  event: "Verify presidential signature, publication and rules for contractor payments. Check the separate electoral council statute and actual funding."
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-21'
+  change: "Senators backed the agreed bill 55–36. An earlier 58–28 vote defeated a motion to postpone. The final vote covers the whole agreement."
+  source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7859-aprobada-conciliacion-de-la-ley-de-rescate-economico
+- date: '2026-12-21'
+  change: "The House approved the same agreement 111–42 on December 21 and reported that it goes to the president for signature."
+  source_url: https://www.camara.gov.co/la-camara-de-representantes-aprobo-la-conciliacion-de-la-ley-de-rescate-fiscal/
+- date: '2026-12-21'
+  change: "In the agreed text, pages 47–48 retain six months to merge, divide or close ministries, with employment protections and twice-yearly reports. Page 100 would require covered clients to withhold and pay contractors’ social contributions from fees starting April 1, 2027."
+  source_url: https://svrpubindc.imprenta.gov.co/gacetas/index.xhtml?gaceta=2041
+- date: '2026-12-21'
+  change: "The House reports approval of the separate electoral council budget bill for presidential consideration. It would separate administration of resources already budgeted for 2027 from the civil registry."
+  source_url: https://www.camara.gov.co/plenaria-de-la-camara-aprobo-la-ley-de-autonomia-presupuestal-del-cne/
 - date: '2026-12-18'
   change: "The Senate reported a 60–27 vote on Article 7. It would let the president merge, split or eliminate ministries and reorganize staffing for six months. The tally covers that provision alone."
   source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7852-plenaria-del-senado-aprueba-facultades-extraordinarias-al-gobierno

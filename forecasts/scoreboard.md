@@ -1,4 +1,4 @@
-# Forecast scoreboard — 2026-12-18
+# Forecast scoreboard — 2026-12-21
 
 ## Public forecasts
 
@@ -9,13 +9,12 @@
 
 ## Internal forecasts
 
-- Open: 2; resolved: 10; void and unscored: 0.
-- Right side: 6/10 directional calls (60%); 0 calls at 50/50.
-- Mean Brier score: 0.24958 (n=10).
-- Paired model / baseline Brier: 0.24958 / 0.2683 (n=10); baseline minus model: 0.01872.
-- Waiting for official records: 2.
+- Open: 1; resolved: 11; void and unscored: 0.
+- Right side: 7/11 directional calls (64%); 0 calls at 50/50.
+- Mean Brier score: 0.2453 (n=11).
+- Paired model / baseline Brier: 0.2453 / 0.266636 (n=11); baseline minus model: 0.021336.
+- Waiting for official records: 1.
   - Will Comisión Tercera of the Cámara de Representantes approve Proyecto de Ley012 de2026 Cámara in first debate before2026-10-27T00:00:00-05:00? (shadow_20261026_camara_pl012_first_debate_approval)
-  - Will BanRep set its policy rate above 12.25% at the 2026-12-18 decision? (family_banrep_rate_decision_2026-12-18)
 - Needs review after the record-check window plus 21 days: 1.
 
 ## Scheduled families

@@ -19,16 +19,19 @@ identifiers:
   - nicotina
   - vapeador
 current_view:
-  date: '2026-12-18'
-  text: "The Senate says it approved proposed nicotine vape taxes in the economic rescue bill. The final terms and start date remain unverified. The separate tobacco bill still needs its own reconciliation record."
+  date: '2026-12-21'
+  text: "The agreed economic rescue bill specifies a charge of COP 2,000 per milliliter of vaping liquid with or without nicotine from July 1, 2027. Signature remains unverified. The separate tobacco bill still needs its own vote records."
   confidence: confirmed
 next_trigger:
   date: null
-  event: The chambers publish certified votes and their adopted reconciliation text.
+  event: "Verify the published tax provisions and their start dates. Check separate approval records for the standalone tobacco bill."
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-21'
+  change: "Article 31 on page 57 sets a proposed charge of COP 9,500 per 20 cigarettes and COP 2,000 per milliliter of vaping liquid from July 1. The earlier Senate summary described a different percentage charge in May. These specific amounts alone cannot establish the full tax."
+  source_url: https://svrpubindc.imprenta.gov.co/gacetas/index.xhtml?gaceta=2041
 - date: '2026-12-18'
   change: "The Senate’s report on a group of 17 new articles mentions taxes starting at 10% for nicotine vaping products from May 1, 2027. The final text is needed to compare these with the earlier per-milliliter proposal. No current liability follows from this report."
   source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7852-plenaria-del-senado-aprueba-facultades-extraordinarias-al-gobierno

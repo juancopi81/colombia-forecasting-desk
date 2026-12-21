@@ -27,7 +27,7 @@ current_view:
   confidence: confirmed
 next_trigger:
   date: '2026-12-22'
-  event: "Check October imports and the matched trade balance, then December 31 national employment figures. Verify the wage and transport decrees."
+  event: "Check the reference month in the imports bulletin and match the trade balance to it. Check national employment on December 31 and verify the wage and transport decrees."
 forecast_ids:
 - family_ise_annual_up_2026-12-18
 - family_unemployment_down_yoy_2026-10-30
@@ -36,6 +36,9 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-21'
+  change: "Correction to the December 18 preview. The detailed calendar now says November for the December 22 imports release. The earlier calendar gave only a date. Confirm the month in the bulletin before comparing imports and exports."
+  source_url: https://www.dane.gov.co/index.php/calendario/icalrepeat.detail/2026/12/22/11101/-/importaciones
 - date: '2026-12-18'
   change: "The first October release showed 0.59% annual growth in the original series. September stayed at 1.44%. The adjusted measure fell 0.37% from September. A group including government, education, health and recreation added 0.77 percentage points to annual growth, more than the net gain."
   source_url: https://www.dane.gov.co/files/operaciones/ISE/bol-ISE-oct2026.pdf

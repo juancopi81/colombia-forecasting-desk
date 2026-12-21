@@ -16,12 +16,12 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-12-17'
-  text: "The median analyst forecast for year-end matches today’s 12.25% policy rate. The survey ended before the minimum wage announcement. Annual inflation rose from 6.30% in October to 6.62% in November. Our December 16 call still gives a rate increase on December 18 a 55% chance."
+  date: '2026-12-21'
+  text: "On December 18 the central bank raised its policy rate from 12.25% to 12.50%. The new rate is a quarter point above the median year-end estimate in the December 9–11 survey. Annual inflation reached 6.62% in November."
   confidence: confirmed
 next_trigger:
-  date: '2026-12-18'
-  event: "Check the official December 18 rate decision against 12.25%. The December 11 core inflation release remains unverified here."
+  date: '2027-01-29'
+  event: "Check the next scheduled board decision, the latest inflation figures and how lending rates respond."
 forecast_ids:
 - family_banrep_rate_decision_2026-12-18
 - family_banrep_rate_decision_2026-10-30
@@ -30,6 +30,12 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-21'
+  change: "The board raised the rate by 25 basis points by majority vote. The decision exceeded 12.25%, the outcome we gave a 55% chance on December 16."
+  source_url: https://www.banrep.gov.co/es/noticias/junta-directiva/junta-directiva-diciembre-2026
+- date: '2026-12-21'
+  change: "The board calendar lists its next policy decision for January 29, 2027."
+  source_url: https://www.banrep.gov.co/es/noticias/calendario-actividades-junta-directiva/reunion-enero-2027
 - date: '2026-12-17'
   change: "The central bank surveyed analysts on December 9–11. The median of 37 year-end rate estimates was 12.25%. The mean inflation estimate for December rose from 6.79% in November’s survey to 6.87% in December’s. These estimates do not measure the probability of a rate increase."
   source_url: https://suameca.banrep.gov.co/archivos/encuestas/encuesta_mensual_analistas_economicos/res_inf_dic2026.xlsx
