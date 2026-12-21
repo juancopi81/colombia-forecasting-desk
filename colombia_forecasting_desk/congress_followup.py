@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from bs4 import BeautifulSoup
 import httpx
 
-from .cleaner import fold_accents
+from .cleaner import fold_accents, normalize_whitespace
 from .house_approvals import check_house_approvals
 from .source_fetching.common import _current_legislature_label, _now_iso
 from .source_fetching.congress import congress_article_body
@@ -19,6 +19,13 @@ from .source_fetching.registries import _extract_detail_label_values, _registry_
 
 
 REGISTRY = "https://leyes.senado.gov.co/api/"
+_COMMITTEE = re.compile(r"\s+comisi[oó]n accidental de mediaci[oó]n\s*:\s*", re.I)
+
+
+def _split_status(value: str | None) -> tuple[str, str]:
+    """The Senate sometimes appends committee members in the same status cell."""
+    parts = _COMMITTEE.split(normalize_whitespace(value or ""), maxsplit=1)
+    return parts[0], parts[1] if len(parts) == 2 else ""
 
 
 def _bill_matches(row: dict, requested: list[dict[str, str]]) -> bool:
@@ -113,15 +120,18 @@ def capture_congress_followup(
         fields = _extract_detail_label_values(detail.text)
         if not _bill_matches(fields, requested) or fields.get("legislatura") != legislature:
             raise ValueError("Registry detail does not confirm the requested bill and legislature")
+        detail_label, committee = _split_status(fields.get("estado"))
+        search_label, _ = _split_status(str(row.get("estado") or ""))
         report["registry"] = {
             "url": str(detail.url), "title": row.get("titulo"),
             "senate": fields.get("numero_senado"), "house": fields.get("numero_camara"),
-            "status": fields.get("estado"),
+            "status": detail_label or None,
+            "mediation_committee": committee or None,
             "senate_plenary_approval": fields.get("fecha_de_aprobacion_segundo_debate"),
             "house_plenary_approval": fields.get("fecha_de_aprobacion_segundo_debate_camara"),
         }
-        status = fold_accents((fields.get("estado") or "").lower())
-        search_status = fold_accents(str(row.get("estado") or "").lower())
+        status = fold_accents(detail_label.lower())
+        search_status = fold_accents(search_label.lower())
         if not status:
             registry_notices.append("No status in the registry detail")
         elif search_status and status != search_status:

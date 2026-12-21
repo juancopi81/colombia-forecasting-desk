@@ -410,6 +410,22 @@ def test_banrep_abbreviated_policy_title_resolves_no_without_changing_prediction
     assert all(after[key] == value for key, value in before.items() if key != "status")
 
 
+def test_banrep_hike_uses_final_rate_not_basis_points(tmp_path, banrep_abbreviated_communique):
+    outcome, raw = banrep_abbreviated_communique
+    raw["title"] = (
+        "La Junta Directiva del Banco de la República decidió por mayoría "
+        "incrementar en 25 puntos básicos (pbs) la tasa de interés de política a 12,5%"
+    )
+    write(outcome / "raw_items.json", [raw])
+    before = json.loads(ledger(tmp_path).read_text())
+    result = resolve_family_forecasts(tmp_path / "runs", ledger(tmp_path), as_of=EVENT, now=datetime(2026, 10, 30, 20, tzinfo=timezone.utc))
+    after = json.loads(ledger(tmp_path).read_text())
+    assert result["resolved"] == [before["forecast_id"]]
+    assert after["outcome"] == "YES"
+    assert after["resolution_evidence"]["value"] == 12.5
+    assert all(after[key] == value for key, value in before.items() if key != "status")
+
+
 @pytest.mark.parametrize("override", [
     {"source_id": "banrep_junta_calendar"},
     {"url": "https://news.example/banrep-decision"},
@@ -420,6 +436,8 @@ def test_banrep_abbreviated_policy_title_resolves_no_without_changing_prediction
     {"title": "El Banco de la República decidió mantener inalterada la tasa de interés de política en 12,25%"},
     {"title": "La Junta Directiva decidió mantener inalterada la tasa de interés de política"},
     {"title": "La Junta Directiva decidió mantener inalterada la tasa de interés de política y proyecta la inflación en 5%"},
+    {"title": "La Junta Directiva decidió incrementar en 25 puntos básicos (pbs) la tasa de interés de política"},
+    {"title": "La Junta Directiva analiza incrementar en 25 puntos básicos (pbs) la tasa de interés de política a 12,5%"},
     {"title": "La Junta Directiva analiza la tasa de interés de política y proyecta la inflación en 5%"},
     {"title": "La Junta Directiva analiza la tasa de interés de política en 12,25%"},
     {"title": "La Junta Directiva analiza si mantiene la tasa de interés de política en 12,25%"},

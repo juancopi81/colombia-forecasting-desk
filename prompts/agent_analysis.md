@@ -93,7 +93,10 @@ gap. Never extract figures from a URL or treat commentary as confirmation.
    For congressional outcomes, follow the article link and check the exact bill
    in the registry using `scripts/capture_congress_followup.py` as described in
    `docs/DAILY_READER_WORKFLOW.md`. Check the title, chamber numbers and dates
-   together. Check `house_crosscheck.approved_texts` even on partial results.
+   together. Check `approved_texts`, `errata` and `reconciliation_reports`
+   under `house_crosscheck` even on partial results. Apply corrections only to
+   the identified version. Read the agreed text after any comparison tables
+   and verify both votes separately from the reconciliation report.
    Use `--check-house` if an otherwise complete registry conflicts with another
    source. Verify the chamber on the signed page before attributing passage.
    A House-hosted Senate PDF alone cannot establish House approval, a common

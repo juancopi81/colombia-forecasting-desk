@@ -577,7 +577,8 @@ def _banrep_resolution(row: dict[str, Any], run_dir: Path) -> dict[str, Any] | N
         else:
             rate = re.search(
                 r"\bdecidió(?: por (?:mayoría|unanimidad))?\s+"
-                r"(?:mantener(?: inalterada)?|aumentar|reducir)\s+la tasa de interés de política\s+"
+                r"(?:mantener(?: inalterada)?|aumentar|reducir|incrementar en \d+ puntos básicos \(pbs\))\s+"
+                r"la tasa de interés de política\s+"
                 r"(?:a|en)\s+(\d+(?:[.,]\d+)?)\s*%", text, re.I,
             )
         if not rate:

@@ -48,9 +48,19 @@ Include, in this order and only when present:
    comments from anyone, so readers don't mistake it for replying on X.
    When the brief gives a verified contact email for that project, copy it
    exactly, including underscores. Shorten the surrounding prose to fit.
-4. Official news, only when items 1–3 leave nothing new: one post for each
-   confirmed change item in the brief that cites an official source, at most
-   two. For statistics, give the official figure, its period and what it is
+4. Official news. When items 1–3 leave nothing new, select up to two confirmed
+   changes in the brief that cite official sources. Otherwise, if space remains
+   within the three-post limit, include at most one particularly consequential
+   change alongside those posts. Keep items 1–3 in priority order.
+
+   For this exception, require a new, officially verified decision or material
+   change that directly affects people's income, costs, rights, obligations or
+   access to public services. Name the affected group and explain the practical
+   difference. A confirmed vote changing when contractors would pay contributions
+   qualifies if the post makes any pending signature and start date clear.
+   Routine agenda listings, speculation and repeats of another post do not qualify.
+
+   For statistics, give the official figure, its period and what it is
    compared with. For legal or policy news, explain the concrete proposed or
    adopted change and who it affects. Keep the brief's caveat in plain words.
    When necessary context is absent from the brief, use only verified context

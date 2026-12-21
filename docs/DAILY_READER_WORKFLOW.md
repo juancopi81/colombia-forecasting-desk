@@ -116,16 +116,23 @@ legislature specify `--legislature YYYY-YYYY`. Use a new output directory.
 The command checks the article and the Senate registry. Missing records,
 incomplete dates or conflicting statuses trigger a third source, the House
 bill registry. Add `--check-house` when another report contradicts an otherwise
-complete Senate record. The House search matches the requested legislature
-and bill numbers, checks them again on the individual bill page and follows
-at most one unambiguous plenary PDF per chamber. When both the scan and
-the House supply a Gaceta, compare the SHA-256 values in their receipts
+complete Senate record. A mediation committee roster appended to the Senate
+status is stored separately in `registry.mediation_committee`. Compare the
+actual status labels and check the registry dates against the signed texts.
+The House search matches the requested legislature and bill numbers, checks
+them again on the individual bill page and follows at most one unambiguous
+plenary text and one correction per chamber, plus one reconciliation report.
+When both the scan and the House supply a Gaceta, compare the SHA-256 values in their receipts
 before carrying page references from one copy to the other.
 
-Read `house_crosscheck.approved_texts` in `capture.json` even on exit 2
-(partial coverage). Check the rendered pages as above. A House page may host
+Read `approved_texts`, `errata` and `reconciliation_reports` under
+`house_crosscheck` in `capture.json` even on exit 2 (partial coverage).
+Check the rendered pages as above. A House page may host
 the Senate text. Attribute it to the chamber named in the document. Keep
 article votes, passage in one chamber, reconciliation and enactment separate.
+Check each correction against the original it amends. For reconciliation,
+read the agreed wording after the comparison table and verify adoption
+independently in each chamber.
 Record source URLs, verified pages and unresolved discrepancies in
 `official_source_follow_up.sources_checked` and `official_followup.md`.
 The saved originals and `receipts.json` support Friday review.
@@ -254,8 +261,9 @@ and title/caption text stays within the word limit. Existing historical v1
 briefs may only be rebuilt with the finalizer CLI's `--allow-legacy` option.
 
 After the brief (on Fridays, after the weekly brief), write the Spanish X draft
-with `prompts/x_post_es.md` and add it below the brief. It is the only addition
-to the final message; Juan reviews it and posts it by hand.
+with `prompts/x_post_es.md` and add it below the brief. On ordinary weekdays
+one particularly consequential change may accompany results, upcoming calls
+or public actions within the three-post limit. Juan reviews and posts by hand.
 
 ## Fridays and usefulness
 

@@ -11,6 +11,7 @@ import httpx
 
 from .cleaner import fold_accents, normalize_whitespace
 from .gaceta_review import render_pages
+from .source_fetching.imprenta import _gaceta_project_records_from_text
 from .source_fetching.registries import (
     _camara_search_form,
     _extract_camara_legislature_options,
@@ -21,9 +22,11 @@ from .source_fetching.registries import (
 
 _ROOT = "https://www.camara.gov.co/"
 _PLENARY = re.compile(
-    r"texto (?:definitivo )?aprobado (?:en (?:la )?)?plenaria "
-    r"(?:del? (?:la )?)?(senado|camara)\b"
+    r"(?P<errata>fe de erratas (?:al|del) )?"
+    r"texto (?:definitivo(?: aprobado)?|aprobado) (?:en (?:la )?)?plenaria,? "
+    r"(?:del? (?:la )?)?(?P<chamber>senado|camara)\b"
 )
+_RECONCILIATION = re.compile(r"informe de conciliacion\b")
 
 
 def _house_url(value: str, *, pdf: bool = False) -> str | None:
@@ -58,7 +61,7 @@ def _bill_row(payload: dict, requested: list[dict], legislature: str) -> tuple[d
     return matches[0]
 
 
-def _approved_texts(html: str, records: list[dict], legislature: str) -> list[dict]:
+def _bill_documents(html: str, records: list[dict], legislature: str) -> list[dict]:
     soup = BeautifulSoup(html, "html.parser")
     numbers = {}
     terms = []
@@ -89,15 +92,24 @@ def _approved_texts(html: str, records: list[dict], legislature: str) -> list[di
         if not title:
             continue
         label = normalize_whitespace(title.get_text(" ", strip=True))
-        match = _PLENARY.match(fold_accents(label.lower()))
-        if not match:
+        heading = fold_accents(label.lower())
+        match = _PLENARY.match(heading)
+        if match:
+            chamber = match["chamber"]
+            kind = "errata" if match["errata"] else "plenary"
+        elif _RECONCILIATION.match(heading):
+            chamber = None
+            kind = "reconciliation"
+        else:
+            continue
+        if any(key not in records for key in _gaceta_project_records_from_text(label)):
             continue
         for anchor in item.select("a[href]"):
             url = _house_url(anchor["href"], pdf=True)
             if url:
-                chamber = match.group(1)
-                documents[chamber, url] = {
-                    "chamber": chamber, "label": label, "url": url, "review_required": True,
+                documents[kind, chamber, url] = {
+                    "kind": kind, "chamber": chamber, "label": label,
+                    "url": url, "review_required": True,
                 }
     return list(documents.values())
 
@@ -124,19 +136,27 @@ def check_house_approvals(
         raise ValueError("No direct official House bill URL")
     detail = client.get(url, follow_redirects=False)
     preserve("house-bill.html", detail)
-    links = _approved_texts(detail.text, records, legislature)
+    links = _bill_documents(detail.text, records, legislature)
     result = {
         "url": url, "title": row.get("titulo"), "records": records,
-        "legislature": legislature, "approved_texts": links,
+        "legislature": legislature,
+        "approved_texts": [d for d in links if d["kind"] == "plenary"],
+        "errata": [d for d in links if d["kind"] == "errata"],
+        "reconciliation_reports": [d for d in links if d["kind"] == "reconciliation"],
     }
-    if not links:
+    if not result["approved_texts"]:
         notices.append("No usable plenary PDF on the matched House page. Vote status remains open.")
+    # A correction can accompany its chamber's original. Neither is a vote
+    # on the reconciliation report, which has its own evidence and filename.
+    slots = [(doc["kind"], doc["chamber"]) for doc in links]
+    urls = [doc["url"] for doc in links]
     for doc in links:
-        chamber = doc["chamber"]
-        if sum(d["chamber"] == chamber or d["url"] == doc["url"] for d in links) != 1:
-            notices.append(f"Ambiguous {chamber} plenary documents. Check the links manually.")
+        kind, chamber = doc["kind"], doc["chamber"]
+        if slots.count((kind, chamber)) != 1 or urls.count(doc["url"]) != 1:
+            notices.append(f"Ambiguous {chamber or 'joint'} {kind} documents. Check the links manually.")
             continue
-        name = f"house-{chamber}.pdf"
+        suffix = "-errata" if kind == "errata" else ""
+        name = f"house-{chamber or kind}{suffix}.pdf"
         try:
             response = client.get(doc["url"], follow_redirects=False)
             preserve(name, response)
@@ -146,5 +166,5 @@ def check_house_approvals(
             doc.update(render_pages(output_dir / name))
         except Exception as exc:
             # A broken attachment does not invalidate the matched bill page.
-            notices.append(f"Could not preview {chamber} plenary document: {exc}")
+            notices.append(f"Could not preview {chamber or 'joint'} {kind} document: {exc}")
     return result
