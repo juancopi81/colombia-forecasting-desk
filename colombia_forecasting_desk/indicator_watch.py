@@ -1761,8 +1761,100 @@ def trade_balance_component_from_html(html: str) -> IndicatorComponent | None:
             "content_extraction": "dane_trade_balance_headline_html",
             "source_text": match[0],
         },
-        next_step="Use the official monthly FOB balance; never subtract CIF imports from FOB exports.",
+        next_step="Use the monthly FOB balance. Compare growth only with matched FOB flows.",
     )
+
+
+def _monthly_fob_flows(content: bytes, balance: IndicatorComponent) -> dict[str, Any]:
+    """Check both national monthly rows against DANE's published balances."""
+    rows = _xlsx_first_sheet_rows(content)
+    labels = [
+        [fold_accents(normalize_whitespace(cell).lower()) for cell in row]
+        for row in rows
+    ]
+    columns = ["mes", "exportaciones", "importaciones", "balanza comercial"]
+    if (
+        labels.count(columns) != 1
+        or ["colombia, balanza comercial mensual. total nacional"] not in labels
+        or ["", "millones de dolares fob"] not in labels
+    ):
+        raise ValueError("Expected DANE's national monthly FOB series")
+    updates = [row[0] for row in labels if row and row[0].startswith("actualizado el ")]
+    if len(updates) != 1 or _release_date_from_text(updates[0]) != balance.release_date:
+        raise ValueError("FOB workbook and published balance have different release dates")
+    data = rows[labels.index(columns) + 1:]
+
+    def flows(period: str, published: float) -> tuple[float, float]:
+        month = date.fromisoformat(period + "-01")
+        serial = str((month - date(1899, 12, 30)).days)
+        matches = [row for row in data if row and row[0] == serial]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one FOB row for {period}")
+        exports, imports, net = map(float, matches[0][1:4])
+        if (
+            not all(math.isfinite(x) and x > 0 for x in (exports, imports))
+            or round(net, 1) != published
+            or round(exports - imports, 1) != published
+        ):
+            raise ValueError(f"FOB amounts do not reconcile for {period}")
+        return exports, imports
+
+    prior = balance.values["prior_year_period"]
+    exports, imports = flows(balance.period, balance.values["goods_trade_balance_usd_millions"])
+    old_exports, old_imports = flows(
+        prior, balance.values["prior_year_goods_trade_balance_usd_millions"]
+    )
+    return {
+        "period": balance.period,
+        "prior_year_period": prior,
+        "imports_usd_millions": imports,
+        "exports_usd_millions": exports,
+        "prior_year_imports_usd_millions": old_imports,
+        "prior_year_exports_usd_millions": old_exports,
+        "imports_yoy_pct": round((imports / old_imports - 1) * 100, 1),
+        "exports_yoy_pct": round((exports / old_exports - 1) * 100, 1),
+        "sha256": hashlib.sha256(content).hexdigest(),
+    }
+
+
+def _with_monthly_fob_flows(
+    client: httpx.Client, html: str, balance: IndicatorComponent,
+) -> IndicatorComponent:
+    # A failed annex must never discard a verified balance from the HTML.
+    links = set()
+    for anchor in BeautifulSoup(html, "html.parser").select("a[href]"):
+        try:
+            url = urljoin(TRADE_BALANCE_URL, anchor["href"])
+            if not _official_dane_url(url):
+                continue
+        except ValueError:
+            continue
+        match = re.fullmatch(
+            r"/files/operaciones/BCOM/anex-BCOM-Mensual-([a-z]{3})(20\d{2})\.xlsx",
+            urlsplit(url).path, re.I,
+        )
+        if match:
+            period = _format_period(int(match[2]), _MONTH_ABBR_ES.get(match[1].lower()))
+            if period == balance.period:
+                links.add(url)
+    if len(links) != 1:
+        return replace(balance, values={
+            **balance.values, "monthly_fob_gap": "No unique monthly workbook for this period.",
+        })
+    url = links.pop()
+    try:
+        response = client.get(url, follow_redirects=False)
+        response.raise_for_status()
+        flows = _monthly_fob_flows(response.content, balance)
+    except (httpx.HTTPError, ValueError, KeyError, IndexError, zipfile.BadZipFile,
+            ElementTree.ParseError, RuntimeError) as exc:
+        return replace(balance, values={
+            **balance.values, "monthly_fob_gap": f"{type(exc).__name__}: {exc}",
+            "monthly_fob_source_url": url,
+        })
+    return replace(balance, values={
+        **balance.values, "monthly_fob": {**flows, "source_url": url},
+    })
 
 
 def _quarter_period(quarter_text: str, year: str) -> str:
@@ -1947,15 +2039,19 @@ def external_trade_observation_from_components(
             ),
         })
         balance_text = f"official balance US${amount:,.1f}m FOB"
-    headline = (
-        f"DANE external trade {exports.period}: exports "
-        f"US${exports.values['exports_usd_millions_fob']:,.1f}m FOB, imports "
-        f"US${imports.values['imports_usd_millions_cif']:,.1f}m CIF, "
-        f"{balance_text}."
-    )
     matched_components = [exports, imports]
+    headline = f"DANE external trade {exports.period}: {balance_text}."
     if values["goods_trade_balance_status"] == "observed_official_fob":
         matched_components.append(balance)
+        flows = balance.values.get("monthly_fob")
+        if flows and flows["period"] == exports.period:
+            values["goods_trade_fob_growth"] = flows
+            headline += (
+                f" On the same FOB basis, imports {flows['imports_yoy_pct']:+.1f}%"
+                f" and exports {flows['exports_yoy_pct']:+.1f}% year over year."
+            )
+        else:
+            headline += " Matched FOB growth rates could not be verified."
     return replace(
         observation,
         period=exports.period,
@@ -1987,9 +2083,11 @@ class TrmPoint:
 def _trm_points(rows: Iterable[dict[str, Any]]) -> list[TrmPoint]:
     points: list[TrmPoint] = []
     for row in rows:
+        if not isinstance(row, dict) or row.get("unidad", "COP") != "COP":
+            continue
         value = _to_float(row.get("valor"))
         valid_from = _parse_socrata_date(row.get("vigenciadesde"))
-        if value is None or valid_from is None:
+        if value is None or not math.isfinite(value) or value <= 0 or valid_from is None:
             continue
         points.append(
             TrmPoint(
@@ -2002,11 +2100,13 @@ def _trm_points(rows: Iterable[dict[str, Any]]) -> list[TrmPoint]:
     return sorted(points, key=lambda point: point.valid_from, reverse=True)
 
 
-def _nearest_on_or_before(points: list[TrmPoint], target: datetime) -> TrmPoint | None:
-    for point in points:
-        if point.valid_from <= target:
-            return point
-    return None
+def _trm_covering(points: list[TrmPoint], day: date) -> TrmPoint | None:
+    # Socrata publishes inclusive Colombian calendar dates, including weekends.
+    matches = [
+        point for point in points
+        if point.valid_to and point.valid_from.date() <= day <= point.valid_to.date()
+    ]
+    return matches[0] if len(matches) == 1 else None
 
 
 def _change(
@@ -2021,15 +2121,25 @@ def _change(
 
 def trm_observation_from_rows(
     rows: Iterable[dict[str, Any]],
+    *,
+    as_of: date | None = None,
 ) -> IndicatorObservation | None:
     points = _trm_points(rows)
     if not points:
         return None
 
-    latest = points[0]
-    previous = points[1] if len(points) > 1 else None
-    seven_day = _nearest_on_or_before(points, latest.valid_from - timedelta(days=7))
-    thirty_day = _nearest_on_or_before(points, latest.valid_from - timedelta(days=30))
+    latest = _trm_covering(points, as_of) if as_of else points[0]
+    if latest is None:
+        return None
+
+    def baseline(days: int) -> TrmPoint | None:
+        target = latest.valid_from.date() - timedelta(days=days)
+        if as_of is not None:
+            return _trm_covering(points, target)
+        # Offline snapshots may only include effective start dates.
+        return next((p for p in points if p.valid_from.date() <= target), None)
+
+    previous, seven_day, thirty_day = baseline(1), baseline(7), baseline(30)
     daily_delta, daily_pct = _change(latest, previous)
     seven_day_delta, seven_day_pct = _change(latest, seven_day)
     thirty_day_delta, thirty_day_pct = _change(latest, thirty_day)
@@ -2037,6 +2147,8 @@ def trm_observation_from_rows(
     valid_from = latest.valid_from.strftime("%Y-%m-%d")
     values = {
         "trm_cop_per_usd": latest.value,
+        "valid_from": valid_from,
+        "valid_to": latest.valid_to.date().isoformat() if latest.valid_to else None,
         "daily_change_cop": daily_delta,
         "daily_change_pct": daily_pct,
         "seven_day_change_cop": seven_day_delta,
@@ -2751,17 +2863,18 @@ def _failed_observation(
     )
 
 
-def _fetch_trm_observation(client: httpx.Client) -> IndicatorObservation:
+def _fetch_trm_observation(client: httpx.Client, *, as_of: date) -> IndicatorObservation:
     definition = _definition_map()["trm_usd_cop"]
+    params = {
+        "$select": "valor,unidad,vigenciadesde,vigenciahasta",
+        "$order": "vigenciadesde DESC",
+        "$limit": str(TRM_ROWS_LIMIT),
+    }
     try:
-        response = client.get(
-            TRM_API_URL,
-            params={
-                "$select": "valor,unidad,vigenciadesde,vigenciahasta",
-                "$order": "vigenciadesde DESC",
-                "$limit": str(TRM_ROWS_LIMIT),
-            },
-        )
+        try:
+            response = client.get(TRM_API_URL, params=params)
+        except httpx.TimeoutException:
+            response = client.get(TRM_API_URL, params=params)
         response.raise_for_status()
         rows = response.json()
     except (httpx.HTTPError, ValueError) as exc:
@@ -2775,11 +2888,11 @@ def _fetch_trm_observation(client: httpx.Client) -> IndicatorObservation:
             definition,
             "Structured TRM fetch returned non-list JSON.",
         )
-    observation = trm_observation_from_rows(rows)
+    observation = trm_observation_from_rows(rows, as_of=as_of)
     if observation is None:
         return _failed_observation(
             definition,
-            "Structured TRM fetch returned no parseable rows.",
+            f"Structured TRM fetch found no unique valid rate covering {as_of} in Bogotá.",
         )
     return observation
 
@@ -3057,6 +3170,8 @@ def _fetch_dane_component(
             component_id=component_id,
             headline="DANE component fetch returned no parseable current-result text.",
         )
+    if component_id == "trade_balance":
+        return _with_monthly_fob_flows(client, response.text, component)
     return component
 
 
@@ -3245,8 +3360,9 @@ def _failed_tax_collection_observation(message: str) -> IndicatorObservation:
 def fetch_structured_indicator_observations(
     now: datetime | None = None,
 ) -> list[IndicatorObservation]:
+    run_date = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/Bogota")).date()
     with httpx.Client(timeout=STRUCTURED_INDICATOR_TIMEOUT) as client:
-        observations = [_fetch_trm_observation(client)]
+        observations = [_fetch_trm_observation(client, as_of=run_date)]
         # Limit the issuer-chain repair to the two policy/IBR series. Other
         # sources, including the experimental TES curve, keep their own path.
         with httpx.Client(
@@ -3273,9 +3389,8 @@ def fetch_structured_indicator_observations(
         external_trade = external_trade_observation_from_components(trade_components)
         if external_trade:
             observations.append(external_trade)
-        xm_date = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/Bogota")).date()
         energy_components = [
-            _fetch_xm_component(client, component_id, url, metric_id, parser, end_date=xm_date)
+            _fetch_xm_component(client, component_id, url, metric_id, parser, end_date=run_date)
             for component_id, url, metric_id, parser in _XM_ENERGY_COMPONENTS
         ]
         energy = energy_system_observation_from_components(energy_components)

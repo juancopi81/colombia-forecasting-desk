@@ -209,6 +209,11 @@ with paired baseline sample sizes and no calibration claim from small samples.
 Read candidate evidence and edit `cases/*.yaml` only when it warrants a changed
 view. Keep prior dated updates and sources; a repeated source is not a new
 development. Identify proposals, adopted text and certified outcomes separately.
+For the economic activity case and brief, use DANE's monthly goods balance.
+Compare import and export growth only when `external_trade.values.goods_trade_fob_growth`
+contains the matching FOB pair. Otherwise omit that comparison. Check the
+TRM validity interval against the Bogotá run date before calling a rate current.
+
 Link each newly recorded family forecast ID into the corresponding case's
 `forecast_ids`: rate/inflation calls belong in the interest-rates case, and
 activity/jobs calls belong in the economic-activity case. Keep existing IDs and

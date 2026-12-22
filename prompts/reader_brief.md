@@ -54,6 +54,11 @@ step, including any pending transmission or signature, and attribute staffing
 figures or other provisions to the text or chamber that supports them. Specify
 whether a vote covered a motion, a report, a group of articles or the full bill.
 
+For goods trade, use the published monthly balance. Compare import and export
+growth only from `external_trade.values.goods_trade_fob_growth` for that month.
+If absent, report the verified balance alone. The headline import series
+includes freight and insurance and cannot be compared with FOB export growth.
+
 For XM, use the spot component's dates, source link and `spot_price_history`
 from the current response. Use `change_to_latest_pct` for the chosen base date.
 Omit a comparison if its base is unavailable. Distinguish wholesale prices from

@@ -665,8 +665,9 @@ defaults, or runtime summary is intentional.
 
 Current observed cards:
 
-- `trm_usd_cop`: official datos.gov.co TRM rows with daily, seven-day, and
-  thirty-day moves.
+- `trm_usd_cop` retries a datos.gov.co timeout once. Exactly one official
+  validity interval must cover the Bogotá run date, including both endpoints.
+  Daily, seven-day and thirty-day moves require coverage of their base dates.
 - `ipc_inflation`: DANE IPC headline monthly, year-to-date, annual, and largest
   division movements from the current technical page.
 - `labor_market`: DANE GEIH national unemployment, participation, occupation,
@@ -695,8 +696,11 @@ Current observed cards:
 - `external_trade`: DANE / DIAN headline exports and imports, including sector
   shares, plus DANE's published monthly FOB trade balance. Only a balance for
   the same month as both trade components enters the combined headline; failed
-  or mismatched balance evidence remains explicit. Never subtract CIF imports
-  from FOB exports.
+  or mismatched balance evidence remains explicit. For growth comparisons,
+  the monthly BCOM workbook must match the release and reconcile both the
+  current and year-earlier FOB balances at published precision. Otherwise
+  keep the published balance alone. Never subtract CIF imports from FOB
+  exports or use their growth rates as a comparable pair.
 - `oil_gas_production`: ANH / datos.gov.co consolidated crude and fiscalized
   gas production aggregates, including top departments by volume.
 - `fiscal_tax_pulse`: DIAN monthly gross tax collection by broad bucket from

@@ -62,6 +62,12 @@ chambers with the active agenda heading. Separate publication history from
 the scheduled stage. Identify the specific question voted on, including
 motions to shelve, reports, blocks of articles and the full bill.
 
+For goods trade, use only the same-month pair in
+`external_trade.values.goods_trade_fob_growth` to compare import and export
+growth. Both exclude international freight and insurance. If the pair is
+missing, omit the comparison and retain any verified monthly balance.
+Keep the separate CIF import figure labeled when discussing imports alone.
+
 For `gaceta_visual_review`, inspect the rendered title and signature pages
 linked in `analyst_leads.md`. Check the relevant provision in the saved PDF
 using `scripts/render_gaceta_pages.py`. Cite the pages inspected or record the

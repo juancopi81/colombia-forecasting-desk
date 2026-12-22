@@ -592,7 +592,13 @@ def _indicator_alerts(
                 )
             alerts.append(
                 "`mixed_valuation_components`: exports are FOB and imports are "
-                f"CIF; do not subtract them to calculate a trade balance. {balance_caveat}"
+                "CIF; do not subtract them to calculate a trade balance or compare "
+                f"their growth rates. {balance_caveat} "
+                + (
+                    "Use the paired monthly FOB growth rates from the balance workbook."
+                    if indicator.values.get("goods_trade_fob_growth")
+                    else "Omit the growth comparison until both monthly FOB rates are verified."
+                )
             )
 
     if indicator.indicator_id == "fiscal_tax_pulse":

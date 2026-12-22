@@ -10,6 +10,7 @@ from pathlib import Path
 import httpx
 import pytest
 
+from colombia_forecasting_desk import indicator_watch as watch
 from colombia_forecasting_desk.indicator_watch import (
     DIAN_TAX_REVENUE_PAGE_URL,
     _fetch_dian_tax_observation,
@@ -251,6 +252,79 @@ def test_trm_observation_from_rows_computes_changes() -> None:
     assert observation.values["daily_change_cop"] == 15.75
     assert observation.values["seven_day_change_cop"] == 89.57
     assert observation.values["thirty_day_change_pct"] == 3.43
+
+
+def _rate(start, end, value="3405.82"):
+    return {"vigenciadesde": start, "vigenciahasta": end, "valor": value, "unidad": "COP"}
+
+
+def test_trm_retries_one_timeout_and_uses_bogota_date(monkeypatch):
+    requests = []
+
+    def handler(request):
+        if request.url.path != "/resource/32sa-8pi3.json":
+            return httpx.Response(503)
+        requests.append(request.url)
+        if len(requests) == 1:
+            raise httpx.ReadTimeout("temporary timeout", request=request)
+        return httpx.Response(200, json=[
+            _rate("2026-12-23", "2026-12-23", "9999"),
+            _rate("2026-12-22", "2026-12-22"),
+            _rate("2026-12-19", "2026-12-21", "3445.69"),
+            _rate("2026-12-15", "2026-12-15", "3502.50"),
+            _rate("2026-11-21", "2026-11-21", "3461.92"),
+        ])
+
+    client_class = httpx.Client
+    monkeypatch.setattr(httpx, "Client", lambda **kw: client_class(
+        transport=httpx.MockTransport(handler), **kw
+    ))
+    observations = fetch_structured_indicator_observations(
+        now=datetime(2026, 12, 23, 1, tzinfo=timezone.utc)
+    )
+    rate = next(item for item in observations if item.indicator_id == "trm_usd_cop")
+    assert len(requests) == 2 and requests[0] == requests[1]
+    assert rate.status == "observed" and rate.period == "2026-12-22"
+    assert rate.values["trm_cop_per_usd"] == 3405.82
+    assert rate.values["daily_change_pct"] == -1.16
+    assert rate.values["seven_day_change_pct"] == -2.76
+    assert "thirty_day_change_pct" not in rate.values
+
+
+@pytest.mark.parametrize("failure,attempts", [
+    ("timeout", 2), ("http", 1), ("bad_json", 1), ("stale", 1),
+])
+def test_trm_failure_is_bounded_and_only_timeouts_retry(failure, attempts):
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        if failure == "timeout":
+            raise httpx.ReadTimeout("timeout", request=request)
+        if failure == "http":
+            return httpx.Response(503)
+        if failure == "bad_json":
+            return httpx.Response(200, text="oops")
+        return httpx.Response(200, json=[_rate("2026-12-19", "2026-12-21")])
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        rate = watch._fetch_trm_observation(client, as_of=datetime(2026, 12, 22).date())
+    assert len(requests) == attempts
+    assert rate.status == "failed" and "trm_cop_per_usd" not in rate.values
+
+
+def test_trm_requires_one_covering_interval_including_weekends():
+    monday = datetime(2026, 12, 21).date()
+    weekend = _rate("2026-12-19", "2026-12-21", "3445.69")
+    rate = trm_observation_from_rows([weekend], as_of=monday)
+    assert rate and rate.period == "2026-12-19" and rate.values["valid_to"] == "2026-12-21"
+    for rows in (
+        [weekend, _rate("2026-12-21", "2026-12-22")],
+        [_rate("2026-12-22", "2026-12-22")],
+        [_rate("2026-12-21", None)],
+        [_rate("2026-12-21", "2026-12-21", "NaN")],
+    ):
+        assert trm_observation_from_rows(rows, as_of=monday) is None
 
 
 def test_policy_rate_ibr_observation_from_banrep_rows() -> None:
@@ -1319,6 +1393,89 @@ def _minimal_xlsx(rows: list[dict[str, str]]) -> bytes:
     with zipfile.ZipFile(output, "w") as archive:
         archive.writestr("xl/worksheets/sheet1.xml", sheet_xml)
     return output.getvalue()
+
+
+@pytest.mark.parametrize("problem", [
+    None, "wrong_period", "foreign_host", "timeout", "bad_file", "cif",
+    "wrong_release", "duplicate_month", "missing_prior", "wrong_balance", "wrong_flows",
+])
+def test_trade_growth_uses_one_verified_monthly_fob_workbook(problem):
+    path = "/files/operaciones/BCOM/anex-BCOM-Mensual-oct2026.xlsx"
+    href = path.replace("oct", "sep") if problem == "wrong_period" else path
+    if problem == "foreign_host":
+        href = "https://example.org" + path
+    html = f"""
+    <h2>Información octubre 2026</h2>
+    <p>En octubre de 2026 se registró un déficit en la balanza comercial colombiana de
+    US$2.615,2 millones FOB, mientras que en octubre de 2025 se presentó un déficit
+    de US$1.914,5 millones FOB.</p>
+    <a href="{href}">Serie mensual</a>
+    <a href="{path.replace('Mensual', 'Anual')}">Serie anual</a>
+    <p>Información actualizada el 22 de diciembre de 2026</p>
+    """
+    rows = [
+        {"A1": "Colombia, balanza comercial mensual. Total nacional"},
+        {"B2": "Millones de dólares CIF" if problem == "cif" else "Millones de dólares FOB"},
+        {"A3": "Mes", "B3": "Exportaciones", "C3": "Importaciones", "D3": "Balanza comercial"},
+        {"A4": "45931", "B4": "4299.1499", "C4": "6213.6699", "D4": "-1914.52"},
+        {"A5": "46296", "B5": "5120.4000", "C5": "7735.6337", "D5": "-2615.2337"},
+        {"A6": "Actualizado el 22 de diciembre de 2026"},
+    ]
+    if problem == "wrong_release":
+        rows[5]["A6"] = "Actualizado el 21 de diciembre de 2026"
+    if problem == "duplicate_month":
+        rows.append({"A7": "46296", "B7": "5120.4", "C7": "7735.6", "D7": "-2615.2"})
+    if problem == "missing_prior":
+        rows[3]["A4"] = "45901"
+    if problem == "wrong_balance":
+        rows[3]["D4"] = "-1914.4"
+    if problem == "wrong_flows":
+        rows[4]["C5"] = "8278"
+    requests = []
+
+    def handler(request):
+        if str(request.url) == watch.TRADE_BALANCE_URL:
+            return httpx.Response(200, text=html)
+        assert str(request.url) == "https://www.dane.gov.co" + path
+        requests.append(request)
+        if problem == "timeout":
+            raise httpx.ReadTimeout("timeout", request=request)
+        content = b"not xlsx" if problem == "bad_file" else _minimal_xlsx(rows)
+        return httpx.Response(200, content=content)
+
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        balance = watch._fetch_dane_component(
+            client, "trade_balance", watch.TRADE_BALANCE_URL,
+            watch.trade_balance_component_from_html, "external_trade",
+        )
+    exports = exports_component_from_html(
+        "Información octubre de 2026. Las ventas externas del país fueron US$5.120,4 millones "
+        "FOB y presentaron un crecimiento de 19,1%. Aumento del 44,8% en las ventas externas "
+        "del grupo de combustibles."
+    )
+    imports = imports_component_from_html(
+        "Información octubre 2026. Las importaciones fueron US$8.278,0 millones CIF y "
+        "presentaron un crecimiento de 25,7%. Aumento de 22,6% en el grupo de manufacturas."
+    )
+    assert exports and imports and imports.values["imports_annual_variation_pct"] == 25.7
+    bundle = external_trade_observation_from_components([exports, imports, balance])
+    assert bundle and bundle.values["goods_trade_balance_usd_millions"] == -2615.2
+    assert "25.7%" not in bundle.headline
+    assert len(requests) == (0 if problem in ("foreign_host", "wrong_period") else 1)
+    if problem:
+        assert "monthly_fob_gap" in balance.values
+        assert "goods_trade_fob_growth" not in bundle.values
+        assert "24.5%" not in bundle.headline
+        return
+    pair = bundle.values["goods_trade_fob_growth"]
+    assert pair["imports_yoy_pct"] == 24.5 and pair["exports_yoy_pct"] == 19.1
+    assert pair["prior_year_period"] == "2025-10" and pair["period"] == "2026-10"
+    assert pair["source_url"].endswith(path) and len(pair["sha256"]) == 64
+    assert "+24.5%" in bundle.headline and "+19.1%" in bundle.headline
+    mixed = external_trade_observation_from_components([
+        replace(exports, period="2026-11"), imports, balance,
+    ])
+    assert mixed and "goods_trade_fob_growth" not in mixed.values
 
 
 def test_fiscal_tax_observation_from_dian_xlsx() -> None:
