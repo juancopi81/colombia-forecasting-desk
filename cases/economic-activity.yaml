@@ -22,12 +22,12 @@ identifiers:
   - comercio minorista
   - licencias de construcción
 current_view:
-  date: '2026-12-18'
-  text: "Annual growth slowed from 1.44% in September to 0.59% in October. Retail sales rose 10.2%, but agriculture and mining together fell 2.87% and manufacturing and construction together fell 1.23%. The December wage agreement would add COP 222,000 a month for eligible minimum-wage workers. Its implementing decree remains unverified."
+  date: '2026-12-22'
+  text: "The October goods deficit widened 36.6% from a year earlier. Excluding international freight and insurance on both sides, imports grew 24.5% in dollars and exports grew 19.1%. Domestic activity growth slowed from 1.44% in September to 0.59% in October. The December wage agreement still needs a verified decree."
   confidence: confirmed
 next_trigger:
-  date: '2026-12-22'
-  event: "Check the reference month in the imports bulletin and match the trade balance to it. Check national employment on December 31 and verify the wage and transport decrees."
+  date: '2026-12-31'
+  event: "Check national employment and verify the wage and transport decrees. Track trade volumes separately from dollar values."
 forecast_ids:
 - family_ise_annual_up_2026-12-18
 - family_unemployment_down_yoy_2026-10-30
@@ -36,6 +36,12 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-22'
+  change: "After the morning cutoff, DANE’s monthly FOB workbook confirmed October import growth of 24.5% and export growth of 19.1% year over year. The 25.7% headline import figure includes freight and insurance."
+  source_url: https://www.dane.gov.co/files/operaciones/BCOM/anex-BCOM-Mensual-oct2026.xlsx
+- date: '2026-12-22'
+  change: "DANE’s December 22 result covers October despite the November calendar label. The goods deficit rose from USD 1,914.5 million in October 2025 to USD 2,615.2 million. The difference of USD 700.7 million uses the official balance, which excludes international freight and insurance on both sides."
+  source_url: https://www.dane.gov.co/index.php/estadisticas-por-tema/comercio-internacional/balanza-comercial
 - date: '2026-12-21'
   change: "Correction to the December 18 preview. The detailed calendar now says November for the December 22 imports release. The earlier calendar gave only a date. Confirm the month in the bulletin before comparing imports and exports."
   source_url: https://www.dane.gov.co/index.php/calendario/icalrepeat.detail/2026/12/22/11101/-/importaciones

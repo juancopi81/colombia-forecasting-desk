@@ -1,4 +1,4 @@
-# Forecast scoreboard — 2026-12-21
+# Forecast scoreboard — 2026-12-22
 
 ## Public forecasts
 

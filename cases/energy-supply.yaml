@@ -16,8 +16,8 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-12-21'
-  text: "Wholesale electricity rebounded 16.6% in a day to COP 951.96 per kWh on December 18. It was still 8.0% below December 15. Reservoirs held 72.76% of useful capacity on December 20. Household bill effects remain uncertain."
+  date: '2026-12-22'
+  text: "Wholesale electricity fell 23.8% from December 18 to 19, reversing the previous rebound. The December 19 price of COP 725.52 per kWh was 27.8% below December 12. Reservoirs stood at 72.45% on December 21. Household rates remain uncertain."
   confidence: confirmed
 next_trigger:
   date: null
@@ -26,6 +26,9 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-22'
+  change: "XM reports COP 951.96 per kWh on December 18 and COP 725.52 the next day in the same series. December 12 was COP 1,004.27. These national prices cannot establish what a particular utility will charge in January."
+  source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
 - date: '2026-12-21'
   change: "The latest XM series puts December 15 at COP 1,034.91 per kWh, slightly revised. The price fell to 816.17 on December 17 before rebounding to 951.96 the following day. It ended 3.3% above December 11."
   source_url: https://sinergox.xm.com.co/Paginas/Home.aspx

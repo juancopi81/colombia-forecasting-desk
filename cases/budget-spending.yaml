@@ -22,14 +22,15 @@ identifiers:
   - Decreto 1815/2026
   - Decreto 1942/2026
   - Decreto 1948/2026
+  - Decreto 1969/2026
   indicator_ids:
   - fiscal_tax_pulse
   nits: []
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-21'
-  text: "Both chambers approved a common economic rescue bill. It would give the president six months to reorganize ministries and change how service contractors pay contributions. Presidential signature remains unverified. Earlier cuts reduced 2026 spending authority by COP 17.06 trillion."
+  date: '2026-12-22'
+  text: "A separate royalties decree adds COP 116.98 billion for previous adjustments. The two national spending cuts still total COP 17.06 trillion. Congress approved the rescue bill, including ministry restructuring and new rules for service contractors. Presidential signature remains unverified."
   confidence: confirmed
 next_trigger:
   date: null
@@ -38,6 +39,9 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-22'
+  change: "Decree 1969 on pages 5–6 adds COP 116,980,333,545 to the 2025–26 royalties budget for direct allocations. It takes fiscal effect the day after publication. Spending authority alone does not establish transfers or restore amounts cut from the national budget."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.729#act-decreto-1969-de-2026
 - date: '2026-12-21'
   change: "Senators backed the agreed bill 55–36. An earlier 58–28 vote defeated a motion to postpone. The final vote covers the whole agreement."
   source_url: https://www.senado.gov.co/index.php/el-senado/noticias/7859-aprobada-conciliacion-de-la-ley-de-rescate-economico
