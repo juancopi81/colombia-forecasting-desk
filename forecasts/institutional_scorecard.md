@@ -1,6 +1,6 @@
 # Colombia · December inflation forecasts
 
-**2026-12-22** · 8 quarterly reports · 12 pending estimates · 4 scored estimates · 1 distinct December outcome
+**2026-12-23** · 8 quarterly reports · 12 pending estimates · 4 scored estimates · 1 distinct December outcome
 
 Banco de la República staff forecast of annual headline inflation, compared with the same edition month's analyst mean and the prior month's unchanged annual CPI. The survey closes earlier. The comparisons use different information dates.
 

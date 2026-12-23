@@ -1,7 +1,7 @@
 schema_version: case_file.v1
 case_id: budget-spending
 plain_title: The spending cut and next year’s budget
-plain_summary: "Congress agreed on the economic rescue bill and approved a separate budget measure for the electoral council. Presidential signatures remain unverified."
+plain_summary: "Law 2644 extends oversight of royalties through 2028. Publication of the economic rescue bill and the electoral council budget measure remains unverified."
 why_it_matters: Budget authority can change public services and project funding.
 who_is_affected: Public bodies, contractors and users of public services.
 identifiers:
@@ -29,16 +29,22 @@ identifiers:
   keywords:
   - presupuesto general
 current_view:
-  date: '2026-12-22'
-  text: "A separate royalties decree adds COP 116.98 billion for previous adjustments. The two national spending cuts still total COP 17.06 trillion. Congress approved the rescue bill, including ministry restructuring and new rules for service contractors. Presidential signature remains unverified."
+  date: '2026-12-23'
+  text: "Law 2644 extends the temporary team that audits royalties from December 31, 2026 to December 31, 2028. Funding and staffing needs determine how many posts are filled. The two national spending cuts still total COP 17.06 trillion. The separate economic rescue bill passed Congress, but presidential signature remains unverified."
   confidence: confirmed
 next_trigger:
   date: null
-  event: "Verify presidential signature, publication and rules for contractor payments. Check the separate electoral council statute and actual funding."
+  event: "Check publication of the rescue and electoral council measures. Look for the Comptroller’s annual report on audit staffing, spending and findings by March 31."
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-23'
+  change: "Law 2644 took effect on December 22. Page 1 extends temporary audit staffing by two years. The House had described 375 posts. The law leaves actual staffing to the Comptroller and requires annual reports and a proposal for permanent capacity."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.731
+- date: '2026-12-23'
+  change: "The Finance Ministry lists December 23–27 for comments on issuing bonds to cover penalties for late severance payments to teachers. The heading says 2027 and the description says 2026. The year, final terms and payment remain unverified."
+  source_url: https://www.minhacienda.gov.co/normativa/proyectos-de-decretos/2026
 - date: '2026-12-22'
   change: "Decree 1969 on pages 5–6 adds COP 116,980,333,545 to the 2025–26 royalties budget for direct allocations. It takes fiscal effect the day after publication. Spending authority alone does not establish transfers or restore amounts cut from the national budget."
   source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.729#act-decreto-1969-de-2026

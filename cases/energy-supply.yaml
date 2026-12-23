@@ -16,16 +16,22 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-12-22'
-  text: "Wholesale electricity fell 23.8% from December 18 to 19, reversing the previous rebound. The December 19 price of COP 725.52 per kWh was 27.8% below December 12. Reservoirs stood at 72.45% on December 21. Household rates remain uncertain."
+  date: '2026-12-23'
+  text: "The regulator has authorized temporary bill credits for eligible customers who use backup generators to reduce grid demand during a declared supply risk period. Enrollment opening and actual credits remain unverified. Wholesale electricity fell 29.2% from December 13 to 20. Household rates remain uncertain."
   confidence: confirmed
 next_trigger:
   date: null
-  event: "Check household tariffs, AIR-E transfers, service reports and further changes in prices or reservoirs."
+  event: "Check the registration forms, the current risk period and reported bill credits. Verify local tariffs separately."
 forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-23'
+  change: "Resolution CREG 101 146, published December 22 on pages 178–182, allows voluntary participation through a representative. Credits require measured reductions, equipment that prevents exports to the grid and registration after official forms appear."
+  source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.731
+- date: '2026-12-23'
+  change: "XM’s national wholesale series shows COP 977.15 per kWh on December 13, 725.52 on December 19 and 692.00 on December 20. The final daily drop was 4.6%."
+  source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
 - date: '2026-12-22'
   change: "XM reports COP 951.96 per kWh on December 18 and COP 725.52 the next day in the same series. December 12 was COP 1,004.27. These national prices cannot establish what a particular utility will charge in January."
   source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
