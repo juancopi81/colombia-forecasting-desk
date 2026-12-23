@@ -46,6 +46,10 @@ Include, in this order and only when present:
    that verified destination. If linking to instructions, describe them as a guide.
    For consultations, say that the issuing agency takes
    comments from anyone, so readers don't mistake it for replying on X.
+   If the notice conflicts with the form title about a proposal's year,
+   keep the verified comment deadline and omit the disputed issuance year.
+   If the deadline itself is unclear, hold the post. For fee waivers, name
+   the fee, the eligibility conditions and the costs that still apply.
    When the brief gives a verified contact email for that project, copy it
    exactly, including underscores. Shorten the surrounding prose to fit.
 4. Official news. When items 1–3 leave nothing new, select up to two confirmed
@@ -97,12 +101,11 @@ it fits. Use a period for thousands (5.410,7).
 
 Each post must fit X's 280 limit as X counts it: every URL counts 23;
 characters in U+0000–U+10FF, U+2000–U+200D, U+2010–U+201F and U+2032–U+2037
-count 1; everything else, including emoji and •, counts 2. Check every post with
-a short Python script and shorten any that fail.
-
-In the final message, after the brief, add a line `---`, then
-`**X draft (Spanish), review before posting:**` and each post in its own `text`
-code block. If there is no draft, add `X draft: none today.` instead.
+count 1; everything else, including emoji and •, counts 2. After saving, run
+`./.venv/bin/python scripts/render_x_drafts.py runs/YYYY-MM-DD/x_post_es.md`.
+Correct any incomplete or oversized posts and rerun. Append the full rendered
+section after the brief. Check that every saved post appears once, including
+the final post's source, disclosure and closing fence.
 
 Example of an upcoming-calls post:
 

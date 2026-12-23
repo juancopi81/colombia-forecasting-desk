@@ -84,6 +84,11 @@ An agenda shows the scheduled stage. Publication references can describe
 earlier debates. A vote on a report or a block of articles leaves the
 outcome of the full bill open.
 
+For Diario Oficial, check `pdf_text_limit_reached` and `pdf_parse_status`.
+A limited excerpt or unreadable text cannot rule out a law or resolution.
+When the issue matters to a story, use the existing follow-up to check the
+contents and the operative articles, including later pages. Cite page numbers.
+
 When `gaceta_visual_review` appears in `analyst_leads.md`, open the linked
 cover and closing images. Overlapping text layers can supply another bill's
 number, and a scanned body can be absent from extracted text. The scan keeps
@@ -276,6 +281,9 @@ After the brief (on Fridays, after the weekly brief), write the Spanish X draft
 with `prompts/x_post_es.md` and add it below the brief. On ordinary weekdays
 one particularly consequential change may accompany results, upcoming calls
 or public actions within the three-post limit. Juan reviews and posts by hand.
+Render the saved posts together with
+`./.venv/bin/python scripts/render_x_drafts.py runs/YYYY-MM-DD/x_post_es.md`.
+Use the complete output, including the final disclosure and closing fence.
 
 ## Fridays and usefulness
 

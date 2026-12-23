@@ -122,10 +122,17 @@ def _parse_diario_oficial_pdf_text(text: str) -> dict[str, Any] | None:
     clean_text = normalize_whitespace(text)
     if len(clean_text) < PDF_TEXT_MIN_CHARS:
         return None
+    # Broken font mappings and raw PDF streams can fill the excerpt with
+    # private-use glyphs or binary controls. They cannot support a negative
+    # finding about which acts were published.
+    excerpt = clean_text[:PDF_TEXT_EXCERPT_CHARS]
+    bad_chars = re.findall(r"[\x00-\x1f\x7f-\x9f\ue000-\uf8ff\ufffd]", excerpt)
+    if len(bad_chars) > len(excerpt) * 0.05:
+        return None
     records = parse_legal_act_records(clean_text, max_records=40)
     return {
         "legal_act_records": records,
-        "excerpt": clean_text[:PDF_TEXT_EXCERPT_CHARS],
+        "excerpt": excerpt,
         "parse_status": "legal_act_identities_found"
         if records
         else "parsed_no_legal_act_identities",
@@ -347,11 +354,13 @@ def _enrich_diario_oficial_pdfs(
             )
             parsed_count += 1
             continue
+        metadata["pdf_text_limit_reached"] = len(text) >= IMPRENTA_PDF_TEXT_FULL_CHARS
         parsed = _parse_diario_oficial_pdf_text(text)
         if parsed is None:
             metadata.update(
                 {
                     "content_extraction_error": "no readable Diario PDF text found",
+                    "pdf_parse_status": "unreadable_text",
                     "pdf_text_chars": len(text),
                 }
             )

@@ -445,12 +445,19 @@ def _extract_pdf_text_with_pdfplumber(
         return _extract_pdf_text_objects_text(content, max_chars=max_chars)
 
     pages: list[str] = []
+    remaining = max_chars
     try:
         with pdfplumber.open(io.BytesIO(content)) as pdf:
             for page in pdf.pages:
                 page_text = page.extract_text(layout=True) or page.extract_text() or ""
                 if page_text:
                     pages.append(page_text)
+                    # Stop once the requested prefix is complete. An unreadable
+                    # later page must not discard the text we already have.
+                    remaining -= len(page_text)
+                    if remaining <= 0:
+                        break
+                    remaining -= 1  # newline before the next non-empty page
     except PDFTextExtractionTimeout:
         raise
     except Exception:  # noqa: BLE001 - keep best-effort PDF extraction fail-closed

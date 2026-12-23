@@ -91,6 +91,37 @@ def test_parse_diario_oficial_pdf_text_marks_readable_pdf_without_legal_acts() -
     assert parsed["parse_status"] == "parsed_no_legal_act_identities"
 
 
+def test_diario_ignores_binary_and_private_use_text():
+    for noise in ("\x93\x17\x8d", "\uf045\uf046\uf047", "\ufffd"):
+        assert _parse_diario_oficial_pdf_text("Diario Oficial " + noise * 500) is None
+
+
+def test_diario_stops_before_broken_pages_outside_the_excerpt(monkeypatch):
+    from contextlib import nullcontext
+    from types import SimpleNamespace
+
+    import pdfplumber
+
+    first = "Diario Oficial 53.731, martes 22 de diciembre de 2026."
+    second = "LEY 2644 DE 2026 por la cual se establecen disposiciones sobre regalías."
+    prefix = first + "\n" + second
+
+    def pages():
+        for text in (first, "", second + " Extra text"):
+            yield SimpleNamespace(extract_text=lambda **kwargs: text)
+        raise ValueError("Bad font map on a later page")
+
+    monkeypatch.setattr(pdfplumber, "open", lambda stream: nullcontext(
+        SimpleNamespace(pages=pages())
+    ))
+    text = imprenta_fetchers._extract_diario_pdf_text_with_timeout(
+        b"%PDF", max_chars=len(prefix)
+    )
+    assert text == prefix
+    parsed = _parse_diario_oficial_pdf_text(text)
+    assert parsed["legal_act_records"][0]["label"] == "Ley 2644 de 2026"
+
+
 def test_annotate_legal_identity_items_marks_gestor_normativo_anchor() -> None:
     item = RawItem(
         id="gestor-1",

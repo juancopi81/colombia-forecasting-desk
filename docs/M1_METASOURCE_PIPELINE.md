@@ -467,9 +467,11 @@ PDF viewer, and reads the official PDF with `pdfplumber`. Readable editions get
 `content_extraction: diario_oficial_pdf_text`; when published legal-act headings
 are present, M1 emits one row per act with a semantic `#act-...` URL fragment.
 Referenced legal acts remain in `referenced_legal_act_records` so citations do
-not become false publication rows. Readable no-act editions are treated as
-parsed but non-rankable, so source health no longer confuses "we read the PDF
-and found no legal acts" with "we only saw a document link." SUIN and
+not become false publication rows. The PDF reader stops once it has the
+requested prefix. For Diario Oficial, `pdf_text_limit_reached` flags the
+60,000-character cap. A readable excerpt without headings remains unranked.
+An excerpt with more than 5% control, private-use or replacement characters
+is marked `unreadable_text`. Neither result rules out acts later in the issue. SUIN and
 Gestor-style legal rows are annotated with the same metadata when their titles
 expose act identities.
 `decision_records.link_official_legal_records` then attaches official
