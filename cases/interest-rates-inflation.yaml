@@ -16,8 +16,8 @@ identifiers:
   - Banco de la República
   - inflación
 current_view:
-  date: '2026-12-23'
-  text: "The central bank raised its policy rate from 12.25% to 12.50% on December 18. Annual inflation reached 6.62% in November. On December 23 a dollar cost 1.96% more pesos than the day before at the official rate but 0.93% less than a week earlier. The daily rise alone gives little evidence of lasting pressure on import prices."
+  date: '2026-12-24'
+  text: "The central bank raised its policy rate from 12.25% to 12.50% on December 18. November inflation was 6.62%. The official dollar price gave back about a third of its previous daily rise and remained below its level a week earlier. These movements offer little evidence of lasting import price pressure."
   confidence: confirmed
 next_trigger:
   date: '2027-01-29'
@@ -30,6 +30,9 @@ forecast_ids:
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-24'
+  change: "The official rate for December 24 fell from COP 3,472.70 to COP 3,450.90 per dollar. That is a decrease of COP 21.80 after a rise of COP 66.88. The dollar cost 0.73% less than a week earlier."
+  source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3
 - date: '2026-12-23'
   change: "The official rate valid on December 23 was COP 3,472.70 per dollar, up COP 66.88 from December 22 and down COP 32.48 over seven days."
   source_url: https://www.datos.gov.co/Econom-a-y-Finanzas/Tasa-de-Cambio-Representativa-del-Mercado-TRM/32sa-8pi3

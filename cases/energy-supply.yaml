@@ -16,8 +16,8 @@ identifiers:
   - abastecimiento de gas
   - embalses
 current_view:
-  date: '2026-12-23'
-  text: "The regulator has authorized temporary bill credits for eligible customers who use backup generators to reduce grid demand during a declared supply risk period. Enrollment opening and actual credits remain unverified. Wholesale electricity fell 29.2% from December 13 to 20. Household rates remain uncertain."
+  date: '2026-12-24'
+  text: "The national wholesale electricity price rebounded 7.0% on December 21 but remained 24.6% below December 14. Household bills depend on local tariffs. Temporary credits for eligible customers who reduce grid demand with backup generators are authorized. Enrollment and actual credits remain unverified."
   confidence: confirmed
 next_trigger:
   date: null
@@ -26,6 +26,9 @@ forecast_ids: []
 status: active
 park_after_days: 21
 updates:
+- date: '2026-12-24'
+  change: "XM’s latest series puts the national wholesale price at COP 982.59 per kWh on December 14, COP 692.00 on December 20 and COP 740.59 on December 21. The series revises December 19 to COP 725.48."
+  source_url: https://sinergox.xm.com.co/Paginas/Home.aspx
 - date: '2026-12-23'
   change: "Resolution CREG 101 146, published December 22 on pages 178–182, allows voluntary participation through a representative. Credits require measured reductions, equipment that prevents exports to the grid and registration after official forms appear."
   source_url: https://svrpubindc.imprenta.gov.co/diario?edicion=53.731
