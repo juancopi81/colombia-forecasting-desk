@@ -16,6 +16,14 @@ interpret sandbox DNS failures or all-zero artifacts as source evidence.
 ./.venv/bin/python scripts/capture_family_evidence.py --date YYYY-MM-DD
 ```
 
+After the first source pass, a strict daily scan waits 15 seconds once if any
+high-impact feeds timed out, had a read, write or remote protocol error, or
+returned HTTP 500, 502, 503 or 504. It retries only those feeds once through
+their usual fetchers. Check `fetch_source` and `recover_source` in
+`run_trace.json` for both attempts. Empty results and document links without
+readable content leave the failure in place. Acceptance uses the final source
+results from that scan alone. Never combine runs to meet a threshold.
+
 The second command is also network-dependent. It collects the official GEIH
 historical comparator for an upcoming jobs release, exact dated bulletins
 for due open DANE family calls, and bounded Comisión Tercera minutes for the
@@ -255,6 +263,15 @@ follow-up for any necessary intake; no extra collection allowance. Explain at mo
 changes, affected people and upcoming calls in plain words. Include waiting
 official records and material data problems. Keep the complete rendered brief
 at or below 250 words. A genuinely quiet day is one line.
+
+If strict acceptance fails, keep the action line accurate and name the
+unverified sources in `data_problems`. Finalization adds a coverage notice
+to the opening line in both formats. It checks enabled events in the dated
+`family_forecast_slots.json` against both ledgers as of the brief date.
+An incomplete calendar may hide other events. A blocked ledger write alone
+does not establish a missed forecast. Failed runs still do not count toward
+the usefulness review.
+
 Show a call once: upcoming calls belong under Coming up; other outstanding
 calls belong under Open forecasts. Both renderers suppress repeated forecast
 IDs across those sections while still validating every authored reference.

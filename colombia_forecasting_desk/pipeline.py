@@ -6,7 +6,6 @@ from dataclasses import asdict, dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Iterable
-from urllib.parse import urlsplit
 
 from .acceptance import build_acceptance_report
 from .analyst_leads import build_analyst_leads, render_analyst_leads
@@ -63,6 +62,7 @@ from .observability import RunTrace
 from .procurement_leads import build_procurement_concentration_leads
 from .ranker import parse_iso, rank
 from .registry_changes import add_mincit_zonas_francas_change_events
+from .source_quality import raw_item_content_kind
 from .spending_execution import (
     fetch_spending_execution_audit,
     load_previous_spending_execution_audit,
@@ -77,9 +77,6 @@ RUNS_DIR = Path("runs")
 SANDBOX_DIR_NAME = "sandbox"
 MAX_AGE_DAYS = 14
 MAX_FUTURE_CALENDAR_DAYS = 400
-PDF_EXTENSIONS = (".pdf",)
-SPREADSHEET_EXTENSIONS = (".xlsx", ".xls", ".csv", ".ods")
-DOCUMENT_EXTENSIONS = (".doc", ".docx", ".ppt", ".pptx", ".zip")
 
 
 @dataclass(frozen=True)
@@ -185,32 +182,13 @@ def _derive_status(
     return "ok"
 
 
-def _raw_item_content_kind(item: RawItem) -> str:
-    metadata = item.metadata or {}
-    if metadata.get("content_extraction") or metadata.get("parsed_content"):
-        return "parsed_content"
-    if metadata.get("extraction") in (
-        "imprenta_nacional_jsf_table", "presidencia_sitemap", "congress_press_listing",
-    ):
-        return "document_link"
-
-    path = urlsplit(item.url).path.lower()
-    if any(ext in path for ext in SPREADSHEET_EXTENSIONS):
-        return "spreadsheet_link"
-    if any(ext in path for ext in PDF_EXTENSIONS):
-        return "pdf_link"
-    if any(ext in path for ext in DOCUMENT_EXTENSIONS):
-        return "document_link"
-    return "html_or_api"
-
-
 def _derive_content_mode(
     source_items: list[RawItem], failure_count: int
 ) -> tuple[str, int, int]:
     if not source_items:
         return ("failed" if failure_count else "no_items", 0, 0)
 
-    kinds = [_raw_item_content_kind(item) for item in source_items]
+    kinds = [raw_item_content_kind(item) for item in source_items]
     kind_set = set(kinds)
     document_kinds = {"pdf_link", "spreadsheet_link", "document_link"}
     document_link_count = sum(1 for kind in kinds if kind in document_kinds)
@@ -704,7 +682,9 @@ def run(
 
     run_dir = Path(runs_root) / run_date
     with trace.span("fetch_sources", metadata={"source_count": len(sources)}) as span:
-        raw_items, failures = fetch_all(sources, trace=trace, run_dir=run_dir)
+        raw_items, failures = fetch_all(
+            sources, trace=trace, run_dir=run_dir, recover_transient=strict_requested,
+        )
         span.set_counts(raw_items=len(raw_items), source_failures=len(failures))
     with trace.span("enrich_raw_items") as span:
         raw_items = add_mincit_zonas_francas_change_events(

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+from contextlib import nullcontext
+
+from ..acceptance import is_high_impact_failure
 from ..observability import RunTrace
+from ..source_quality import raw_item_content_kind
 from ..banrep_tls import banrep_ssl_context
 from .common import *
 from .camara import *
@@ -18,6 +22,8 @@ from .registries import *
 from .rss import *
 from .senado import *
 from .socrata import *
+
+RECOVERY_DELAY_SECONDS = 15
 
 
 def fetch_html(
@@ -275,14 +281,57 @@ def _fetch_one(
     raise ValueError(f"unsupported fetch_method: {source.fetch_method}")
 
 
+def _transient_failure(exc: Exception) -> bool:
+    if isinstance(exc, httpx.HTTPStatusError):
+        return exc.response.status_code in {500, 502, 503, 504}
+    return isinstance(exc, (
+        httpx.TimeoutException, httpx.ReadError, httpx.WriteError, httpx.RemoteProtocolError,
+    ))
+
+
+def _usable_recovery(source: Metasource, items: list[RawItem]) -> bool:
+    # A listing or fallback navigation page cannot restore a missing gazette.
+    for item in items:
+        if not item.raw_text.strip() or item.metadata.get("content_extraction_error"):
+            continue
+        kind = raw_item_content_kind(item)
+        if kind == "parsed_content":
+            return True
+        if kind == "html_or_api" and source.id not in {"diario_oficial", "gacetas_congreso"}:
+            return True
+    return False
+
+
 def fetch_all(
     sources: list[Metasource],
     client: httpx.Client | None = None,
     trace: RunTrace | None = None,
-    *, run_dir: Path | None = None,
+    *, run_dir: Path | None = None, recover_transient: bool = False,
 ) -> tuple[list[RawItem], list[SourceFailure]]:
+    """Optionally give transient high-impact failures one late pass in this scan."""
+    items, failures, candidates = _fetch_batch(sources, client, trace, run_dir)
+    if not recover_transient or not candidates:
+        return items, failures
+
+    time.sleep(RECOVERY_DELAY_SECONDS)
+    recovered, errors, _ = _fetch_batch(candidates, client, trace, run_dir, recovery=True)
+    restored = {item.source_id for item in recovered}
+    latest = {failure.source_id: failure for failure in errors}
+    failures = [latest.get(f.source_id, f) for f in failures if f.source_id not in restored]
+    # Restore configuration order before deduplication and ranking.
+    order = {source.id: index for index, source in enumerate(sources)}
+    items.extend(recovered)
+    items.sort(key=lambda item: order[item.source_id])
+    return items, failures
+
+
+def _fetch_batch(
+    sources: list[Metasource], client: httpx.Client | None, trace: RunTrace | None,
+    run_dir: Path | None, *, recovery: bool = False,
+) -> tuple[list[RawItem], list[SourceFailure], list[Metasource]]:
     items: list[RawItem] = []
     failures: list[SourceFailure] = []
+    candidates: list[Metasource] = []
 
     owns_client = client is None
     if client is None:
@@ -305,23 +354,28 @@ def fetch_all(
                 )
                 source_owns_client = True
             try:
-                if trace is None:
+                attempt = trace.span(
+                    "recover_source" if recovery else "fetch_source",
+                    category="source_fetch",
+                    metadata={
+                        "source_id": source.id,
+                        "source_name": source.name,
+                        "fetch_method": source.fetch_method,
+                        "trust_role": source.trust_role,
+                        "priority": source.priority,
+                        "verify_ssl": source.verify_ssl,
+                    },
+                ) if trace else nullcontext()
+                with attempt as span:
                     fetched = _cap_items(source, _fetch_one(source, source_client, run_dir=run_dir))
-                else:
-                    with trace.span(
-                        "fetch_source",
-                        category="source_fetch",
-                        metadata={
-                            "source_id": source.id,
-                            "source_name": source.name,
-                            "fetch_method": source.fetch_method,
-                            "trust_role": source.trust_role,
-                            "priority": source.priority,
-                            "verify_ssl": source.verify_ssl,
-                        },
-                    ) as span:
-                        fetched = _cap_items(source, _fetch_one(source, source_client, run_dir=run_dir))
+                    usable = not recovery or _usable_recovery(source, fetched)
+                    if span:
                         span.set_counts(raw_items=len(fetched))
+                        if recovery:
+                            span.set_metadata(usable=usable)
+                if not usable:
+                    logger.warning("No usable content on recovery of %s", source.id)
+                    continue
                 items.extend(fetched)
                 logger.info("Fetched %d items from %s", len(fetched), source.id)
             except Exception as exc:  # noqa: BLE001 — boundary catch by design
@@ -335,6 +389,8 @@ def fetch_all(
                         occurred_at=_now_iso(),
                     )
                 )
+                if not recovery and _transient_failure(exc) and is_high_impact_failure(failures[-1]):
+                    candidates.append(source)
                 logger.warning(
                     "FAILED %s: %s: %s",
                     source.id,
@@ -348,7 +404,7 @@ def fetch_all(
         if owns_client:
             client.close()
 
-    return items, failures
+    return items, failures, candidates
 
 
 __all__ = [name for name in globals() if not name.startswith("__")]

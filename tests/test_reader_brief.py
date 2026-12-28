@@ -8,7 +8,7 @@ import pytest
 
 from colombia_forecasting_desk.plain_language import word_count
 from colombia_forecasting_desk.reader_brief import (
-    render_reader_brief, render_reader_brief_html, validate_reader_brief,
+    coverage_note_for_run, render_reader_brief, render_reader_brief_html, validate_reader_brief,
 )
 
 FIXTURES = Path(__file__).parent / "fixtures" / "reader_brief"
@@ -191,3 +191,89 @@ def test_non_object_brief_is_rejected_without_writing(tmp_path):
     with pytest.raises(ValueError):
         _finalizer().finalize(run_date="2026-10-27", runs_dir=tmp_path)
     assert not (run / "review.html").exists()
+
+
+@pytest.fixture
+def schedule():
+    return json.loads((FIXTURES.parent / "shared_interfaces/family_forecast_slots.valid.json").read_text())
+
+
+@pytest.mark.parametrize("ledger_name", ["forecast_log.jsonl", "shadow_forecast_log.jsonl"])
+def test_failed_scan_discloses_already_covered_schedule_in_both_outputs(tmp_path, brief, schedule, ledger_name):
+    run = tmp_path / "runs" / brief["run_date"]
+    run.mkdir(parents=True)
+    (run / "acceptance_report.json").write_text('{"status":"fail","strict_pass":false}')
+    (run / "family_forecast_slots.json").write_text(json.dumps(schedule))
+    ledger = tmp_path / "forecasts" / ledger_name
+    ledger.parent.mkdir()
+    row = {"forecast_id": "existing", "slot_id": schedule["slots"][0]["slot_id"],
+           "status": "open", "probability": 0.55, "run_date": "2026-10-26"}
+    ledger.write_text(json.dumps(row) + "\n")
+    original = ledger.read_bytes()
+    brief.update(changes=[], coming_up=[], open_forecasts=[], data_problems=[])
+    authored = run / "reader_brief.json"
+    finalize = _finalizer().finalize
+    for problems, issue in [
+        ([], "material data problem"),
+        (["Gaps in official publications and the central bank calendar blocked new forecasts."],
+         "name the source gap"),
+    ]:
+        brief["data_problems"] = problems
+        authored.write_text(json.dumps(brief))
+        with pytest.raises(ValueError, match=issue):
+            finalize(run_date=run.name, runs_dir=run.parent)
+        assert not (run / "reader_brief_receipt.json").exists()
+
+    brief["data_problems"] = ["The central bank calendar and two official gazettes were unavailable."]
+    authored.write_text(json.dumps(brief))
+    finalize(run_date=run.name, runs_dir=run.parent)
+    note = "Coverage was incomplete. The only eligible event we found already had a forecast."
+    assert (run / "reader_brief.md").read_text().startswith("**Nothing needs you today.** " + note)
+    page = BeautifulSoup((run / "review.html").read_text(), "html.parser")
+    assert page.select_one(".reader-brief__attention").get_text() == "Nothing needs you today. " + note
+    assert ledger.read_bytes() == original
+    assert json.loads(authored.read_text()) == brief
+
+
+def test_coverage_only_describes_known_events_and_prior_calls(schedule):
+    slot = schedule["slots"][0]
+    row = {"slot_id": slot["slot_id"], "run_date": "2026-10-28", "status": "open", "probability": 0.5}
+    art = {"_run_date": schedule["run_date"], "acceptance_report.json": {"status": "pass", "strict_pass": False},
+           "_shadow_forecast_log": [row]}
+    assert coverage_note_for_run(art) == "Coverage was incomplete."
+    art["family_forecast_slots.json"] = schedule
+    assert "could not verify a forecast" in coverage_note_for_run(art)
+    row.update(run_date="2026-10-26", status="void")
+    assert "could not verify a forecast" in coverage_note_for_run(art)
+    row.update(status="open")
+    schedule["slots"].append(dict(slot, slot_id="ise_annual_up:2026-10-30"))
+    assert "could not verify a forecast" in coverage_note_for_run(art)
+    art["_forecast_log"] = [dict(row, slot_id=schedule["slots"][1]["slot_id"])]
+    assert "All eligible events we found" in coverage_note_for_run(art)
+    schedule["slots"][1]["enabled"] = False
+    assert "only eligible event" in coverage_note_for_run(art)
+    slot["enabled"] = False
+    assert "could not confirm any events" in coverage_note_for_run(art)
+    schedule["run_date"] = "2026-10-26"
+    assert coverage_note_for_run(art) == "Coverage was incomplete."
+    art["acceptance_report.json"]["strict_pass"] = True
+    assert coverage_note_for_run(art) == ""
+
+
+def test_coverage_note_keeps_action_deadline_and_counts_against_word_limit(brief):
+    brief["needs_you"] = {"required": True, "action": "Review the notice.", "by": "2026-10-29"}
+    note = "Coverage was incomplete."
+    for render in (render_reader_brief, render_reader_brief_html):
+        rendered = render(brief, coverage_note=note)
+        assert "By 2026-10-29." in rendered and note in rendered
+    brief["changes"][0]["why_it_matters"] += " more" * (250 - word_count(render_reader_brief(brief)))
+    assert not validate_reader_brief(brief)
+    assert any("maximum is 250" in issue for issue in validate_reader_brief(brief, coverage_note=note))
+
+
+def test_coverage_check_allows_news_about_forecast_misses(brief):
+    note = "Coverage was incomplete."
+    brief["headline"] = "Factory sales missed forecasts in October."
+    assert not validate_reader_brief(brief, coverage_note=note)
+    brief["coming_up"][0]["no_call_reason"] = "The missing calendar prevented new forecasts."
+    assert any("name the source gap" in issue for issue in validate_reader_brief(brief, coverage_note=note))

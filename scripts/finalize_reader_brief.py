@@ -12,7 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from colombia_forecasting_desk.reader_brief import render_reader_brief, validate_reader_brief
+from colombia_forecasting_desk.reader_brief import coverage_note_for_run, render_reader_brief, validate_reader_brief
 from colombia_forecasting_desk.review_html import load_run_artifacts, render_daily_review_html
 from colombia_forecasting_desk.brief_charts import DATA_FILE, day_cutoff, load_chart_data, selected_chart, write_chart_images
 
@@ -46,12 +46,13 @@ def finalize(*, run_date: str, runs_dir: Path, require_chart_decision: bool = Fa
     rows = [*(art.get("_forecast_log") or []), *(art.get("_shadow_forecast_log") or [])]
     if art.get("_forecast_log_parse_errors") or art.get("_shadow_forecast_log_parse_errors"):
         raise ValueError("Cannot validate forecast references against a malformed ledger")
-    issues = validate_reader_brief(brief, run_date=run_date, forecast_rows=rows, source_urls=source_urls, chart_data=chart_data)
+    coverage_note = coverage_note_for_run(art)
+    issues = validate_reader_brief(
+        brief, run_date=run_date, forecast_rows=rows, source_urls=source_urls,
+        chart_data=chart_data, coverage_note=coverage_note,
+    )
     if issues:
         raise ValueError("; ".join(issues))
-    acceptance = art.get("acceptance_report.json")
-    if isinstance(acceptance, dict) and acceptance.get("status") != "pass" and not brief.get("data_problems"):
-        issues.append("an incomplete run must disclose its material data problem")
     waiting = [row for row in rows if row.get("status") == "open" and row.get("needs_review")]
     shown = {item["forecast_id"] for item in brief.get("open_forecasts", [])}
     if any(row.get("forecast_id") not in shown for row in waiting):
@@ -59,7 +60,10 @@ def finalize(*, run_date: str, runs_dir: Path, require_chart_decision: bool = Fa
     if issues:
         raise ValueError("; ".join(issues))
     images = write_chart_images(chart_data, run_dir) if chart_data else []
-    markdown = render_reader_brief(brief, chart_data=chart_data, chart_image_path=str((run_dir / "brief_chart.png").resolve()))
+    markdown = render_reader_brief(
+        brief, chart_data=chart_data, chart_image_path=str((run_dir / "brief_chart.png").resolve()),
+        coverage_note=coverage_note,
+    )
     rendered = render_daily_review_html(art)
     (run_dir / "reader_brief.md").write_text(markdown, encoding="utf-8")
     (run_dir / "review.html").write_text(rendered, encoding="utf-8")

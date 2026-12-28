@@ -40,7 +40,7 @@ from .agent_analysis import validate_agent_analysis
 from .brief import _indicator_alerts
 from .m3_case_file import extract_m3_case_file, validate_evidence_pack_markdown
 from .models import IndicatorComponent, IndicatorObservation
-from .reader_brief import render_reader_brief_html, validate_reader_brief
+from .reader_brief import coverage_note_for_run, render_reader_brief_html, validate_reader_brief
 
 SCHEMA_VERSION = "review_html.v1"
 DEFAULT_WINDOW = 14
@@ -64,6 +64,7 @@ JSON_ARTIFACTS = (
     "run_summary.json",
     "run_manifest.json",
     "acceptance_report.json",
+    "family_forecast_slots.json",
     "analyst_leads.json",
     "m2_ranked_questions.json",
     "m2_sampling_decisions.json",
@@ -2635,12 +2636,15 @@ def render_daily_review_html(art: dict[str, Any]) -> str:
 
     brief = art.get("reader_brief.json")
     chart_data = art.get("brief_chart_data.json")
-    if brief is not None and not validate_reader_brief(brief, run_date=run_date, chart_data=chart_data):
+    coverage_note = coverage_note_for_run(art)
+    if brief is not None and not validate_reader_brief(
+        brief, run_date=run_date, chart_data=chart_data, coverage_note=coverage_note,
+    ):
         def details(label: str, content: str) -> str:
             return f'<details class="reader-details"><summary>{_esc(label)}</summary>{content}</details>'
 
         body = (
-            render_reader_brief_html(brief, chart_data=chart_data)
+            render_reader_brief_html(brief, chart_data=chart_data, coverage_note=coverage_note)
             + details("Daily analysis and decisions", masthead + _render_banner(decision)
                       + stats + why_section + _render_agent_intelligence(art, index=3)
                       + insight_section + inv_section + queue_section)

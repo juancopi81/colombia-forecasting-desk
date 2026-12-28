@@ -83,7 +83,7 @@ def _source_family(source_id: str) -> str:
     return source_id
 
 
-def _is_high_impact_failure(failure: SourceFailure) -> bool:
+def is_high_impact_failure(failure: SourceFailure) -> bool:
     haystack = f"{failure.source_id} {failure.source_name}".lower()
     return any(term in haystack for term in HIGH_IMPACT_SOURCE_TERMS)
 
@@ -118,7 +118,7 @@ def build_acceptance_report(
     cleaned_list = list(cleaned_items)
     issues: list[dict[str, Any]] = []
     high_impact_failures = [
-        failure for failure in failure_list if _is_high_impact_failure(failure)
+        failure for failure in failure_list if is_high_impact_failure(failure)
     ]
 
     for candidate in candidates:

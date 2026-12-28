@@ -37,6 +37,13 @@ Lead with whether Juan needs to do something and the date, if applicable. An
 otherwise quiet day is exactly "Nothing needs you today." A quiet day still
 includes relevant upcoming events, open forecasts and material coverage gaps.
 
+Check `acceptance_report.json`. If strict acceptance failed, name the missing
+sources or figures in `data_problems`. Keep `needs_you` about actual reader
+action. Allow up to 16 words for the automatic coverage note, which compares
+the visible eligible events with both ledgers. Do not repeat it or infer
+that a new forecast was missed from a failed scan or a blocked ledger write.
+For a specific event without a call, explain the evidence gap under Coming up.
+
 For every change, cite an HTTPS source URL already captured in the run. Verify
 the actual supporting excerpt before summarizing it. Describe a document as a
 proposal, report, schedule or decision according to what the evidence establishes.

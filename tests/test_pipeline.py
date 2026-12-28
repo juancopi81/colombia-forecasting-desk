@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+from dataclasses import replace
+
+import httpx
 import pytest
 
-from colombia_forecasting_desk import pipeline
+from colombia_forecasting_desk import fetchers, pipeline
 from colombia_forecasting_desk.models import Metasource, RawItem
 
 
@@ -43,6 +46,7 @@ def _raw(**overrides) -> RawItem:
 
 @pytest.fixture(autouse=True)
 def _stub_market_pricing(monkeypatch) -> None:
+    monkeypatch.setattr(pipeline, "fetch_structured_indicator_observations", lambda now: [])
     monkeypatch.setattr(
         pipeline,
         "fetch_market_pricing_observations",
@@ -143,7 +147,7 @@ def test_run_date_controls_age_filter_and_low_quality_stays_out_of_clusters(
     ]
 
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [source])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: (items, []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, **kwargs: (items, []))
 
     result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
 
@@ -307,7 +311,7 @@ def test_run_keeps_future_calendar_items_inside_planning_window(
     ]
 
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [source])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: (items, []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, **kwargs: (items, []))
 
     result = pipeline.run(date="2026-05-06", runs_root=tmp_path)
 
@@ -319,8 +323,7 @@ def test_daily_editorial_review_survives_a_nonforecastable_wage_headline(monkeyp
     # A short news headline is excluded from clustering and cannot seed a forecast.
     item = _raw(title="Nuevo salario mínimo para 2027", raw_text="")
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [_source()])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: ([item], []))
-    monkeypatch.setattr(pipeline, "fetch_structured_indicator_observations", lambda now: [])
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, **kwargs: ([item], []))
     result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
     assert not result.clusters
     assert not result.m1_candidates["candidates"]
@@ -328,6 +331,68 @@ def test_daily_editorial_review_survives_a_nonforecastable_wage_headline(monkeyp
     assert [check["topic"] for check in checks] == ["minimum_wage"]
     assert checks[0]["evidence"][0]["kind"] == "media_lead"
     assert "Nuevo salario mínimo" in (result.run_dir / "analyst_leads.md").read_text()
+
+
+@pytest.mark.parametrize("strict", [True, False])
+def test_only_strict_scan_recovers_transient_high_impact_failures(monkeypatch, tmp_path, strict):
+    ids = ["banrep_rss", "banrep_junta_calendar", "diario_oficial", "gacetas_congreso",
+           "registraduria_calendario", "other_feed", "working"]
+    sources = [replace(_source(), id=identity) for identity in ids]
+    events = []
+
+    def fetch(source, client, *, run_dir):
+        events.append(source.id)
+        assert run_dir == tmp_path / "2026-12-28"
+        if source.id.startswith("banrep"):
+            raise fetchers.BotBlockError("challenge")
+        if source.id == "registraduria_calendario":
+            httpx.Response(403, request=httpx.Request("GET", source.url)).raise_for_status()
+        if source.id != "working" and events.count(source.id) == 1:
+            raise httpx.ConnectTimeout("handshake timed out")
+        return [_raw(id=source.id, source_id=source.id, url=f"https://example.com/{source.id}",
+                     metadata={"content_extraction": "pdf_text"}, published_at="2026-12-27T10:00:00Z")]
+
+    monkeypatch.setattr(pipeline, "load_metasources", lambda _: sources)
+    monkeypatch.setattr(fetchers, "_fetch_one", fetch)
+    monkeypatch.setattr(fetchers.time, "sleep", events.append)
+    result = pipeline.run(date="2026-12-28", runs_root=tmp_path, strict_requested=strict)
+    recovered = ["diario_oficial", "gacetas_congreso"] if strict else []
+    assert events == ids + ([fetchers.RECOVERY_DELAY_SECONDS, *recovered] if strict else [])
+    assert [item.source_id for item in result.raw_items] == [*recovered, "working"]
+    missing = [i for i in ids if i not in [*recovered, "working"]]
+    assert [f.source_id for f in result.failures] == missing
+    assert [h.source_id for h in result.source_health if h.failure_count] == missing
+    trace = result.run_trace["events"]
+    assert [e["metadata"]["source_id"] for e in trace if e["name"] == "recover_source"] == recovered
+    assert sum(e["name"] == "fetch_source" and e["status"] == "error" for e in trace) == 6
+    codes = {issue["code"] for issue in result.acceptance_report["issues"]}
+    assert ("operational_high_impact_failures_too_high" in codes) is (not strict)
+    assert result.acceptance_report["strict_pass"] is False  # Other gates still apply.
+
+
+@pytest.mark.parametrize("outcome", ["empty", "links", "navigation", "timeout"])
+def test_gateway_recovery_stops_after_one_unusable_attempt(monkeypatch, outcome):
+    source = replace(_source(), id="diario_oficial")
+    calls = []
+
+    def fetch(source, client, *, run_dir):
+        calls.append(source.id)
+        if len(calls) == 1:
+            httpx.Response(503, request=httpx.Request("GET", source.url)).raise_for_status()
+        if outcome == "timeout":
+            raise httpx.ReadTimeout("still unavailable")
+        if outcome == "empty":
+            return []
+        extraction = "imprenta_nacional_jsf_table" if outcome == "links" else "anchor"
+        return [_raw(source_id=source.id, metadata={"extraction": extraction})]
+
+    monkeypatch.setattr(fetchers, "_fetch_one", fetch)
+    monkeypatch.setattr(fetchers.time, "sleep", lambda seconds: None)
+    items, failures = fetchers.fetch_all([source], recover_transient=True)
+    assert calls == [source.id, source.id]
+    assert not items
+    assert [f.source_id for f in failures] == [source.id]
+    assert failures[0].error_class == ("ReadTimeout" if outcome == "timeout" else "HTTPStatusError")
 
 
 def test_run_rejects_invalid_date(tmp_path) -> None:
@@ -489,7 +554,7 @@ def test_source_health_propagates_onboarding_status(monkeypatch, tmp_path) -> No
     source = _source()
     object.__setattr__(source, "onboarding_status", "needs_parser")
     monkeypatch.setattr(pipeline, "load_metasources", lambda _: [source])
-    monkeypatch.setattr(pipeline, "fetch_all", lambda _, trace=None, run_dir=None: ([], []))
+    monkeypatch.setattr(pipeline, "fetch_all", lambda _, **kwargs: ([], []))
 
     result = pipeline.run(date="2026-04-27", runs_root=tmp_path)
 
